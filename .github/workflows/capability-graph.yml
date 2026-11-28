@@ -1,0 +1,29 @@
+name: Check capability composition graph
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  graph:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify original planning and graph contracts
+        run: |
+          node projects/bstw-demo/verify-plan.mjs
+          node scripts/check-feasibility.mjs
+          node scripts/check-capability-graph.mjs
+          node scripts/export-capability-graph.mjs projects/bstw-demo/graph.manifest.json capability-graph.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capability-graph
+          path: capability-graph.json

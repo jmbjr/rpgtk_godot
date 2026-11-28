@@ -1,5 +1,10 @@
 # Bruce demo: project and studio plan
 
+For the first granular capability/composition dataset and role/scale viewer
+handoff, start with [the graph proposal](GRAPH.md). It pins these records and
+adds candidate boundaries, connection contracts, modeling gaps and nine lens
+recipes. It does not change existing scenario results or implement role switching.
+
 Open [Studio director](../../planning/index.html) from the repository or the Explorer footer. The viewer reads [project.manifest.json](project.manifest.json) and derives its results from the linked project, studio, scenario, capability and intake records. No project data or readiness conclusions are embedded in the HTML. Serve the repository over HTTP (for example `python3 -m http.server 8000`); opening an HTML file directly cannot read linked records.
 
 The [recovered intake](INTAKE.md) and [structured intake](intake.json) preserve the original decisions and source messages. Tintagel is the selected reference. Bruce starts in Merlin’s Cave, climbs to the island road, and can turn left to the broken bridge or right to town. The bridge stays broken throughout the Demo. The owner reviewed the initial asset draft as “ok to start with.” Exact creative details remain open; this is not another intake.

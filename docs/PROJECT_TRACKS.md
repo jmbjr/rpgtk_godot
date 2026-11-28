@@ -2,6 +2,18 @@
 
 ## Current owner direction
 
+### Connected capability graph and role perspectives — November 28, 2026
+
+The owner wants granular definitions and compositions, with manageable views
+chosen by role, scale, scope, focus and current question. The first
+[BSTW graph proposal](../projects/bstw-demo/GRAPH.md) adds candidate compositions,
+connection contracts, explicit gaps and nine view recipes over the existing
+pinned records. [CAPABILITY_GRAPH.md](CAPABILITY_GRAPH.md) owns the data contract
+and next viewer acceptance. Export/validation are available; live role switching,
+semantic aggregation and shared contribution workflows remain future work.
+Production #146 remains paused. The cooperative studio metaphor creates no
+MMO/backend requirement or actual staffing commitment.
+
 ### Capability foundations first — November 25, 2026
 
 Production work in #146 is on hold. The active foundation is [assumption-driven capability feasibility](CAPABILITY_PROGRESSION.md). Keep the capability progression model (outcomes, profiles, dependencies and alternative routes), studio support model (people/tools/processes, willingness and availability), and scenario assumptions separate. The director view derives applicability, technical/input/quality blockers and current/later provider support. Neither the technical model nor its viewing windows form a schedule or execution plan.
