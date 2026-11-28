@@ -1,5 +1,12 @@
 # Studio records and derived director view
 
+The adjacent [capability/composition graph](CAPABILITY_GRAPH.md) now provides a
+first data proposal over these exact records, plus explicit connection contracts
+and role/scale lens recipes. It reuses feasibility evaluation without changing
+this director's inputs or UI. Its graph manifest pins this manifest/model;
+snapshots are derived artifacts, and new proposed brief work remains outside
+the existing executable queue. Role-viewer integration is the next iteration.
+
 The first assumption-driven feasibility slice is implemented by `rpgtk-director/0.3.0`. It extends the existing director with typed target/profile assumptions, conditional applicability, distinct technical/provider support, and relative availability windows. #146 stays paused. [Capability progression](CAPABILITY_PROGRESSION.md) owns the broader model and remaining refinement; this remains a bounded planning evaluator, not a schedule.
 
 The director view is a deterministic projection of saved records. Open [Studio director](../planning/index.html), choose a project, and inspect its needs under the selected studio scenario. The [project index](planning/index.json) locates the manifest. No prior chat or manually composed dashboard is needed to recover project scope.

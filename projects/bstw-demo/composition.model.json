@@ -1,0 +1,2295 @@
+{
+  "format": "rpgtk-capability-compositions",
+  "version": 1,
+  "id": "bstw-capability-compositions",
+  "revision": 1,
+  "projectRef": {
+    "id": "bstw-owner-demo",
+    "revision": 3
+  },
+  "status": "first-proposal",
+  "sourceAuthority": "Existing pinned planning records own recovered requirements, work, staffing and scenarios. This adjacent proposal owns only new candidate boundaries, compositions, connections, modeling gaps and lens recipes. Generated graph is derived.",
+  "scopeNote": "Current recovered owner-authored BSTW reboot demo, including A01–A06 and seven ordered additions; historical single-screen private demo is evidence only. Deferred companion and independent menu/save/audio choices remain visible in imported data and outside mandatory completion.",
+  "sourceIds": [
+    "intake-source-1",
+    "intake-source-2",
+    "source:studio-direction-2026-11-28"
+  ],
+  "semantics": {
+    "capability": "An assessable outcome under explicit conditions; boundaries are contextual, not universal atoms.",
+    "composition": "A candidate design that provides a capability by connecting supporting capabilities. Parts are AND requirements after conditions; multiple compositions providing one capability are OR alternatives.",
+    "implementation": "An actual exact variant revision that realizes a design; none are supplied.",
+    "integration": "Connection contracts and composition-level acceptance are separate obligations from part acceptance.",
+    "view": "Role + scale + scope + focus + question; grouping changes the explanation while preserving identities.",
+    "unknown": "Unknown conditions and evidence are preserved. No planning composition proves fulfillment or runtime support."
+  },
+  "nodes": [
+    {
+      "id": "bstw:capability:complete-demo",
+      "kind": "capability",
+      "label": "Experience the complete Bruce demo",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Begin in the cave, explore the island and village, interact, make progress, reach the selected ending, and replay.",
+      "acceptance": "Exercise the selected exact build through normal upload → Play → agreed route → ending → Reset/replay; verify both positive and repeat paths.",
+      "boundary": "whole-game",
+      "scope": "current-demo"
+    },
+    {
+      "id": "bstw:capability:connected-world",
+      "kind": "capability",
+      "label": "Explore the cave, approach, bridge and village",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Leave the cave one-way, climb to the road, inspect the blocked bridge, and enter and return from the scrolling village.",
+      "acceptance": "Walk the authored route; crossing remains blocked, mainland remains visible, bridge awards no countdown progress, and town scrolling and return work.",
+      "boundary": "world-route"
+    },
+    {
+      "id": "bstw:capability:display-bruce",
+      "kind": "capability",
+      "label": "See Bruce face and move in four directions",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Display the character using the authored directional walking animations.",
+      "acceptance": "Inspect all four directional bindings and exercise each facing in normal Play.",
+      "boundary": "character"
+    },
+    {
+      "id": "bstw:capability:display-terrain",
+      "kind": "capability",
+      "label": "See the authored environment",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Resolve numbered terrain references and render the intended board layers.",
+      "acceptance": "Compare authored layout and decoded board; verify slot identity after replacing artwork.",
+      "boundary": "board"
+    },
+    {
+      "id": "bstw:capability:move-player",
+      "kind": "capability",
+      "label": "Move Bruce through allowed space",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Translate player input into permitted movement in the current board.",
+      "acceptance": "Walk in each direction and stop at authored boundaries in the exact launch context.",
+      "boundary": "interaction"
+    },
+    {
+      "id": "bstw:capability:collision",
+      "kind": "capability",
+      "label": "Respect authored movement boundaries",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Allow traversal of walkable areas and block authored obstacles.",
+      "acceptance": "Check selected walkable cells, walls and bridge boundary; no crossing through blocked terrain.",
+      "boundary": "interaction"
+    },
+    {
+      "id": "bstw:capability:camera",
+      "kind": "capability",
+      "label": "Follow Bruce across the scrolling town",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Keep navigation readable as the player traverses a board larger than the viewport.",
+      "acceptance": "Move across the chosen town extent; check camera following, edge limits and interaction positions.",
+      "boundary": "board"
+    },
+    {
+      "id": "bstw:capability:launch-session",
+      "kind": "capability",
+      "label": "Launch the configured game session",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Read the authored GAM bindings and enter the initial board with the selected playable character.",
+      "acceptance": "Upload the resolved ZIP, use normal Play, and verify the selected GAM drives initial board/character selection.",
+      "boundary": "session"
+    },
+    {
+      "id": "bstw:capability:resolve-bundle",
+      "kind": "capability",
+      "label": "Resolve the selected packaged content",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Resolve packaged references to the intended asset/program revisions.",
+      "acceptance": "Check referenced character, animation, tile, board and program links; missing/ambiguous references are explicit failures.",
+      "boundary": "package"
+    },
+    {
+      "id": "bstw:capability:display-object",
+      "kind": "capability",
+      "label": "Present an authored resident or board object",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Display the placed object using its selected static or animated representation.",
+      "acceptance": "Inspect placement and graphics references; observe the intended object in Play. Animation is conditional on its selected representation.",
+      "boundary": "object"
+    },
+    {
+      "id": "bstw:capability:transfer",
+      "kind": "capability",
+      "label": "Transfer between authored boards",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Activate a content-defined connection and arrive at the specified board position.",
+      "acceptance": "Verify destination, arrival, preserved relevant state and repeat/return rules; no direct-board diagnostic bypass.",
+      "boundary": "board-connection"
+    },
+    {
+      "id": "bstw:capability:one-way-exit",
+      "kind": "capability",
+      "label": "Leave the cave one-way",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Reach the cliff approach from the cave while honoring the one-way departure.",
+      "acceptance": "Normal Play starts in the cave, exit reaches the approach, and the authored route does not provide a return into the cave.",
+      "boundary": "route-segment"
+    },
+    {
+      "id": "bstw:capability:bridge",
+      "kind": "capability",
+      "label": "Encounter the impassable bridge",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "See the broken bridge and mainland, receive the intended feedback, and continue toward town.",
+      "acceptance": "Crossing fails as intended; town stays reachable; repeated bridge visits leave progress unchanged.",
+      "boundary": "route-segment"
+    },
+    {
+      "id": "bstw:capability:activate",
+      "kind": "capability",
+      "label": "Activate the intended interaction",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Resolve player activation to the authored object or trigger and its program.",
+      "acceptance": "Activate from chosen positions; verify the intended binding fires and unrelated objects do not.",
+      "boundary": "interaction"
+    },
+    {
+      "id": "bstw:capability:dialogue",
+      "kind": "capability",
+      "label": "Receive a meaningful conversation or inspection response",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Run the selected resident or object response using authored content.",
+      "acceptance": "Check displayed response, input handling and repeat behavior in normal Play.",
+      "boundary": "interaction"
+    },
+    {
+      "id": "bstw:capability:state",
+      "kind": "capability",
+      "label": "Retain and update session facts",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Read and change content-defined state consistently across relevant interactions and transfers.",
+      "acceptance": "Observe a state change on revisit and transfer; fresh Reset clears it as specified.",
+      "boundary": "state-contract"
+    },
+    {
+      "id": "bstw:capability:acquire-item",
+      "kind": "capability",
+      "label": "Acquire a quest or access item",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Record the item acquisition and its intended visible/state consequence.",
+      "acceptance": "Acquire once; repeat activation follows the selected rule without accidental duplication.",
+      "boundary": "interaction"
+    },
+    {
+      "id": "bstw:capability:use-item",
+      "kind": "capability",
+      "label": "Use an item to change access",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Apply the chosen item condition and update the access state.",
+      "acceptance": "Access is blocked before the required item/use and available afterward; repeat use follows the chosen rule.",
+      "boundary": "interaction"
+    },
+    {
+      "id": "bstw:capability:quest",
+      "kind": "capability",
+      "label": "Complete a request, acquisition and return loop",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Accept a request, obtain its item, return it and complete the quest once.",
+      "acceptance": "Exercise unaccepted, accepted, acquired, return and already-complete states; test relevant alternate ordering.",
+      "boundary": "quest",
+      "openDetails": [
+        "Specific quest content and relation to the countdown remain open; Mac’s Guphen is an example."
+      ]
+    },
+    {
+      "id": "bstw:capability:access",
+      "kind": "capability",
+      "label": "Enter an initially inaccessible place using an item",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Connect an item-use condition to the selected access change.",
+      "acceptance": "Test before/after access and repeat visits; test destination transfer only if the chosen design uses one.",
+      "boundary": "quest",
+      "openDetails": [
+        "Building, key route, consumption and transfer representation remain open/deferred details."
+      ]
+    },
+    {
+      "id": "bstw:capability:discovery-once",
+      "kind": "capability",
+      "label": "Count a discovery exactly once",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Distinguish first discovery from revisits and update the chosen progress state once.",
+      "acceptance": "Repeat a discovery and vary ordering; count remains stable on repeats and bridge visits.",
+      "boundary": "interaction"
+    },
+    {
+      "id": "bstw:capability:countdown",
+      "kind": "capability",
+      "label": "Present the comic countdown",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Represent remaining discoveries consistently with the selected discovery set.",
+      "acceptance": "Selected discoveries and displayed remaining count agree; exact count and presentation need the owner’s brief.",
+      "boundary": "progress-system"
+    },
+    {
+      "id": "bstw:capability:ending",
+      "kind": "capability",
+      "label": "Reach the selected comic ending",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Recognize the chosen completion condition and present the authored ending.",
+      "acceptance": "Normal Play reaches the authored ending under the selected condition; premature and repeated activation follow the brief.",
+      "boundary": "story-system"
+    },
+    {
+      "id": "bstw:capability:reset",
+      "kind": "capability",
+      "label": "Start a clean replay",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "game-execution",
+      "outcome": "Restore the authored start and initial game state for another playthrough.",
+      "acceptance": "After quest/progress/access changes and ending, Reset restores cave spawn and the selected initial state.",
+      "boundary": "session"
+    },
+    {
+      "id": "bstw:capability:supply-tileset",
+      "kind": "capability",
+      "label": "Produce a usable indexed terrain tileset",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "production",
+      "outcome": "Supply suitable tile artwork, maintain stable numbered slots, and encode compatible TST output.",
+      "acceptance": "Save/reopen editable sources; inspect exported count, numbered slots and appearance; check the consuming board reference.",
+      "boundary": "asset-production"
+    },
+    {
+      "id": "bstw:capability:supply-tile",
+      "kind": "capability",
+      "label": "Supply usable tile artwork",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "production",
+      "outcome": "Draw new tile artwork, import eligible art, or open an authorized compatible existing set.",
+      "acceptance": "Check chosen artwork against its brief and target dimensions; preserve source/provenance and exact revision.",
+      "boundary": "asset-production"
+    },
+    {
+      "id": "bstw:capability:art-source",
+      "kind": "capability",
+      "label": "Provide compatible editable artwork",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "production",
+      "outcome": "Meet the selected artwork profile and per-asset source/output constraints.",
+      "acceptance": "Apply basic or production profile explicitly; production needs observable undo, working-color and editable-layer checks.",
+      "boundary": "artwork"
+    },
+    {
+      "id": "bstw:capability:submit-work",
+      "kind": "capability",
+      "label": "Contribute a traceable variant",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "studio-workflow",
+      "outcome": "Open bounded work, create or import a result, and submit its exact revision with assignment links.",
+      "acceptance": "Reopen and recover requirement/work/contributor/route links and exact content; partial contributions remain partial.",
+      "boundary": "contribution"
+    },
+    {
+      "id": "bstw:capability:curate-graph",
+      "kind": "capability",
+      "label": "Improve the relevant graph neighborhood",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "studio-workflow",
+      "outcome": "Discover and review missing links, evidence gaps, conflicting assumptions and inappropriate aggregation boundaries.",
+      "acceptance": "Every proposed change identifies its source, affected entities and uncertainty; accepted facts and proposals remain distinguishable.",
+      "boundary": "coordination"
+    },
+    {
+      "id": "bstw:capability:prepare-work",
+      "kind": "capability",
+      "label": "Make a bounded unit of work actionable",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "studio-workflow",
+      "outcome": "Connect a deliverable to a brief, inputs, production alternatives, contributor needs and completion criteria.",
+      "acceptance": "A contributor can identify what to produce and how it will be judged; unavailable inputs and undecided choices stay visible.",
+      "boundary": "coordination"
+    },
+    {
+      "id": "role:director",
+      "kind": "role",
+      "label": "Director",
+      "revision": 1,
+      "status": "proposed",
+      "meaning": "A selectable working perspective, independent of account, actual staffing or skill verification."
+    },
+    {
+      "id": "role:worker",
+      "kind": "role",
+      "label": "Worker Bee / Performer",
+      "revision": 1,
+      "status": "proposed",
+      "meaning": "A selectable working perspective, independent of account, actual staffing or skill verification."
+    },
+    {
+      "id": "role:gardener",
+      "kind": "role",
+      "label": "Gardener / Stage Manager",
+      "revision": 1,
+      "status": "proposed",
+      "meaning": "A selectable working perspective, independent of account, actual staffing or skill verification."
+    },
+    {
+      "id": "role:squirrel",
+      "kind": "role",
+      "label": "Data Squirrel",
+      "revision": 1,
+      "status": "proposed",
+      "meaning": "A selectable working perspective, independent of account, actual staffing or skill verification."
+    },
+    {
+      "id": "role:discipline-lead",
+      "kind": "role",
+      "label": "Discipline Lead",
+      "revision": 1,
+      "status": "proposed",
+      "meaning": "A selectable working perspective, independent of account, actual staffing or skill verification."
+    },
+    {
+      "id": "scope:whole-demo",
+      "kind": "scope",
+      "label": "Whole demo",
+      "revision": 1,
+      "status": "proposed",
+      "members": [
+        "bstw:capability:complete-demo"
+      ]
+    },
+    {
+      "id": "scope:launch",
+      "kind": "scope",
+      "label": "Opening cave launch",
+      "revision": 1,
+      "status": "proposed",
+      "members": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06"
+      ]
+    },
+    {
+      "id": "scope:world",
+      "kind": "scope",
+      "label": "Connected island and village",
+      "revision": 1,
+      "status": "proposed",
+      "members": [
+        "BSTW-BOARD-ISLAND",
+        "BSTW-BOARD-TOWN",
+        "BSTW-ART-ISLAND",
+        "BSTW-ART-TOWN"
+      ]
+    },
+    {
+      "id": "scope:interactions",
+      "kind": "scope",
+      "label": "Residents, quest and access",
+      "revision": 1,
+      "status": "proposed",
+      "members": [
+        "BSTW-RESIDENTS",
+        "BSTW-QUEST",
+        "BSTW-ACCESS"
+      ]
+    },
+    {
+      "id": "scope:ending",
+      "kind": "scope",
+      "label": "Discovery, ending and replay",
+      "revision": 1,
+      "status": "proposed",
+      "members": [
+        "BSTW-STORY",
+        "BSTW-PRG-ROUTE",
+        "BSTW-PRG-END",
+        "BSTW-CONFIG"
+      ]
+    },
+    {
+      "id": "scope:artwork",
+      "kind": "scope",
+      "label": "Artwork production",
+      "revision": 1,
+      "status": "proposed",
+      "members": [
+        "A01",
+        "A02",
+        "BSTW-ART-ISLAND",
+        "BSTW-ART-TOWN"
+      ]
+    },
+    {
+      "id": "scope:studio",
+      "kind": "scope",
+      "label": "Studio support and workflow",
+      "revision": 1,
+      "status": "proposed",
+      "members": [
+        "STUDIO-BOARD-TOOL",
+        "STUDIO-TILESET-TOOL",
+        "bstw:capability:submit-work",
+        "bstw:capability:curate-graph",
+        "bstw:capability:prepare-work"
+      ]
+    },
+    {
+      "id": "bstw.graph.transparencyRequired",
+      "kind": "assumption",
+      "label": "Selected artwork requires transparency",
+      "revision": 1,
+      "status": "proposed",
+      "type": "boolean",
+      "baseline": null,
+      "reason": "Per-asset artwork decision; unknown must remain visible, not interpreted as opaque."
+    },
+    {
+      "id": "bstw.graph.accessUsesTransfer",
+      "kind": "assumption",
+      "label": "Chosen access interaction transfers to another board",
+      "revision": 1,
+      "status": "proposed",
+      "type": "boolean",
+      "baseline": null,
+      "reason": "Conditional implementation; destination and building remain open."
+    },
+    {
+      "id": "source:studio-direction-2026-11-28",
+      "kind": "evidence",
+      "label": "Owner’s graph and role direction in this conversation",
+      "revision": 1,
+      "status": "proposed",
+      "authority": "owner-statement",
+      "summary": "Granular connected data; role plus scale and scope determine the view. Cooperative studio metaphor for about five or six people; no MMO implementation pivot. Compose capabilities and model the current BSTW demo before iterating the viewer."
+    },
+    {
+      "id": "bstw:gap:resident-brief",
+      "kind": "modeling-gap",
+      "label": "Resident work lacks a bounded resident brief producer",
+      "revision": 1,
+      "status": "proposed",
+      "description": "Existing resident work consumes resident-brief, but the plan records no producing work. Named cast does not settle dialogue/art requirements."
+    },
+    {
+      "id": "bstw:gap:quest-brief",
+      "kind": "modeling-gap",
+      "label": "Quest work lacks a bounded quest brief producer",
+      "revision": 1,
+      "status": "proposed",
+      "description": "quest-brief is required but has no producer. Mac/Guphen content, item location and countdown relation remain open."
+    },
+    {
+      "id": "bstw:gap:access-brief",
+      "kind": "modeling-gap",
+      "label": "Access work lacks a bounded access brief producer",
+      "revision": 1,
+      "status": "proposed",
+      "description": "access-brief has no producing work. Building, item-use rules and destination remain open."
+    },
+    {
+      "id": "bstw:gap:launch-vs-full-build",
+      "kind": "modeling-gap",
+      "label": "Final integration input closure needs refinement",
+      "revision": 1,
+      "status": "proposed",
+      "description": "The full-demo integration work lists island/town/program inputs but does not explicitly require every cave/resident/quest/access artifact. Candidate composition makes the intended closure visible; it does not silently amend the executable plan."
+    },
+    {
+      "id": "bstw:gap:runtime-proof",
+      "kind": "modeling-gap",
+      "label": "Exact demo runtime acceptance is unavailable",
+      "revision": 1,
+      "status": "proposed",
+      "description": "Historical limited runtime support and generic tests do not prove this uncreated authored demo works."
+    },
+    {
+      "id": "bstw:gap:capability-boundaries",
+      "kind": "modeling-gap",
+      "label": "Capability decomposition is a first proposal",
+      "revision": 1,
+      "status": "proposed",
+      "description": "These are practical boundaries for this demo, not a universally atomic ontology; expand only when a decision, dependency, contributor or separate acceptance needs it."
+    },
+    {
+      "id": "bstw:gap:actual-variants",
+      "kind": "modeling-gap",
+      "label": "No implementations have been submitted",
+      "revision": 1,
+      "status": "proposed",
+      "description": "The baseline has no variants, reviews or selected builds. Composition designs do not establish working implementations."
+    },
+    {
+      "id": "bstw:gap:role-viewer",
+      "kind": "modeling-gap",
+      "label": "Role and scale switching needs viewer implementation",
+      "revision": 1,
+      "status": "proposed",
+      "description": "Lens recipes specify starting neighborhoods and boundaries. They provide no new live viewer, login, XP, assignment automation or authorization."
+    },
+    {
+      "id": "bstw:gap:team-size",
+      "kind": "modeling-gap",
+      "label": "Current team direction differs from historical studio envelope",
+      "revision": 1,
+      "status": "proposed",
+      "description": "Owner now describes about five or six people; pinned studio baseline allows one to five and records only the director. Preserve both sources; roster/size reconciliation is separate from assuming a sixth person exists."
+    },
+    {
+      "id": "workflow:W01",
+      "kind": "capability",
+      "label": "Connect project and inspect unmet needs",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "studio-workflow",
+      "outcome": "Connect project and inspect unmet needs",
+      "acceptance": "Use the corresponding W capability acceptance in docs/AUTHORING_WORKFLOW.md; implementation remains separately evidenced.",
+      "sourceDocument": "docs/AUTHORING_WORKFLOW.md"
+    },
+    {
+      "id": "workflow:W02",
+      "kind": "capability",
+      "label": "Find suitable work with explained fit/readiness",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "studio-workflow",
+      "outcome": "Find suitable work with explained fit/readiness",
+      "acceptance": "Use the corresponding W capability acceptance in docs/AUTHORING_WORKFLOW.md; implementation remains separately evidenced.",
+      "sourceDocument": "docs/AUTHORING_WORKFLOW.md"
+    },
+    {
+      "id": "workflow:W03",
+      "kind": "capability",
+      "label": "Open an assignment with its context attached",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "studio-workflow",
+      "outcome": "Open an assignment with its context attached",
+      "acceptance": "Use the corresponding W capability acceptance in docs/AUTHORING_WORKFLOW.md; implementation remains separately evidenced.",
+      "sourceDocument": "docs/AUTHORING_WORKFLOW.md"
+    },
+    {
+      "id": "workflow:W04",
+      "kind": "capability",
+      "label": "Save an attributed proposed variant revision",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "studio-workflow",
+      "outcome": "Save an attributed proposed variant revision",
+      "acceptance": "Use the corresponding W capability acceptance in docs/AUTHORING_WORKFLOW.md; implementation remains separately evidenced.",
+      "sourceDocument": "docs/AUTHORING_WORKFLOW.md"
+    },
+    {
+      "id": "workflow:W05",
+      "kind": "capability",
+      "label": "Review an exact variant against an exact requirement",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "studio-workflow",
+      "outcome": "Review an exact variant against an exact requirement",
+      "acceptance": "Use the corresponding W capability acceptance in docs/AUTHORING_WORKFLOW.md; implementation remains separately evidenced.",
+      "sourceDocument": "docs/AUTHORING_WORKFLOW.md"
+    },
+    {
+      "id": "workflow:W06",
+      "kind": "capability",
+      "label": "Select exact compatible revisions for a build",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "studio-workflow",
+      "outcome": "Select exact compatible revisions for a build",
+      "acceptance": "Use the corresponding W capability acceptance in docs/AUTHORING_WORKFLOW.md; implementation remains separately evidenced.",
+      "sourceDocument": "docs/AUTHORING_WORKFLOW.md"
+    },
+    {
+      "id": "workflow:W07",
+      "kind": "capability",
+      "label": "Reopen and trace the contribution",
+      "revision": 1,
+      "status": "proposed",
+      "domain": "studio-workflow",
+      "outcome": "Reopen and trace the contribution",
+      "acceptance": "Use the corresponding W capability acceptance in docs/AUTHORING_WORKFLOW.md; implementation remains separately evidenced.",
+      "sourceDocument": "docs/AUTHORING_WORKFLOW.md"
+    },
+    {
+      "id": "bstw:work:resident-brief",
+      "kind": "work",
+      "label": "Prepare resident brief",
+      "revision": 1,
+      "status": "proposed",
+      "brief": "Resolve the bounded creative/input choices named in this gap with the owner; preserve established scope.",
+      "acceptance": "Save the chosen brief with source, exact requirement revision, required outputs and observable checks; keep unresolved details explicit.",
+      "queueState": "proposal-outside-current-work-queue",
+      "assignedTo": null,
+      "effortHours": null
+    },
+    {
+      "id": "bstw:work:quest-brief",
+      "kind": "work",
+      "label": "Prepare quest brief",
+      "revision": 1,
+      "status": "proposed",
+      "brief": "Resolve the bounded creative/input choices named in this gap with the owner; preserve established scope.",
+      "acceptance": "Save the chosen brief with source, exact requirement revision, required outputs and observable checks; keep unresolved details explicit.",
+      "queueState": "proposal-outside-current-work-queue",
+      "assignedTo": null,
+      "effortHours": null
+    },
+    {
+      "id": "bstw:work:access-brief",
+      "kind": "work",
+      "label": "Prepare access brief",
+      "revision": 1,
+      "status": "proposed",
+      "brief": "Resolve the bounded creative/input choices named in this gap with the owner; preserve established scope.",
+      "acceptance": "Save the chosen brief with source, exact requirement revision, required outputs and observable checks; keep unresolved details explicit.",
+      "queueState": "proposal-outside-current-work-queue",
+      "assignedTo": null,
+      "effortHours": null
+    }
+  ],
+  "compositions": [
+    {
+      "id": "bstw:composition:demo",
+      "label": "Complete demo candidate",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "bstw:capability:complete-demo",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "launch",
+          "capability": "player:C01",
+          "composition": "bstw:composition:launch"
+        },
+        {
+          "id": "orientation",
+          "capability": "player:C02"
+        },
+        {
+          "id": "world",
+          "capability": "bstw:capability:connected-world",
+          "composition": "bstw:composition:world"
+        },
+        {
+          "id": "conversations",
+          "capability": "player:C03",
+          "composition": "bstw:composition:resident"
+        },
+        {
+          "id": "quest",
+          "capability": "bstw:capability:quest",
+          "composition": "bstw:composition:quest"
+        },
+        {
+          "id": "access",
+          "capability": "bstw:capability:access",
+          "composition": "bstw:composition:access"
+        },
+        {
+          "id": "discoveries",
+          "capability": "player:C04",
+          "composition": "bstw:composition:progress"
+        },
+        {
+          "id": "finish",
+          "capability": "player:C05",
+          "composition": "bstw:composition:finish"
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "launch",
+          "toPart": "world",
+          "contract": "Same authored player/session crosses from the opening cave into the connected route."
+        },
+        {
+          "fromPart": "orientation",
+          "toPart": "discoveries",
+          "contract": "Authored guidance communicates the selected investigation goal."
+        },
+        {
+          "fromPart": "conversations",
+          "toPart": "discoveries",
+          "contract": "Only explicitly selected interactions award discovery progress; no automatic quest/countdown linkage."
+        },
+        {
+          "fromPart": "discoveries",
+          "toPart": "finish",
+          "contract": "Chosen completion predicate consumes the authored progress state."
+        },
+        {
+          "fromPart": "quest",
+          "toPart": "finish",
+          "contract": "Fresh replay resets quest state along with other relevant session facts."
+        }
+      ],
+      "acceptance": "Normal Play exercises the agreed beginning, middle, ending and clean replay on an exact selected build.",
+      "assetIds": [
+        "BSTW-CONFIG"
+      ],
+      "decisionIds": [
+        "D-CLUES",
+        "D-ENDING",
+        "D-SYSTEMS"
+      ],
+      "gaps": [
+        "bstw:gap:launch-vs-full-build",
+        "bstw:gap:runtime-proof",
+        "bstw:gap:actual-variants"
+      ],
+      "scopeId": "scope:whole-demo"
+    },
+    {
+      "id": "bstw:composition:launch",
+      "label": "First playable cave",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "player:C01",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "terrain",
+          "capability": "bstw:capability:display-terrain",
+          "assetIds": [
+            "A01",
+            "A05"
+          ]
+        },
+        {
+          "id": "character",
+          "capability": "bstw:capability:display-bruce",
+          "assetIds": [
+            "A02",
+            "A03",
+            "A04"
+          ]
+        },
+        {
+          "id": "movement",
+          "capability": "bstw:capability:move-player"
+        },
+        {
+          "id": "bounds",
+          "capability": "bstw:capability:collision"
+        },
+        {
+          "id": "fresh-start",
+          "capability": "bstw:capability:reset"
+        },
+        {
+          "id": "configure",
+          "capability": "bstw:capability:launch-session",
+          "assetIds": [
+            "A06"
+          ]
+        },
+        {
+          "id": "package",
+          "capability": "bstw:capability:resolve-bundle",
+          "assetIds": [
+            "A06"
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "terrain",
+          "toPart": "bounds",
+          "contract": "Collision belongs to board data; the exit-edge artwork alone does not define passability."
+        },
+        {
+          "fromPart": "character",
+          "toPart": "movement",
+          "contract": "Movement direction selects the corresponding character animation."
+        },
+        {
+          "fromPart": "configure",
+          "toPart": "fresh-start",
+          "contract": "GAM references A04 and A05; authored initial spawn/session state is restored."
+        },
+        {
+          "fromPart": "package",
+          "toPart": "configure",
+          "contract": "Every referenced packaged asset resolves to the intended exact revision."
+        }
+      ],
+      "acceptance": "Upload the resolved launch ZIP → normal Play → see Bruce in the cave → walk and check collision → Reset to authored spawn.",
+      "assetIds": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06"
+      ],
+      "decisionIds": [
+        "D-ART",
+        "D-BRUCE"
+      ],
+      "gaps": [],
+      "scopeId": "scope:launch"
+    },
+    {
+      "id": "bstw:composition:world",
+      "label": "Cave to island and village route",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "bstw:capability:connected-world",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "departure",
+          "capability": "bstw:capability:one-way-exit"
+        },
+        {
+          "id": "connections",
+          "capability": "bstw:capability:transfer"
+        },
+        {
+          "id": "bridge",
+          "capability": "bstw:capability:bridge"
+        },
+        {
+          "id": "terrain",
+          "capability": "bstw:capability:display-terrain"
+        },
+        {
+          "id": "movement",
+          "capability": "bstw:capability:move-player"
+        },
+        {
+          "id": "bounds",
+          "capability": "bstw:capability:collision"
+        },
+        {
+          "id": "scroll",
+          "capability": "bstw:capability:camera"
+        },
+        {
+          "id": "state",
+          "capability": "bstw:capability:state"
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "departure",
+          "toPart": "connections",
+          "contract": "Cave exit reaches the cliff approach; no authored return into the cave."
+        },
+        {
+          "fromPart": "connections",
+          "toPart": "bridge",
+          "contract": "Road fork leads left to broken bridge and right toward village."
+        },
+        {
+          "fromPart": "bridge",
+          "toPart": "bounds",
+          "contract": "Blocked crossing remains impassable while the mainland is visible."
+        },
+        {
+          "fromPart": "connections",
+          "toPart": "state",
+          "contract": "Relevant session state survives town entry and return."
+        },
+        {
+          "fromPart": "movement",
+          "toPart": "scroll",
+          "contract": "Camera follows movement across the chosen scrolling town bounds."
+        }
+      ],
+      "acceptance": "Walk cave → cliff climb → road fork; verify bridge and town branches, one-way departure, camera and permitted return.",
+      "assetIds": [
+        "A05",
+        "BSTW-ART-ISLAND",
+        "BSTW-BOARD-ISLAND",
+        "BSTW-ART-TOWN",
+        "BSTW-BOARD-TOWN"
+      ],
+      "decisionIds": [
+        "D-ROUTE"
+      ],
+      "gaps": [
+        "bstw:gap:runtime-proof"
+      ],
+      "scopeId": "scope:world"
+    },
+    {
+      "id": "bstw:composition:resident",
+      "label": "Meaningful resident interaction",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "player:C03",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "object",
+          "capability": "bstw:capability:display-object",
+          "assetIds": [
+            "BSTW-RESIDENTS"
+          ]
+        },
+        {
+          "id": "binding",
+          "capability": "bstw:capability:activate"
+        },
+        {
+          "id": "response",
+          "capability": "bstw:capability:dialogue"
+        },
+        {
+          "id": "state",
+          "capability": "bstw:capability:state"
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "object",
+          "toPart": "binding",
+          "contract": "Placed resident resolves its authored activation/program link."
+        },
+        {
+          "fromPart": "binding",
+          "toPart": "response",
+          "contract": "Activation invokes the intended procedural response."
+        },
+        {
+          "fromPart": "state",
+          "toPart": "response",
+          "contract": "Chosen repeat/quest-sensitive responses read explicit state."
+        }
+      ],
+      "acceptance": "Inspect placement/source links, then talk in normal Play and verify selected first/repeat responses.",
+      "assetIds": [
+        "BSTW-RESIDENTS"
+      ],
+      "decisionIds": [],
+      "gaps": [
+        "bstw:gap:resident-brief"
+      ],
+      "scopeId": "scope:interactions"
+    },
+    {
+      "id": "bstw:composition:quest",
+      "label": "Request → acquire → return → complete once",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "bstw:capability:quest",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "response",
+          "capability": "bstw:capability:dialogue"
+        },
+        {
+          "id": "activation",
+          "capability": "bstw:capability:activate"
+        },
+        {
+          "id": "acquisition",
+          "capability": "bstw:capability:acquire-item"
+        },
+        {
+          "id": "state",
+          "capability": "bstw:capability:state"
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "activation",
+          "toPart": "response",
+          "contract": "Request and turn-in interactions invoke the correct programs."
+        },
+        {
+          "fromPart": "response",
+          "toPart": "state",
+          "contract": "Acceptance/turn-in changes the selected quest stage."
+        },
+        {
+          "fromPart": "acquisition",
+          "toPart": "state",
+          "contract": "Acquisition records possession according to the chosen rules."
+        },
+        {
+          "fromPart": "state",
+          "toPart": "response",
+          "contract": "Completion/repeat response checks both quest stage and possession; complete-once guard is explicit."
+        }
+      ],
+      "acceptance": "Test accept, acquire, return, already-complete and relevant out-of-order cases; countdown changes only if the owner explicitly links this quest.",
+      "assetIds": [
+        "BSTW-QUEST",
+        "BSTW-RESIDENTS"
+      ],
+      "decisionIds": [],
+      "gaps": [
+        "bstw:gap:quest-brief"
+      ],
+      "scopeId": "scope:interactions"
+    },
+    {
+      "id": "bstw:composition:access",
+      "label": "Item-controlled access",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "bstw:capability:access",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "acquisition",
+          "capability": "bstw:capability:acquire-item"
+        },
+        {
+          "id": "activation",
+          "capability": "bstw:capability:activate"
+        },
+        {
+          "id": "use",
+          "capability": "bstw:capability:use-item"
+        },
+        {
+          "id": "state",
+          "capability": "bstw:capability:state"
+        },
+        {
+          "id": "bounds",
+          "capability": "bstw:capability:collision"
+        },
+        {
+          "id": "transfer",
+          "capability": "bstw:capability:transfer",
+          "when": {
+            "equals": {
+              "assumption": "bstw.graph.accessUsesTransfer",
+              "value": true
+            }
+          }
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "acquisition",
+          "toPart": "use",
+          "contract": "The selected item/possession predicate permits use."
+        },
+        {
+          "fromPart": "activation",
+          "toPart": "use",
+          "contract": "The chosen door/lock interaction invokes use logic."
+        },
+        {
+          "fromPart": "use",
+          "toPart": "state",
+          "contract": "Successful use updates access/consumption state according to the brief."
+        },
+        {
+          "fromPart": "state",
+          "toPart": "bounds",
+          "contract": "Passage becomes available according to the selected representation."
+        }
+      ],
+      "acceptance": "Access fails before the selected condition and succeeds afterward; verify repeat use and destination only when selected.",
+      "assetIds": [
+        "BSTW-ACCESS"
+      ],
+      "decisionIds": [],
+      "gaps": [
+        "bstw:gap:access-brief"
+      ],
+      "scopeId": "scope:interactions"
+    },
+    {
+      "id": "bstw:composition:progress",
+      "label": "Discoveries and countdown",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "player:C04",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "activation",
+          "capability": "bstw:capability:activate"
+        },
+        {
+          "id": "once",
+          "capability": "bstw:capability:discovery-once"
+        },
+        {
+          "id": "state",
+          "capability": "bstw:capability:state"
+        },
+        {
+          "id": "countdown",
+          "capability": "bstw:capability:countdown"
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "activation",
+          "toPart": "once",
+          "contract": "Only selected authored discovery triggers enter the award path."
+        },
+        {
+          "fromPart": "once",
+          "toPart": "state",
+          "contract": "Discovery identity is marked before another activation can award it again."
+        },
+        {
+          "fromPart": "state",
+          "toPart": "countdown",
+          "contract": "Remaining count is consistent with the selected discoveries and initial target."
+        }
+      ],
+      "acceptance": "Repeat discoveries in varied order; awards occur once; bridge interaction leaves progress unchanged.",
+      "assetIds": [
+        "BSTW-STORY",
+        "BSTW-PRG-ROUTE"
+      ],
+      "decisionIds": [
+        "D-CLUES"
+      ],
+      "gaps": [],
+      "scopeId": "scope:ending"
+    },
+    {
+      "id": "bstw:composition:finish",
+      "label": "Ending and clean replay",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "player:C05",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "state",
+          "capability": "bstw:capability:state"
+        },
+        {
+          "id": "ending",
+          "capability": "bstw:capability:ending"
+        },
+        {
+          "id": "replay",
+          "capability": "bstw:capability:reset"
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "state",
+          "toPart": "ending",
+          "contract": "Selected completion condition is evaluated from authored session facts."
+        },
+        {
+          "fromPart": "ending",
+          "toPart": "replay",
+          "contract": "Replay restores the authored opening state and all relevant progress/access/quest facts."
+        }
+      ],
+      "acceptance": "Reach the owner-selected ending through normal Play and verify clean replay; exact trigger and presentation remain open.",
+      "assetIds": [
+        "BSTW-PRG-END",
+        "BSTW-CONFIG"
+      ],
+      "decisionIds": [
+        "D-ENDING"
+      ],
+      "gaps": [],
+      "scopeId": "scope:ending"
+    },
+    {
+      "id": "bstw:composition:tile-new",
+      "label": "New-art tile supply",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "bstw:capability:supply-tile",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "brief",
+          "capability": "person:creative-direction"
+        },
+        {
+          "id": "draw",
+          "capability": "authoring:C01"
+        },
+        {
+          "id": "profile",
+          "capability": "bstw:capability:art-source"
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "brief",
+          "toPart": "draw",
+          "contract": "Chosen tile role/dimensions/style constrain drawing."
+        },
+        {
+          "fromPart": "profile",
+          "toPart": "draw",
+          "contract": "The selected diagnostic/production quality profile constrains the drawing route."
+        }
+      ],
+      "acceptance": "Save/reopen source pixels and check the bounded tile brief; exact tool support remains separately evidenced.",
+      "assetIds": [],
+      "decisionIds": [
+        "D-ART"
+      ],
+      "gaps": [],
+      "scopeId": "scope:artwork"
+    },
+    {
+      "id": "bstw:composition:tile-import",
+      "label": "Imported-art tile supply alternative",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "bstw:capability:supply-tile",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "import",
+          "capability": "authoring:C13"
+        },
+        {
+          "id": "profile",
+          "capability": "bstw:capability:art-source"
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "profile",
+          "toPart": "import",
+          "contract": "Eligible input art has source/provenance and satisfies selected output constraints."
+        }
+      ],
+      "acceptance": "Check imported pixels/dimensions and editable-source obligations; new drawing is unnecessary for unchanged eligible art.",
+      "assetIds": [],
+      "decisionIds": [],
+      "gaps": [],
+      "scopeId": "scope:artwork"
+    },
+    {
+      "id": "bstw:composition:tile-existing",
+      "label": "Authorized existing-TST supply alternative",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "bstw:capability:supply-tile",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "open",
+          "capability": "authoring:C14"
+        }
+      ],
+      "connections": [],
+      "acceptance": "Open eligible, authorized TST artwork with original numbered slots; original private BSTW art is not authorized for reuse by this plan.",
+      "assetIds": [],
+      "decisionIds": [],
+      "gaps": [],
+      "scopeId": "scope:artwork"
+    },
+    {
+      "id": "bstw:composition:tileset",
+      "label": "Indexed terrain tileset production",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "bstw:capability:supply-tileset",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "art",
+          "capability": "bstw:capability:supply-tile"
+        },
+        {
+          "id": "assembly",
+          "capability": "authoring:C15"
+        },
+        {
+          "id": "export",
+          "capability": "authoring:C16"
+        },
+        {
+          "id": "transparency",
+          "capability": "authoring:C17",
+          "when": {
+            "equals": {
+              "assumption": "bstw.graph.transparencyRequired",
+              "value": true
+            }
+          }
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "art",
+          "toPart": "assembly",
+          "contract": "Enough selected tile revisions cover the required roles; one tile cannot fulfill the whole set."
+        },
+        {
+          "fromPart": "assembly",
+          "toPart": "export",
+          "contract": "Numbered slots retain their identities/order across editable source and compatible output."
+        },
+        {
+          "fromPart": "transparency",
+          "toPart": "export",
+          "contract": "When required, the selected transparency representation survives export.",
+          "when": {
+            "equals": {
+              "assumption": "bstw.graph.transparencyRequired",
+              "value": true
+            }
+          }
+        }
+      ],
+      "acceptance": "Inspect TST count/appearance/slots and verify a consuming board reference after replacement; all required terrain roles need coverage.",
+      "assetIds": [],
+      "decisionIds": [],
+      "gaps": [],
+      "illustratedByAssetIds": [
+        "A01"
+      ],
+      "scopeId": "scope:artwork"
+    },
+    {
+      "id": "bstw:composition:contribution",
+      "label": "Contextual contribution loop",
+      "revision": 1,
+      "status": "candidate-design",
+      "provides": "bstw:capability:submit-work",
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "connect",
+          "capability": "workflow:W01"
+        },
+        {
+          "id": "find",
+          "capability": "workflow:W02"
+        },
+        {
+          "id": "open",
+          "capability": "workflow:W03"
+        },
+        {
+          "id": "submit",
+          "capability": "workflow:W04"
+        },
+        {
+          "id": "reopen",
+          "capability": "workflow:W07"
+        }
+      ],
+      "connections": [
+        {
+          "fromPart": "open",
+          "toPart": "submit",
+          "contract": "Project, exact requirement, work item and chosen production route stay attached to the saved proposed revision."
+        },
+        {
+          "fromPart": "submit",
+          "toPart": "reopen",
+          "contract": "Saved source/output bytes or durable references resolve after a fresh session."
+        }
+      ],
+      "acceptance": "Reopen the same assignment and exact saved variant with provenance; no automatic review or build selection.",
+      "assetIds": [],
+      "decisionIds": [],
+      "gaps": [
+        "bstw:gap:actual-variants",
+        "bstw:gap:role-viewer"
+      ],
+      "scopeId": "scope:studio"
+    }
+  ],
+  "links": [
+    {
+      "fromId": "A01",
+      "toId": "bstw:capability:supply-tileset",
+      "kind": "needs-capability",
+      "reason": "Proposed production boundary; alternatives and exact per-asset briefs remain explicit.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "BSTW-ART-ISLAND",
+      "toId": "bstw:capability:supply-tileset",
+      "kind": "needs-capability",
+      "reason": "Proposed production boundary; alternatives and exact per-asset briefs remain explicit.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "BSTW-ART-TOWN",
+      "toId": "bstw:capability:supply-tileset",
+      "kind": "needs-capability",
+      "reason": "Proposed production boundary; alternatives and exact per-asset briefs remain explicit.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "A03",
+      "toId": "authoring:C02",
+      "kind": "needs-capability",
+      "reason": "Candidate connection traced to recovered intake; does not claim a produced asset.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "A04",
+      "toId": "authoring:C03",
+      "kind": "needs-capability",
+      "reason": "Candidate connection traced to recovered intake; does not claim a produced asset.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "A05",
+      "toId": "authoring:C04",
+      "kind": "needs-capability",
+      "reason": "Candidate connection traced to recovered intake; does not claim a produced asset.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "A06",
+      "toId": "authoring:C05",
+      "kind": "needs-capability",
+      "reason": "Candidate connection traced to recovered intake; does not claim a produced asset.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "A06",
+      "toId": "authoring:C06",
+      "kind": "needs-capability",
+      "reason": "Candidate connection traced to recovered intake; does not claim a produced asset.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "BSTW-QUEST",
+      "toId": "bstw:capability:quest",
+      "kind": "supports-outcome",
+      "reason": "Candidate connection traced to recovered intake; does not claim a produced asset.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "BSTW-ACCESS",
+      "toId": "bstw:capability:access",
+      "kind": "supports-outcome",
+      "reason": "Candidate connection traced to recovered intake; does not claim a produced asset.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "BSTW-RESIDENTS",
+      "toId": "player:C03",
+      "kind": "supports-outcome",
+      "reason": "Candidate connection traced to recovered intake; does not claim a produced asset.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "BSTW-PRG-ROUTE",
+      "toId": "player:C04",
+      "kind": "supports-outcome",
+      "reason": "Candidate connection traced to recovered intake; does not claim a produced asset.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "BSTW-PRG-END",
+      "toId": "player:C05",
+      "kind": "supports-outcome",
+      "reason": "Candidate connection traced to recovered intake; does not claim a produced asset.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:resident-brief",
+      "toId": "BSTW-W-RESIDENT",
+      "kind": "affects",
+      "reason": "The existing route requires an input with no producer recorded.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:resident-brief",
+      "toId": "input:resident-brief",
+      "kind": "explains-gap",
+      "reason": "Missing producer/brief is preserved for curation.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:work:resident-brief",
+      "toId": "input:resident-brief",
+      "kind": "may-produce",
+      "reason": "Proposed enabling work; it has not produced a brief or changed baseline readiness.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:work:resident-brief",
+      "toId": "BSTW-RESIDENTS",
+      "kind": "contributes-to",
+      "reason": "Proposed brief work for the recorded asset need.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:work:resident-brief",
+      "toId": "person:creative-direction",
+      "kind": "route-requires-skill",
+      "reason": "Creative choices require the owner’s direction; this is no staffing commitment.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:resident-brief",
+      "toId": "bstw:work:resident-brief",
+      "kind": "candidate-enabling-work",
+      "reason": "Candidate response to the recorded input-producer gap.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:quest-brief",
+      "toId": "BSTW-W-QUEST",
+      "kind": "affects",
+      "reason": "The existing route requires an input with no producer recorded.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:quest-brief",
+      "toId": "input:quest-brief",
+      "kind": "explains-gap",
+      "reason": "Missing producer/brief is preserved for curation.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:work:quest-brief",
+      "toId": "input:quest-brief",
+      "kind": "may-produce",
+      "reason": "Proposed enabling work; it has not produced a brief or changed baseline readiness.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:work:quest-brief",
+      "toId": "BSTW-QUEST",
+      "kind": "contributes-to",
+      "reason": "Proposed brief work for the recorded asset need.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:work:quest-brief",
+      "toId": "person:creative-direction",
+      "kind": "route-requires-skill",
+      "reason": "Creative choices require the owner’s direction; this is no staffing commitment.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:quest-brief",
+      "toId": "bstw:work:quest-brief",
+      "kind": "candidate-enabling-work",
+      "reason": "Candidate response to the recorded input-producer gap.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:access-brief",
+      "toId": "BSTW-W-ACCESS",
+      "kind": "affects",
+      "reason": "The existing route requires an input with no producer recorded.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:access-brief",
+      "toId": "input:access-brief",
+      "kind": "explains-gap",
+      "reason": "Missing producer/brief is preserved for curation.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:work:access-brief",
+      "toId": "input:access-brief",
+      "kind": "may-produce",
+      "reason": "Proposed enabling work; it has not produced a brief or changed baseline readiness.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:work:access-brief",
+      "toId": "BSTW-ACCESS",
+      "kind": "contributes-to",
+      "reason": "Proposed brief work for the recorded asset need.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:work:access-brief",
+      "toId": "person:creative-direction",
+      "kind": "route-requires-skill",
+      "reason": "Creative choices require the owner’s direction; this is no staffing commitment.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:access-brief",
+      "toId": "bstw:work:access-brief",
+      "kind": "candidate-enabling-work",
+      "reason": "Candidate response to the recorded input-producer gap.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:capability:art-source",
+      "toId": "profile:basic-pixel",
+      "kind": "has-profile",
+      "reason": "The basic diagnostic profile has a deliberately bounded acceptance scope.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:capability:art-source",
+      "toId": "profile:production-art",
+      "kind": "has-profile",
+      "reason": "Production quality requirements and remaining acceptance gaps are explicit.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:launch-vs-full-build",
+      "toId": "BSTW-W-INTEGRATE",
+      "kind": "affects",
+      "reason": "Explicit modeling/evidence gap, not an automatic plan mutation.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:team-size",
+      "toId": "record:studio",
+      "kind": "affects",
+      "reason": "Explicit modeling/evidence gap, not an automatic plan mutation.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:actual-variants",
+      "toId": "record:project",
+      "kind": "affects",
+      "reason": "Explicit modeling/evidence gap, not an automatic plan mutation.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "bstw:gap:runtime-proof",
+      "toId": "BSTW-W-VERIFY",
+      "kind": "affects",
+      "reason": "Explicit modeling/evidence gap, not an automatic plan mutation.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "role:director",
+      "toId": "person:creative-direction",
+      "kind": "perspective-contribution",
+      "reason": "Suggested focus for this hat; grants no authority, assignment, skill or account claim.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "role:worker",
+      "toId": "bstw:capability:submit-work",
+      "kind": "perspective-contribution",
+      "reason": "Suggested focus for this hat; grants no authority, assignment, skill or account claim.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "role:gardener",
+      "toId": "bstw:capability:prepare-work",
+      "kind": "perspective-contribution",
+      "reason": "Suggested focus for this hat; grants no authority, assignment, skill or account claim.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "role:squirrel",
+      "toId": "bstw:capability:curate-graph",
+      "kind": "perspective-contribution",
+      "reason": "Suggested focus for this hat; grants no authority, assignment, skill or account claim.",
+      "status": "proposed"
+    },
+    {
+      "fromId": "role:discipline-lead",
+      "toId": "workflow:W05",
+      "kind": "perspective-contribution",
+      "reason": "Suggested focus for this hat; grants no authority, assignment, skill or account claim.",
+      "status": "proposed"
+    }
+  ],
+  "lenses": [
+    {
+      "id": "lens:director-demo",
+      "label": "Director Demo",
+      "roleId": "role:director",
+      "scale": "whole-game",
+      "scopeId": "scope:whole-demo",
+      "scenarioId": "S0",
+      "focusIds": [
+        "bstw:capability:complete-demo"
+      ],
+      "nodeKinds": [
+        "capability",
+        "composition",
+        "composition-part",
+        "asset-need",
+        "decision",
+        "modeling-gap",
+        "connection-contract"
+      ],
+      "edgeKinds": [
+        "provides",
+        "has-part",
+        "requires-capability",
+        "supplied-by",
+        "requires-asset",
+        "contributes-to",
+        "supports-outcome",
+        "needs-capability",
+        "affects",
+        "explains-gap",
+        "decision-needed",
+        "has-gap",
+        "connects-from",
+        "connects-to",
+        "depends-on",
+        "requires-input",
+        "may-produce",
+        "has-route",
+        "route-requires-capability",
+        "route-requires-skill",
+        "route-requires-tool",
+        "requires-member",
+        "milestone-member",
+        "scenario-result",
+        "evaluates",
+        "has-evaluated-work",
+        "has-evaluated-route",
+        "evaluates-route",
+        "candidate-enabling-work",
+        "has-profile"
+      ],
+      "hops": 3,
+      "maxNodes": 36,
+      "question": "Which intended experiences are connected, undecided or missing evidence?",
+      "policy": "Read-only bounded neighborhood; disclose omitted nodes/edges and boundary stubs. Role/scale/scope/focus are independent inputs; presets confer no permissions."
+    },
+    {
+      "id": "lens:director-launch",
+      "label": "Director Launch",
+      "roleId": "role:director",
+      "scale": "playable-scene",
+      "scopeId": "scope:launch",
+      "scenarioId": "S0",
+      "focusIds": [
+        "bstw:composition:launch"
+      ],
+      "nodeKinds": [
+        "capability",
+        "composition",
+        "composition-part",
+        "asset-need",
+        "decision",
+        "modeling-gap",
+        "connection-contract"
+      ],
+      "edgeKinds": [
+        "provides",
+        "has-part",
+        "requires-capability",
+        "supplied-by",
+        "requires-asset",
+        "contributes-to",
+        "supports-outcome",
+        "needs-capability",
+        "affects",
+        "explains-gap",
+        "decision-needed",
+        "has-gap",
+        "connects-from",
+        "connects-to",
+        "depends-on",
+        "requires-input",
+        "may-produce",
+        "has-route",
+        "route-requires-capability",
+        "route-requires-skill",
+        "route-requires-tool",
+        "requires-member",
+        "milestone-member",
+        "scenario-result",
+        "evaluates",
+        "has-evaluated-work",
+        "has-evaluated-route",
+        "evaluates-route",
+        "candidate-enabling-work",
+        "has-profile"
+      ],
+      "hops": 2,
+      "maxNodes": 32,
+      "question": "What must come together for the first playable cave?",
+      "policy": "Read-only bounded neighborhood; disclose omitted nodes/edges and boundary stubs. Role/scale/scope/focus are independent inputs; presets confer no permissions."
+    },
+    {
+      "id": "lens:worker-cave-tile",
+      "label": "Worker Cave Tile",
+      "roleId": "role:worker",
+      "scale": "one-contribution",
+      "scopeId": "scope:artwork",
+      "scenarioId": "S0",
+      "focusIds": [
+        "BSTW-W-TILE-CAVE"
+      ],
+      "nodeKinds": [
+        "work",
+        "asset-need",
+        "production-route",
+        "input",
+        "capability",
+        "tool",
+        "decision",
+        "profile",
+        "quality",
+        "evaluation",
+        "evaluated-work",
+        "evaluated-route",
+        "modeling-gap"
+      ],
+      "edgeKinds": [
+        "provides",
+        "has-part",
+        "requires-capability",
+        "supplied-by",
+        "requires-asset",
+        "contributes-to",
+        "supports-outcome",
+        "needs-capability",
+        "affects",
+        "explains-gap",
+        "decision-needed",
+        "has-gap",
+        "connects-from",
+        "connects-to",
+        "depends-on",
+        "requires-input",
+        "may-produce",
+        "has-route",
+        "route-requires-capability",
+        "route-requires-skill",
+        "route-requires-tool",
+        "requires-member",
+        "milestone-member",
+        "scenario-result",
+        "evaluates",
+        "has-evaluated-work",
+        "has-evaluated-route",
+        "evaluates-route",
+        "candidate-enabling-work",
+        "has-profile"
+      ],
+      "hops": 3,
+      "maxNodes": 35,
+      "question": "What do I need to create this tile, what is missing, and where does its proposed revision belong?",
+      "policy": "Read-only bounded neighborhood; disclose omitted nodes/edges and boundary stubs. Role/scale/scope/focus are independent inputs; presets confer no permissions."
+    },
+    {
+      "id": "lens:worker-quest",
+      "label": "Worker Quest",
+      "roleId": "role:worker",
+      "scale": "interaction-loop",
+      "scopeId": "scope:interactions",
+      "scenarioId": "S0",
+      "focusIds": [
+        "BSTW-W-QUEST",
+        "bstw:composition:quest"
+      ],
+      "nodeKinds": [
+        "work",
+        "asset-need",
+        "input",
+        "composition",
+        "composition-part",
+        "connection-contract",
+        "capability",
+        "production-route",
+        "modeling-gap"
+      ],
+      "edgeKinds": [
+        "provides",
+        "has-part",
+        "requires-capability",
+        "supplied-by",
+        "requires-asset",
+        "contributes-to",
+        "supports-outcome",
+        "needs-capability",
+        "affects",
+        "explains-gap",
+        "decision-needed",
+        "has-gap",
+        "connects-from",
+        "connects-to",
+        "depends-on",
+        "requires-input",
+        "may-produce",
+        "has-route",
+        "route-requires-capability",
+        "route-requires-skill",
+        "route-requires-tool",
+        "requires-member",
+        "milestone-member",
+        "scenario-result",
+        "evaluates",
+        "has-evaluated-work",
+        "has-evaluated-route",
+        "evaluates-route",
+        "candidate-enabling-work",
+        "has-profile"
+      ],
+      "hops": 2,
+      "maxNodes": 35,
+      "question": "Which quest states/connections must be implemented, and which brief is still missing?",
+      "policy": "Read-only bounded neighborhood; disclose omitted nodes/edges and boundary stubs. Role/scale/scope/focus are independent inputs; presets confer no permissions."
+    },
+    {
+      "id": "lens:gardener-launch",
+      "label": "Gardener Launch",
+      "roleId": "role:gardener",
+      "scale": "deliverable-preparation",
+      "scopeId": "scope:launch",
+      "scenarioId": "S0",
+      "focusIds": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06"
+      ],
+      "nodeKinds": [
+        "asset-need",
+        "work",
+        "input",
+        "production-route",
+        "capability",
+        "decision",
+        "modeling-gap"
+      ],
+      "edgeKinds": [
+        "provides",
+        "has-part",
+        "requires-capability",
+        "supplied-by",
+        "requires-asset",
+        "contributes-to",
+        "supports-outcome",
+        "needs-capability",
+        "affects",
+        "explains-gap",
+        "decision-needed",
+        "has-gap",
+        "connects-from",
+        "connects-to",
+        "depends-on",
+        "requires-input",
+        "may-produce",
+        "has-route",
+        "route-requires-capability",
+        "route-requires-skill",
+        "route-requires-tool",
+        "requires-member",
+        "milestone-member",
+        "scenario-result",
+        "evaluates",
+        "has-evaluated-work",
+        "has-evaluated-route",
+        "evaluates-route",
+        "candidate-enabling-work",
+        "has-profile"
+      ],
+      "hops": 2,
+      "maxNodes": 45,
+      "question": "Which briefs, inputs and handoffs would make launch work actionable?",
+      "policy": "Read-only bounded neighborhood; disclose omitted nodes/edges and boundary stubs. Role/scale/scope/focus are independent inputs; presets confer no permissions."
+    },
+    {
+      "id": "lens:squirrel-game",
+      "label": "Squirrel Game",
+      "roleId": "role:squirrel",
+      "scale": "whole-game-composition",
+      "scopeId": "scope:whole-demo",
+      "scenarioId": "S0",
+      "focusIds": [
+        "bstw:composition:demo"
+      ],
+      "nodeKinds": [
+        "capability",
+        "composition",
+        "composition-part",
+        "connection-contract",
+        "asset-need",
+        "decision",
+        "modeling-gap"
+      ],
+      "edgeKinds": [
+        "provides",
+        "has-part",
+        "requires-capability",
+        "supplied-by",
+        "requires-asset",
+        "contributes-to",
+        "supports-outcome",
+        "needs-capability",
+        "affects",
+        "explains-gap",
+        "decision-needed",
+        "has-gap",
+        "connects-from",
+        "connects-to",
+        "depends-on",
+        "requires-input",
+        "may-produce",
+        "has-route",
+        "route-requires-capability",
+        "route-requires-skill",
+        "route-requires-tool",
+        "requires-member",
+        "milestone-member",
+        "scenario-result",
+        "evaluates",
+        "has-evaluated-work",
+        "has-evaluated-route",
+        "evaluates-route",
+        "candidate-enabling-work",
+        "has-profile"
+      ],
+      "hops": 3,
+      "maxNodes": 65,
+      "question": "Where are outcome boundaries, shared capabilities and integration gaps?",
+      "policy": "Read-only bounded neighborhood; disclose omitted nodes/edges and boundary stubs. Role/scale/scope/focus are independent inputs; presets confer no permissions."
+    },
+    {
+      "id": "lens:squirrel-tile",
+      "label": "Squirrel Tile",
+      "roleId": "role:squirrel",
+      "scale": "tile-production-contract",
+      "scopeId": "scope:artwork",
+      "scenarioId": "S0",
+      "focusIds": [
+        "bstw:composition:tileset"
+      ],
+      "nodeKinds": [
+        "capability",
+        "composition",
+        "composition-part",
+        "connection-contract",
+        "assumption",
+        "profile",
+        "quality",
+        "modeling-gap"
+      ],
+      "edgeKinds": [
+        "provides",
+        "has-part",
+        "requires-capability",
+        "supplied-by",
+        "requires-asset",
+        "contributes-to",
+        "supports-outcome",
+        "needs-capability",
+        "affects",
+        "explains-gap",
+        "decision-needed",
+        "has-gap",
+        "connects-from",
+        "connects-to",
+        "depends-on",
+        "requires-input",
+        "may-produce",
+        "has-route",
+        "route-requires-capability",
+        "route-requires-skill",
+        "route-requires-tool",
+        "requires-member",
+        "milestone-member",
+        "scenario-result",
+        "evaluates",
+        "has-evaluated-work",
+        "has-evaluated-route",
+        "evaluates-route",
+        "candidate-enabling-work",
+        "has-profile",
+        "condition-uses",
+        "profile-requires-quality"
+      ],
+      "hops": 4,
+      "maxNodes": 65,
+      "question": "Which alternative routes, slot contracts and conditional transparency requirements matter?",
+      "policy": "Read-only bounded neighborhood; disclose omitted nodes/edges and boundary stubs. Role/scale/scope/focus are independent inputs; presets confer no permissions."
+    },
+    {
+      "id": "lens:squirrel-evidence",
+      "label": "Squirrel Evidence",
+      "roleId": "role:squirrel",
+      "scale": "source-provenance",
+      "scopeId": "scope:studio",
+      "scenarioId": "S0",
+      "focusIds": [
+        "bstw:gap:launch-vs-full-build",
+        "BSTW-W-INTEGRATE"
+      ],
+      "nodeKinds": [
+        "modeling-gap",
+        "work",
+        "input",
+        "asset-need",
+        "source-record",
+        "evidence",
+        "composition"
+      ],
+      "edgeKinds": [
+        "provides",
+        "has-part",
+        "requires-capability",
+        "supplied-by",
+        "requires-asset",
+        "contributes-to",
+        "supports-outcome",
+        "needs-capability",
+        "affects",
+        "explains-gap",
+        "decision-needed",
+        "has-gap",
+        "connects-from",
+        "connects-to",
+        "depends-on",
+        "requires-input",
+        "may-produce",
+        "has-route",
+        "route-requires-capability",
+        "route-requires-skill",
+        "route-requires-tool",
+        "requires-member",
+        "milestone-member",
+        "scenario-result",
+        "evaluates",
+        "has-evaluated-work",
+        "has-evaluated-route",
+        "evaluates-route",
+        "candidate-enabling-work",
+        "has-profile",
+        "defined-in",
+        "cites"
+      ],
+      "hops": 2,
+      "maxNodes": 35,
+      "question": "What source supports this claim and which source relationship is missing?",
+      "policy": "Read-only bounded neighborhood; disclose omitted nodes/edges and boundary stubs. Role/scale/scope/focus are independent inputs; presets confer no permissions."
+    },
+    {
+      "id": "lens:art-lead",
+      "label": "Art Lead",
+      "roleId": "role:discipline-lead",
+      "scale": "artwork-profile",
+      "scopeId": "scope:artwork",
+      "scenarioId": "S0",
+      "focusIds": [
+        "bstw:capability:art-source",
+        "profile:production-art"
+      ],
+      "nodeKinds": [
+        "capability",
+        "profile",
+        "quality",
+        "tool",
+        "support-claim",
+        "modeling-gap",
+        "composition",
+        "composition-part"
+      ],
+      "edgeKinds": [
+        "provides",
+        "has-part",
+        "requires-capability",
+        "supplied-by",
+        "requires-asset",
+        "contributes-to",
+        "supports-outcome",
+        "needs-capability",
+        "affects",
+        "explains-gap",
+        "decision-needed",
+        "has-gap",
+        "connects-from",
+        "connects-to",
+        "depends-on",
+        "requires-input",
+        "may-produce",
+        "has-route",
+        "route-requires-capability",
+        "route-requires-skill",
+        "route-requires-tool",
+        "requires-member",
+        "milestone-member",
+        "scenario-result",
+        "evaluates",
+        "has-evaluated-work",
+        "has-evaluated-route",
+        "evaluates-route",
+        "candidate-enabling-work",
+        "has-profile",
+        "profile-requires-quality",
+        "claims-support",
+        "claim-about",
+        "quality-claim-about"
+      ],
+      "hops": 2,
+      "maxNodes": 35,
+      "question": "What quality is required and what tool/process evidence supports it?",
+      "policy": "Read-only bounded neighborhood; disclose omitted nodes/edges and boundary stubs. Role/scale/scope/focus are independent inputs; presets confer no permissions."
+    }
+  ],
+  "openQuestions": [
+    "Per-resident assets and interaction briefs require further refinement; do not invent dialogue.",
+    "Quest/access brief producer work is not yet recorded.",
+    "Final integration artifact closure is incomplete in the existing work routes.",
+    "Capability graphs may share components across compositions; only mandatory composition-containment cycles are rejected. Gameplay state/return cycles are legitimate.",
+    "No schedule, XP, account service, actual assignment or deployed role viewer is delivered."
+  ]
+}

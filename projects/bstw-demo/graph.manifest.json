@@ -1,0 +1,20 @@
+{
+  "format": "rpgtk-capability-graph-inputs",
+  "version": 1,
+  "id": "bstw-capability-graph-inputs",
+  "revision": 1,
+  "baselineRepository": {
+    "repository": "jmbjr/rpgtk_godot",
+    "commit": "4faa6c13270d3daf79272e511a320b5483fe3c62"
+  },
+  "planningManifest": {
+    "path": "project.manifest.json",
+    "sha256": "eeaeff0490098761f01a66fbd384c0c004f0e0f35430375dff1da3e55a370707"
+  },
+  "model": {
+    "path": "composition.model.json",
+    "id": "bstw-capability-compositions",
+    "revision": 1,
+    "sha256": "616c7dd2a7787304c7e8e99a20ce36352bd6b530c67f46668c1185ee9a35b235"
+  }
+}

@@ -1,5 +1,17 @@
 # Capability progression and assumption-driven feasibility
 
+## Current owner refinement — November 28, 2026
+
+The next presentation/model iteration is a granular capability/composition
+graph viewed through role, scale, scope, focus and question. Start with
+[the graph contract and viewer handoff](CAPABILITY_GRAPH.md) and
+[BSTW's first proposal](../projects/bstw-demo/GRAPH.md). Candidate compositions
+connect supporting abilities and retain combined acceptance; the same role can
+work at multiple scales. Graph and lens export are implemented as data tools;
+role switching and semantic aggregation remain viewer work. The existing
+feasibility model remains authoritative for its scenario results. #146 stays
+paused; source gaps do not authorize invented creative briefs or assets.
+
 Owner direction: November 25, 2026. This is the next foundation milestone. Production implementation in #146 is on hold. The goal is to help a small studio director understand what can be pursued under explicit assumptions without manually reconnecting every requirement.
 
 This document defines the model and acceptance contract. The first feasibility increment extends #149 with applicability, quality-profile and relative time-window evaluation; [STUDIO_PLANNING.md](STUDIO_PLANNING.md) records the implemented boundary and remaining refinement. The [illustrative records](planning/feasibility-example.json) are a design/acceptance example, not another game definition or an input accepted by the current viewer.
