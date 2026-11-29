@@ -1,5 +1,10 @@
 # Capability compositions and role perspectives
 
+For the architecture's own requirements, capability/composition model,
+connection contracts and implementation/evidence map, read
+[STUDIO_ARCHITECTURE_REQUIREMENTS.md](STUDIO_ARCHITECTURE_REQUIREMENTS.md).
+This file continues to own the implemented graph formats and projection contract.
+
 Owner direction, November 28, 2026: retain granular connected information and
 assemble a manageable view using role, scale, scope, focus and the current
 question. The same role can investigate different scales. Director, Worker
