@@ -1,0 +1,5 @@
+# Exact planning/model/source hashes must survive local clones on every OS.
+*.json text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf

@@ -65,6 +65,9 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000/planning/` for Studio or
 `http://localhost:8000/` for Explorer. Studio viewing requires no backend.
+The repository's `.gitattributes` preserves LF line endings for pinned records
+and source documents, including Windows clones, so byte hashes remain portable.
+If your Python launcher is `py`, use `py -3` in place of `python3`.
 For full Explorer sound-bank/PDF/browser-test dependencies, use the existing
 `npm ci` setup; original preparation steps remain. Data checks require Node
 22+ and the source generator requires Python 3. Browser tests also need
