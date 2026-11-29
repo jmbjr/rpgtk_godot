@@ -3,3 +3,5 @@
 body[data-state=loading] main>section:not(.intro),body[data-state=error] main>section:not(.intro){display:none}
 
 select{max-width:100%;min-width:0}.panel{min-width:0}#assumption-controls{margin:1.2rem 0}.not-applicable{color:var(--muted)}
+
+#composition-records p,#shared-capabilities p{overflow-wrap:anywhere}

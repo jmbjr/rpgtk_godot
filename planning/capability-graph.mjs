@@ -1,7 +1,7 @@
 // A read-only graph projection. Domain facts come from records, never from IDs/labels.
 import {validateFeasibility, derivePlan, condition, EVALUATOR_VERSION} from './feasibility.mjs';
 
-export const GRAPH_VERSION = 'rpgtk-capability-graph/0.1.0';
+export const GRAPH_VERSION = 'rpgtk-capability-graph/0.1.1';
 const fail = message => {throw Error(message);};
 const text = (v,label) => typeof v === 'string' && v.trim() ? v : fail(`${label} needs text.`);
 const list = (v,label) => Array.isArray(v) ? v : fail(`${label} needs an array.`);
@@ -258,7 +258,7 @@ export function buildCapabilityGraph(plan, model, {modelSha256, manifestSha256} 
       const from=parts.get(connection.fromPart),to=parts.get(connection.toPart),cp=path+`/connections/${j}`;
       if(!from||!to) fail(`Connection crosses unknown composition parts: ${c.id}`);
       text(connection.contract,'Connection contract');
-      const id=`${c.id}:connection:${connection.fromPart}:${connection.toPart}`;
+      const id=`${c.id}:connection:${connection.id||connection.fromPart+':'+connection.toPart}`;
       node(id,'connection-contract',connection,'model',cp,connection.contract,'proposed');
       modelEdge(id,from,'connects-from',cp);modelEdge(id,to,'connects-to',cp);
       conditions(id,connection.when,'model',cp);

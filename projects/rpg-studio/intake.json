@@ -1,0 +1,47 @@
+{
+  "format": "rpgtk-owner-intake",
+  "version": 1,
+  "id": "rpg-studio-intake",
+  "revision": 1,
+  "status": "owner-directed",
+  "sources": [
+    {
+      "id": "studio-architecture-source",
+      "kind": "repository_document",
+      "location": "docs/STUDIO_ARCHITECTURE_REQUIREMENTS.md",
+      "sha256": "c6d93223311fc139696c84460eace020d6c1682cc04751e1932e2c66e86dd597",
+      "summary": "Canonical architecture requirement/capability/composition tables; generated records are checked projections."
+    },
+    {
+      "id": "studio-owner-direction",
+      "kind": "owner_statement",
+      "location": "projects/rpg-studio/INTAKE.md",
+      "summary": "Studio builds Studio; one current user, the owner. BSTW is held for requirements. Preserve Explorer/Player; share contracts and support browser/local files."
+    }
+  ],
+  "narrativePath": "INTAKE.md",
+  "decisions": [
+    {
+      "id": "studio:decision:priority",
+      "title": "Studio is the active first project; BSTW held as reference",
+      "state": "owner-decided",
+      "sourceIds": [
+        "studio-owner-direction"
+      ]
+    },
+    {
+      "id": "studio:decision:user",
+      "title": "Exactly one current user: the owner",
+      "state": "owner-decided",
+      "sourceIds": [
+        "studio-owner-direction"
+      ]
+    }
+  ],
+  "constraints": [
+    "One actual current user",
+    "Browser first; clonable files",
+    "Preserve Explorer/Player",
+    "BSTW held as requirements reference"
+  ]
+}

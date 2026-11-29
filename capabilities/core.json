@@ -1,0 +1,50 @@
+{
+  "format": "rpgtk-capability-ledger",
+  "version": 1,
+  "id": "rpgtk-shared-core",
+  "revision": 1,
+  "records": [
+    {
+      "id": "person:creative-direction",
+      "label": "Set creative briefs and acceptance",
+      "provider": "person",
+      "namespace": "planning-local",
+      "sourceId": "creative-direction",
+      "kind": "contributor"
+    },
+    {
+      "id": "person:software-development",
+      "label": "Develop and verify authoring tools",
+      "provider": "person",
+      "namespace": "planning-local",
+      "sourceId": "software-development",
+      "kind": "contributor"
+    },
+    {
+      "id": "infrastructure:text-edit",
+      "sourceId": "infrastructure:text-edit",
+      "label": "Edit source files and run development checks",
+      "provider": "tool",
+      "kind": "infrastructure"
+    },
+    {
+      "id": "inspection:assets",
+      "sourceId": "inspection:assets",
+      "label": "Inspect decoded assets and references",
+      "provider": "tool",
+      "kind": "infrastructure"
+    },
+    {
+      "id": "execution:play",
+      "sourceId": "execution:play",
+      "label": "Exercise supported content through normal Play",
+      "provider": "tool",
+      "kind": "infrastructure"
+    }
+  ],
+  "historicalEdges": [],
+  "productionRules": [],
+  "identityNotes": [
+    "Shared definitions preserve existing qualified meanings; pinned legacy snapshots remain unchanged and duplicate IDs must agree."
+  ]
+}

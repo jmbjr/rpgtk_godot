@@ -2,6 +2,18 @@
 
 ## Current owner direction
 
+### Studio builds Studio — current primary project
+
+RPG Studio is active/default, with the owner as its sole current user. BSTW is
+on hold as requirements/reference material. The [workspace contract](WORKSPACE_PROJECTS.md)
+and [Studio project](../projects/rpg-studio/README.md) own the two-project entry,
+shared capability contracts and checked architecture import. Preserve the
+existing Explorer/Player paths; browser-first operation and local cloning use
+the same source files. No MMO/backend, extra staffing or automatic sync is
+required. Earlier BSTW-first milestones below are historical context, not a
+direction to resume game production.
+
+
 ### Connected capability graph and role perspectives — November 28, 2026
 
 The versioned [Studio architecture requirements](STUDIO_ARCHITECTURE_REQUIREMENTS.md)

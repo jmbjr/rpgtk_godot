@@ -1,5 +1,12 @@
 # Capability compositions and role perspectives
 
+The active first project is now [RPG Studio](../projects/rpg-studio/README.md).
+[Workspace records](WORKSPACE_PROJECTS.md) retain BSTW on hold as requirements
+evidence, import Studio architecture definitions and resolve shared capability
+contracts independently of project names. The original BSTW proposal below
+remains a reference dataset.
+
+
 For the architecture's own requirements, capability/composition model,
 connection contracts and implementation/evidence map, read
 [STUDIO_ARCHITECTURE_REQUIREMENTS.md](STUDIO_ARCHITECTURE_REQUIREMENTS.md).
@@ -121,7 +128,7 @@ evidence; retain proposal/assumption states and navigation context; and present
 one worker's purpose, inputs, output, acceptance and submission linkage.
 Do not show the entire graph by default or return to the overloaded
 form/accordion flow. No live role viewer, login, XP, editor or shared submission
-service is delivered. Graph files are not staged by the existing deployment.
+service is delivered. Workspace staging now includes pinned project graph models and catalog sources, while full derived snapshots remain CLI/CI outputs.
 
 ## DODGE boundary
 

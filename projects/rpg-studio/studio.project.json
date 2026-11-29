@@ -1,0 +1,1040 @@
+{
+  "version": 1,
+  "id": "rpg-studio",
+  "title": "RPG Studio — building RPG Studio",
+  "planningFormat": "rpgtk-studio-planning/0.2",
+  "planningRevision": 1,
+  "target": "studio-browser",
+  "studioRef": {
+    "id": "rpg-studio-owner",
+    "revision": 1,
+    "path": "studio.json"
+  },
+  "capabilitiesRef": {
+    "id": "rpg-studio-capabilities",
+    "revision": 1,
+    "path": "capabilities.json"
+  },
+  "intakeRef": {
+    "id": "rpg-studio-intake",
+    "revision": 1,
+    "path": "intake.json"
+  },
+  "scope": {
+    "game": "Use RPG Studio to drive its own development. The owner is the sole current user; browser first, the same repository can be cloned and served locally.",
+    "confirmedRoute": [
+      "Recover project context",
+      "Understand the relevant capabilities",
+      "Choose a bounded development need",
+      "Implement and verify",
+      "Record evidence and reopen"
+    ],
+    "notes": [
+      "BSTW is on hold as a requirements/reference project. No team staffing or schedule is inferred."
+    ]
+  },
+  "projectRequirements": [
+    {
+      "id": "arch:requirement:r01",
+      "title": "Preserve stable qualified identities, exact revisions, source authority and provenance; generated views shall not become independent definitions.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r01"
+    },
+    {
+      "id": "arch:requirement:r02",
+      "title": "Represent granular definitions with explicit missing detail, open decisions and incomplete acceptance. Interactive capture shall allow useful fragments before full organization.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r02"
+    },
+    {
+      "id": "arch:requirement:r03",
+      "title": "Represent capability outcomes, supporting compositions, AND/OR/conditional dependencies and explicit connection contracts; retain combined acceptance separately from part acceptance.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r03"
+    },
+    {
+      "id": "arch:requirement:r04",
+      "title": "Distinguish requirements, capabilities, designs, assets, work, contributor skills, tool support, variants, reviews and build selections.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r04"
+    },
+    {
+      "id": "arch:requirement:r05",
+      "title": "Evaluate applicability, technical route support, input readiness, contributor fit/availability and fulfillment independently; preserve unknowns and excluded-case explanations.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r05"
+    },
+    {
+      "id": "arch:requirement:r06",
+      "title": "Keep scenario hypotheses separate from recorded facts and outputs. A scenario shall pin its sources; assumptions shall create no assets, acceptance, commitments or schedule.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r06"
+    },
+    {
+      "id": "arch:requirement:r07",
+      "title": "Determine a working view from independently meaningful role, scale, scope, focus, question and scenario context; support one role at multiple scales and one focal subject across perspectives.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r07"
+    },
+    {
+      "id": "arch:requirement:r08",
+      "title": "Change grouping and explanation at a boundary while preserving underlying identity, navigational focus and access to supporting detail; scale changes shall do more than magnify the drawing.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r08"
+    },
+    {
+      "id": "arch:requirement:r09",
+      "title": "Bound visible neighborhoods and expansion; disclose filtered/truncated nodes and edges and retain inspectable boundary connections. Omission shall not imply absence.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r09"
+    },
+    {
+      "id": "arch:requirement:r10",
+      "title": "Explain why an entity or connection is relevant, its evidence, and any assumption. Human/AI-suggested groupings and links shall remain attributable proposals until deliberately adopted.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r10"
+    },
+    {
+      "id": "arch:requirement:r11",
+      "title": "Expose bounded work with purpose, exact need, prerequisites, production alternatives and acceptance. Explain contributor fit separately from readiness and verified tool support.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r11"
+    },
+    {
+      "id": "arch:requirement:r12",
+      "title": "Preserve assignment context automatically when producing/importing a proposed variant: exact requirement, work, contributor, route and content/source identity shall survive save/reopen.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r12"
+    },
+    {
+      "id": "arch:requirement:r13",
+      "title": "Review exact revisions and select exact target-compatible revisions independently; retain provisional limits, dependency closure and stale-review explanations.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r13"
+    },
+    {
+      "id": "arch:requirement:r14",
+      "title": "Reproduce derived data from exact inputs and evaluator versions. Reject stale, invalid or contradictory inputs explicitly; interactive loads shall retain the last valid state instead of silently substituting stale data.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r14"
+    },
+    {
+      "id": "arch:requirement:r15",
+      "title": "Keep project/game facts in owned data, production/runtime logic generic, and private originals local unless separately authorized. Apply pinned DODGE contracts only at explicit interchange boundaries.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r15"
+    },
+    {
+      "id": "arch:requirement:r16",
+      "title": "Support a small team with overlapping/changeable hats, discoverable bounded context and reusable capabilities. Accounts, MMO infrastructure and progression mechanics shall not be prerequisites of the initial Studio loop.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r16"
+    },
+    {
+      "id": "arch:requirement:r17",
+      "title": "Record implementation, automated checks, deployment, exercised game behavior, owner acceptance and native parity separately; counts of tasks or parts shall not imply percent complete.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r17"
+    },
+    {
+      "id": "arch:requirement:r18",
+      "title": "Model architecture changes through the same explicit need → capability/composition → work → exact revision → evidence relationships used for game work; preserve the owning source when projecting them.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r18"
+    },
+    {
+      "id": "arch:requirement:r19",
+      "title": "Track independent projects with lifecycle, default selection and isolated scenario/graph identities. Resolve reusable compositions by qualified capability ID, contract revision and required qualifiers, never project-name inference.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r19"
+    },
+    {
+      "id": "arch:requirement:r20",
+      "title": "Preserve browser operation and a clonable local repository using the same files/contracts. Local execution and later optional heavier clients shall not require moving or breaking Explorer/Player. Git synchronization is explicit; automatic sync/conflict resolution remains separate.",
+      "state": "recorded-requirement",
+      "source": "studio-architecture-source",
+      "sourceLocator": "arch:requirement:r20"
+    }
+  ],
+  "assetRequirements": [
+    {
+      "id": "studio:need:coordinate",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: coordinate",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:coordinate",
+      "constraints": "Coordinate game production through a shared, traceable Studio",
+      "acceptance": "`arch:acceptance:a07`",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:recover-model",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: recover model",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:recover-model",
+      "constraints": "Recover a trustworthy connected production model",
+      "acceptance": "`arch:acceptance:a01`, `arch:acceptance:a02`",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": [
+        "arch:work:architecture-import"
+      ]
+    },
+    {
+      "id": "studio:need:understand-context",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: understand context",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:understand-context",
+      "constraints": "Understand the small relevant portion for the current role and question",
+      "acceptance": "`arch:acceptance:a03`, `arch:acceptance:a04`",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": [
+        "arch:work:perspective-loop"
+      ]
+    },
+    {
+      "id": "studio:need:contribute-work",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: contribute work",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:contribute-work",
+      "constraints": "Find and perform a suitable bounded contribution",
+      "acceptance": "`arch:acceptance:a05`",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": [
+        "arch:work:contextual-contribution"
+      ]
+    },
+    {
+      "id": "studio:need:integrate-work",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: integrate work",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:integrate-work",
+      "constraints": "Assess and integrate selected exact results",
+      "acceptance": "`arch:acceptance:a06`",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": [
+        "arch:work:review-selection"
+      ]
+    },
+    {
+      "id": "studio:need:manage-projects",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: manage projects",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:manage-projects",
+      "constraints": "Track independent project contexts with reusable capabilities",
+      "acceptance": "`arch:acceptance:a08`",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": [
+        "studio:work:workspace-foundation"
+      ]
+    },
+    {
+      "id": "studio:need:capture-definitions",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: capture definitions",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:capture-definitions",
+      "constraints": "Record a fragment, need, constraint, evidence or decision with stable identity and authority; incomplete input → explicit definition with known gaps",
+      "acceptance": "Reopen the fragment, recover its source and unknowns, and add a connection without changing its identity. Relates to r01/r02.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": [
+        "arch:work:capture-curation"
+      ]
+    },
+    {
+      "id": "studio:need:validate-compositions",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: validate compositions",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:validate-compositions",
+      "constraints": "Check capability parts, providers, connections, gates and conditions; candidate design → valid structure or specific diagnostics",
+      "acceptance": "Reject missing part/provider references, mismatched provided abilities and forbidden containment cycles; preserve legal state cycles and unresolved acceptance. Relates to r03.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:evaluate-conditions",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: evaluate conditions",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:evaluate-conditions",
+      "constraints": "Evaluate an exact scenario against recorded route/profile/input/provider conditions → separate explained applicability/support/readiness results",
+      "acceptance": "Changing one assumption changes the appropriate result without changing baseline facts, producing outputs or treating unknown as false. Relates to r05/r06.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:derive-graph",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: derive graph",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:derive-graph",
+      "constraints": "Project exact owned records and composition definitions → typed nodes/edges with source pointers, fingerprints and assertion classes",
+      "acceptance": "Regenerate identical data; each edge resolves; original source fields remain recoverable. Relates to r01/r04/r14.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:select-neighborhood",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: select neighborhood",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:select-neighborhood",
+      "constraints": "Apply a perspective, membership policy and bounds to a focal subject → bounded neighborhood and aggregation membership",
+      "acceptance": "Same role at two scales yields meaningfully different context; omitted relationships remain discoverable. Relates to r07–r09.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:explain-neighborhood",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: explain neighborhood",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:explain-neighborhood",
+      "constraints": "Present why visible groups, nodes, links and exclusions matter → inspectable explanation/evidence and navigable detail",
+      "acceptance": "Follow a summary to supporting records and return to the prior focal context; confirmed, proposed and hypothetical relationships remain distinct. Relates to r08–r10.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:curate-model",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: curate model",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:curate-model",
+      "constraints": "Investigate missing/conflicting links or grouping boundaries → attributed model-change proposal and deliberate source revision",
+      "acceptance": "Show the source, reason and affected records; adopting a change updates the owning model and invalidates affected derived results. Relates to r02/r10/r18.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:prepare-match-work",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: prepare match work",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:prepare-match-work",
+      "constraints": "Connect needs to briefs, inputs and viable alternative routes, then compare contributor context → explained work options and blockers",
+      "acceptance": "Show a matching route, an excluded/unknown option, and separate skill/tool/input/availability explanations; make no automatic schedule. Relates to r05/r11/r16.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:submit-variant",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: submit variant",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:submit-variant",
+      "constraints": "Carry an opened assignment through internal production or external import → exact attributed proposed variant revision",
+      "acceptance": "Save/reopen source/output and requirement/work/contributor/route links; allow competing and partial variants without accepting the whole need. Relates to r12.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:review-revision",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: review revision",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:review-revision",
+      "constraints": "Assess a specific result against a specific need/target → scoped decision and evidence",
+      "acceptance": "A changed requirement or variant does not inherit acceptance; provisional limits and requested changes remain attached. Relates to r13.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:select-build",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: select build",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:select-build",
+      "constraints": "Choose exact revisions and their compatible dependencies → target build selection or explained conflicts/gaps",
+      "acceptance": "Validate target/reference/dependency closure; selection does not erase review limits or rewrite other builds. Relates to r13.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:reopen-trace",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: reopen trace",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:reopen-trace",
+      "constraints": "Persist and recover exact inputs, assumptions and supported context → reproducible state and lineage",
+      "acceptance": "Fresh session recovers the selected revisions and identifies missing bytes, stale pins and unsupported state rather than guessing. Relates to r01/r12/r14/r17.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    },
+    {
+      "id": "studio:need:resolve-capabilities",
+      "revision": 1,
+      "projectRequirementId": "arch:requirement:r18",
+      "title": "Provide: resolve capabilities",
+      "group": "Studio capabilities",
+      "kind": "capability-implementation-need",
+      "capabilityId": "arch:capability:resolve-capabilities",
+      "constraints": "Match a required capability contract to candidate composition offers independent of project ownership → exact matches, incompatible revisions/qualifiers and unresolved needs",
+      "acceptance": "Match on qualified identity, exact contract revision and declared qualifiers; preserve originating project/lifecycle/evidence and never infer verified support from a design match. Relates to r19/r20.",
+      "status": "required-implementation",
+      "fulfillment": "none-recorded",
+      "sourceIds": [
+        "studio-architecture-source"
+      ],
+      "workItemIds": []
+    }
+  ],
+  "workItems": [
+    {
+      "id": "arch:work:perspective-loop",
+      "title": "Perspective loop",
+      "requirement": {
+        "id": "studio:need:understand-context",
+        "revision": 1
+      },
+      "brief": "Next complete viewer increment: open the saved graph through a normal Studio entry, change role/scale/scope around one focal subject, inspect evidence and omitted boundaries, and return without losing context. Verify the interactive parts of a03/a04.",
+      "acceptance": "Next complete viewer increment: open the saved graph through a normal Studio entry, change role/scale/scope around one focal subject, inspect evidence and omitted boundaries, and return without losing context. Verify the interactive parts of a03/a04.",
+      "status": "proposed",
+      "readiness": "unverified",
+      "effortHours": null,
+      "assignedTo": null,
+      "routes": [
+        {
+          "id": "repository-route",
+          "label": "Repository source and browser verification",
+          "tools": [
+            "repository-workflow"
+          ],
+          "toolCapabilities": [
+            "infrastructure:text-edit"
+          ],
+          "skills": [
+            "person:creative-direction"
+          ],
+          "personCapabilities": [
+            "person:creative-direction"
+          ],
+          "capabilityIds": [
+            "arch:capability:understand-context"
+          ],
+          "inputIds": [
+            "studio:input:architecture-source"
+          ]
+        }
+      ],
+      "producesInputIds": []
+    },
+    {
+      "id": "arch:work:capture-curation",
+      "title": "Capture curation",
+      "requirement": {
+        "id": "studio:need:capture-definitions",
+        "revision": 1
+      },
+      "brief": "Capture an incomplete fragment and an attributed relationship/grouping proposal, deliberately adopt it into the owning model and reopen it. Show affected source revision and derived changes.",
+      "acceptance": "Capture an incomplete fragment and an attributed relationship/grouping proposal, deliberately adopt it into the owning model and reopen it. Show affected source revision and derived changes.",
+      "status": "proposed",
+      "readiness": "unverified",
+      "effortHours": null,
+      "assignedTo": null,
+      "routes": [
+        {
+          "id": "repository-route",
+          "label": "Repository source and browser verification",
+          "tools": [
+            "repository-workflow"
+          ],
+          "toolCapabilities": [
+            "infrastructure:text-edit"
+          ],
+          "skills": [
+            "person:creative-direction"
+          ],
+          "personCapabilities": [
+            "person:creative-direction"
+          ],
+          "capabilityIds": [
+            "arch:capability:capture-definitions"
+          ],
+          "inputIds": [
+            "studio:input:architecture-source"
+          ]
+        }
+      ],
+      "producesInputIds": []
+    },
+    {
+      "id": "arch:work:architecture-import",
+      "title": "Architecture import",
+      "requirement": {
+        "id": "studio:need:recover-model",
+        "revision": 1
+      },
+      "brief": "Maintain the checked architecture-to-project mapping and shared contract source pins. Import these exact IDs/source locators without a second editable authority; this source projection is present in the workspace increment.",
+      "acceptance": "Maintain the checked architecture-to-project mapping and shared contract source pins. Import these exact IDs/source locators without a second editable authority; this source projection is present in the workspace increment.",
+      "status": "proposed",
+      "readiness": "unverified",
+      "effortHours": null,
+      "assignedTo": null,
+      "routes": [
+        {
+          "id": "repository-route",
+          "label": "Repository source and browser verification",
+          "tools": [
+            "repository-workflow"
+          ],
+          "toolCapabilities": [
+            "infrastructure:text-edit"
+          ],
+          "skills": [
+            "person:creative-direction"
+          ],
+          "personCapabilities": [
+            "person:creative-direction"
+          ],
+          "capabilityIds": [
+            "arch:capability:recover-model"
+          ],
+          "inputIds": [
+            "studio:input:architecture-source"
+          ]
+        }
+      ],
+      "producesInputIds": []
+    },
+    {
+      "id": "arch:work:contextual-contribution",
+      "title": "Contextual contribution",
+      "requirement": {
+        "id": "studio:need:contribute-work",
+        "revision": 1
+      },
+      "brief": "Implement W03/W04/W07's synthetic assignment → proposed source/output variant → fresh reopen path after the foundation/viewer work; this record does not automatically resume #146.",
+      "acceptance": "Implement W03/W04/W07's synthetic assignment → proposed source/output variant → fresh reopen path after the foundation/viewer work; this record does not automatically resume #146.",
+      "status": "proposed",
+      "readiness": "unverified",
+      "effortHours": null,
+      "assignedTo": null,
+      "routes": [
+        {
+          "id": "repository-route",
+          "label": "Repository source and browser verification",
+          "tools": [
+            "repository-workflow"
+          ],
+          "toolCapabilities": [
+            "infrastructure:text-edit"
+          ],
+          "skills": [
+            "person:creative-direction"
+          ],
+          "personCapabilities": [
+            "person:creative-direction"
+          ],
+          "capabilityIds": [
+            "arch:capability:contribute-work"
+          ],
+          "inputIds": [
+            "studio:input:architecture-source"
+          ]
+        }
+      ],
+      "producesInputIds": []
+    },
+    {
+      "id": "arch:work:review-selection",
+      "title": "Review selection",
+      "requirement": {
+        "id": "studio:need:integrate-work",
+        "revision": 1
+      },
+      "brief": "Implement exact review and target/dependency-compatible selection with stale/provisional behavior; prove a06 separately from saving a submission.",
+      "acceptance": "Implement exact review and target/dependency-compatible selection with stale/provisional behavior; prove a06 separately from saving a submission.",
+      "status": "proposed",
+      "readiness": "unverified",
+      "effortHours": null,
+      "assignedTo": null,
+      "routes": [
+        {
+          "id": "repository-route",
+          "label": "Repository source and browser verification",
+          "tools": [
+            "repository-workflow"
+          ],
+          "toolCapabilities": [
+            "infrastructure:text-edit"
+          ],
+          "skills": [
+            "person:creative-direction"
+          ],
+          "personCapabilities": [
+            "person:creative-direction"
+          ],
+          "capabilityIds": [
+            "arch:capability:integrate-work"
+          ],
+          "inputIds": [
+            "studio:input:architecture-source"
+          ]
+        }
+      ],
+      "producesInputIds": []
+    },
+    {
+      "id": "studio:work:workspace-foundation",
+      "title": "Establish the two-project Studio workspace",
+      "requirement": {
+        "id": "studio:need:manage-projects",
+        "revision": 1
+      },
+      "brief": "Track Studio as active and default, BSTW as held, one actual owner, reusable capability contracts, and unchanged Explorer/Player paths. This source increment supplies preparation, not an accepted complete Studio.",
+      "acceptance": "Load both projects from source and staged records; preserve independent scenarios; reject mismatched contracts; verify source generation and local instructions.",
+      "status": "source-increment-present-verification-separate",
+      "readiness": "unverified",
+      "effortHours": null,
+      "assignedTo": null,
+      "routes": [
+        {
+          "id": "repository-route",
+          "label": "Repository source and browser verification",
+          "tools": [
+            "repository-workflow"
+          ],
+          "toolCapabilities": [
+            "infrastructure:text-edit"
+          ],
+          "skills": [
+            "person:creative-direction"
+          ],
+          "personCapabilities": [
+            "person:creative-direction"
+          ],
+          "capabilityIds": [
+            "arch:capability:manage-projects"
+          ],
+          "inputIds": [
+            "studio:input:architecture-source"
+          ]
+        }
+      ],
+      "producesInputIds": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "studio:input:architecture-source",
+      "label": "Pinned architecture requirement source",
+      "available": true,
+      "evidence": "docs/STUDIO_ARCHITECTURE_REQUIREMENTS.md SHA-256 c6d93223311fc139696c84460eace020d6c1682cc04751e1932e2c66e86dd597"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "studio:decision:priority",
+      "title": "Studio is the active first project; BSTW held as reference",
+      "state": "owner-decided",
+      "sourceIds": [
+        "studio-owner-direction"
+      ]
+    },
+    {
+      "id": "studio:decision:user",
+      "title": "Exactly one current user: the owner",
+      "state": "owner-decided",
+      "sourceIds": [
+        "studio-owner-direction"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "studio:milestone:workspace",
+      "title": "Track independent projects",
+      "assetIds": [
+        "studio:need:manage-projects"
+      ],
+      "logic": "all",
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "id": "studio:milestone:foundation",
+      "title": "Recover a connected model",
+      "assetIds": [
+        "studio:need:recover-model"
+      ],
+      "logic": "all",
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "id": "studio:milestone:perspective",
+      "title": "Use a relevant graph perspective",
+      "assetIds": [
+        "studio:need:understand-context"
+      ],
+      "logic": "all",
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "id": "studio:milestone:contribution",
+      "title": "Drive a contextual contribution",
+      "assetIds": [
+        "studio:need:contribute-work"
+      ],
+      "logic": "all",
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "id": "studio:milestone:integration",
+      "title": "Review and select exact results",
+      "assetIds": [
+        "studio:need:integrate-work"
+      ],
+      "logic": "all",
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    }
+  ],
+  "assetDependencies": [],
+  "authoringMappings": [
+    {
+      "assetId": "studio:need:coordinate",
+      "capabilityIds": [
+        "arch:capability:coordinate"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:recover-model",
+      "capabilityIds": [
+        "arch:capability:recover-model"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:understand-context",
+      "capabilityIds": [
+        "arch:capability:understand-context"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:contribute-work",
+      "capabilityIds": [
+        "arch:capability:contribute-work"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:integrate-work",
+      "capabilityIds": [
+        "arch:capability:integrate-work"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:manage-projects",
+      "capabilityIds": [
+        "arch:capability:manage-projects"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:capture-definitions",
+      "capabilityIds": [
+        "arch:capability:capture-definitions"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:validate-compositions",
+      "capabilityIds": [
+        "arch:capability:validate-compositions"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:evaluate-conditions",
+      "capabilityIds": [
+        "arch:capability:evaluate-conditions"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:derive-graph",
+      "capabilityIds": [
+        "arch:capability:derive-graph"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:select-neighborhood",
+      "capabilityIds": [
+        "arch:capability:select-neighborhood"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:explain-neighborhood",
+      "capabilityIds": [
+        "arch:capability:explain-neighborhood"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:curate-model",
+      "capabilityIds": [
+        "arch:capability:curate-model"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:prepare-match-work",
+      "capabilityIds": [
+        "arch:capability:prepare-match-work"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:submit-variant",
+      "capabilityIds": [
+        "arch:capability:submit-variant"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:review-revision",
+      "capabilityIds": [
+        "arch:capability:review-revision"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:select-build",
+      "capabilityIds": [
+        "arch:capability:select-build"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:reopen-trace",
+      "capabilityIds": [
+        "arch:capability:reopen-trace"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    },
+    {
+      "assetId": "studio:need:resolve-capabilities",
+      "capabilityIds": [
+        "arch:capability:resolve-capabilities"
+      ],
+      "sourceIds": [
+        "studio-architecture-source"
+      ]
+    }
+  ],
+  "variants": [],
+  "reviews": [],
+  "buildSelections": [],
+  "sources": [
+    {
+      "id": "studio-architecture-source",
+      "kind": "repository_document",
+      "location": "docs/STUDIO_ARCHITECTURE_REQUIREMENTS.md",
+      "sha256": "c6d93223311fc139696c84460eace020d6c1682cc04751e1932e2c66e86dd597",
+      "summary": "Canonical architecture requirement/capability/composition tables; generated records are checked projections."
+    },
+    {
+      "id": "studio-owner-direction",
+      "kind": "owner_statement",
+      "location": "projects/rpg-studio/INTAKE.md",
+      "summary": "Studio builds Studio; one current user, the owner. BSTW is held for requirements. Preserve Explorer/Player; share contracts and support browser/local files."
+    }
+  ],
+  "coverageGaps": [
+    {
+      "id": "studio:gap:interaction",
+      "description": "The default project and composition definitions are available; a graph-centered interactive working loop remains the next product increment."
+    },
+    {
+      "id": "studio:gap:sync",
+      "description": "Git is explicit synchronization. No automatic merge/conflict service or thick-client capability is claimed."
+    },
+    {
+      "id": "studio:gap:acceptance",
+      "description": "Generated definitions and source checks do not accept all architecture capabilities."
+    }
+  ]
+}

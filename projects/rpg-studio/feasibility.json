@@ -1,0 +1,158 @@
+{
+  "format": "rpgtk-capability-feasibility",
+  "version": 1,
+  "id": "rpg-studio-feasibility",
+  "revision": 1,
+  "projectRef": {
+    "id": "rpg-studio",
+    "revision": 1
+  },
+  "studioRef": {
+    "id": "rpg-studio-owner",
+    "revision": 1
+  },
+  "capabilitiesRef": {
+    "id": "rpg-studio-capabilities",
+    "revision": 1
+  },
+  "assumptions": [
+    {
+      "id": "project.outputProfile",
+      "label": "Output profile",
+      "type": "enum",
+      "values": [
+        "repository-source"
+      ],
+      "baseline": "repository-source",
+      "owner": "project",
+      "evidence": "Browser-first, repository-backed owner direction."
+    }
+  ],
+  "profileAssumption": "project.outputProfile",
+  "horizons": [
+    {
+      "id": "current",
+      "label": "Selected planning window; no capacity commitment",
+      "startDay": 0,
+      "endDay": 14
+    }
+  ],
+  "defaultHorizon": "current",
+  "windowBasis": "Relative viewing window only; no actual availability, effort or completion date is inferred.",
+  "qualities": [],
+  "profiles": [
+    {
+      "id": "repository-source",
+      "revision": 1,
+      "label": "Repository source and browser",
+      "qualityIds": []
+    }
+  ],
+  "applicability": {
+    "assets": {
+      "studio:need:coordinate": true,
+      "studio:need:recover-model": true,
+      "studio:need:understand-context": true,
+      "studio:need:contribute-work": true,
+      "studio:need:integrate-work": true,
+      "studio:need:manage-projects": true,
+      "studio:need:capture-definitions": true,
+      "studio:need:validate-compositions": true,
+      "studio:need:evaluate-conditions": true,
+      "studio:need:derive-graph": true,
+      "studio:need:select-neighborhood": true,
+      "studio:need:explain-neighborhood": true,
+      "studio:need:curate-model": true,
+      "studio:need:prepare-match-work": true,
+      "studio:need:submit-variant": true,
+      "studio:need:review-revision": true,
+      "studio:need:select-build": true,
+      "studio:need:reopen-trace": true,
+      "studio:need:resolve-capabilities": true
+    },
+    "work": {
+      "arch:work:perspective-loop": true,
+      "arch:work:capture-curation": true,
+      "arch:work:architecture-import": true,
+      "arch:work:contextual-contribution": true,
+      "arch:work:review-selection": true,
+      "studio:work:workspace-foundation": true
+    }
+  },
+  "applicabilityReasons": {
+    "assets": {
+      "studio:need:coordinate": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:recover-model": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:understand-context": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:contribute-work": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:integrate-work": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:manage-projects": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:capture-definitions": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:validate-compositions": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:evaluate-conditions": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:derive-graph": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:select-neighborhood": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:explain-neighborhood": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:curate-model": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:prepare-match-work": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:submit-variant": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:review-revision": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:select-build": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:reopen-trace": "Active Studio architecture scope; acceptance is separately evidenced.",
+      "studio:need:resolve-capabilities": "Active Studio architecture scope; acceptance is separately evidenced."
+    }
+  },
+  "routeRules": [
+    {
+      "workId": "arch:work:perspective-loop",
+      "routeId": "repository-route",
+      "when": true,
+      "useArtProfile": false,
+      "inputConditions": {}
+    },
+    {
+      "workId": "arch:work:capture-curation",
+      "routeId": "repository-route",
+      "when": true,
+      "useArtProfile": false,
+      "inputConditions": {}
+    },
+    {
+      "workId": "arch:work:architecture-import",
+      "routeId": "repository-route",
+      "when": true,
+      "useArtProfile": false,
+      "inputConditions": {}
+    },
+    {
+      "workId": "arch:work:contextual-contribution",
+      "routeId": "repository-route",
+      "when": true,
+      "useArtProfile": false,
+      "inputConditions": {}
+    },
+    {
+      "workId": "arch:work:review-selection",
+      "routeId": "repository-route",
+      "when": true,
+      "useArtProfile": false,
+      "inputConditions": {}
+    },
+    {
+      "workId": "studio:work:workspace-foundation",
+      "routeId": "repository-route",
+      "when": true,
+      "useArtProfile": false,
+      "inputConditions": {}
+    }
+  ],
+  "toolQualities": {},
+  "proposedCapabilities": [],
+  "questions": [],
+  "dependencyGates": [],
+  "contradictions": [],
+  "definitionGaps": [
+    "Architecture definitions do not establish implementation fulfillment.",
+    "Only the owner is recorded; capacity and task commitments remain unknown."
+  ]
+}

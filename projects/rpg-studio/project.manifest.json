@@ -1,0 +1,45 @@
+{
+  "format": "rpgtk-planning-project",
+  "version": 1,
+  "id": "rpg-studio",
+  "revision": 1,
+  "title": "RPG Studio",
+  "records": {
+    "project": {
+      "path": "studio.project.json",
+      "id": "rpg-studio",
+      "revision": 1,
+      "sha256": "62bc727f3b371c94ce9272b141c299901ba2cc902b5774b3a76c7698a35c54c8"
+    },
+    "studio": {
+      "path": "studio.json",
+      "id": "rpg-studio-owner",
+      "revision": 1,
+      "sha256": "0592c0f5f4d1ecb31b6e52b523850be99f492774d81eabf95e97c551735bb598"
+    },
+    "scenarios": {
+      "path": "scenarios.json",
+      "id": "rpg-studio-scenarios",
+      "revision": 1,
+      "sha256": "1e27783fcd5ff4c532f1338fde31b87134870730dab57b551c592632861f346c"
+    },
+    "capabilities": {
+      "path": "capabilities.json",
+      "id": "rpg-studio-capabilities",
+      "revision": 1,
+      "sha256": "1bae3567a6005b5a37e8a14388704cc0f8d92dca9c29df69c13c539093dc3bc1"
+    },
+    "intake": {
+      "path": "intake.json",
+      "id": "rpg-studio-intake",
+      "revision": 1,
+      "sha256": "a41a1fd8b9ed8618d9dc261430a502fd762900a6a306dacc56c9392715c69604"
+    },
+    "feasibility": {
+      "path": "feasibility.json",
+      "id": "rpg-studio-feasibility",
+      "revision": 1,
+      "sha256": "4c5260f7d73a03ecddddb16e8dff4f38b437744522f70e63ea3e8f837819cde5"
+    }
+  }
+}

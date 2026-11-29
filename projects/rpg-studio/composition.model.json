@@ -1,0 +1,392 @@
+{
+  "format": "rpgtk-capability-compositions",
+  "version": 1,
+  "id": "rpg-studio-compositions",
+  "revision": 1,
+  "projectRef": {
+    "id": "rpg-studio",
+    "revision": 1
+  },
+  "sourceIds": [
+    "studio-architecture-source",
+    "studio-owner-direction"
+  ],
+  "sourceAuthority": "Architecture Markdown owns generated definitions; this is a checked projection, not a second editable authority.",
+  "nodes": [
+    {
+      "id": "role:owner",
+      "kind": "role",
+      "label": "Owner driving Studio development"
+    },
+    {
+      "id": "scope:studio-development",
+      "kind": "scope",
+      "label": "Build RPG Studio",
+      "members": [
+        "arch:capability:coordinate"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "id": "arch:composition:studio",
+      "revision": 1,
+      "label": "Studio composition",
+      "status": "candidate-design",
+      "provides": "arch:capability:coordinate",
+      "contractRef": {
+        "id": "arch:capability:coordinate",
+        "revision": 1
+      },
+      "qualifiers": {
+        "planningFormat": "rpgtk-studio-planning/0.2"
+      },
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "recover-model",
+          "capability": "arch:capability:recover-model",
+          "composition": "arch:composition:foundation"
+        },
+        {
+          "id": "understand-context",
+          "capability": "arch:capability:understand-context",
+          "composition": "arch:composition:perspective"
+        },
+        {
+          "id": "contribute-work",
+          "capability": "arch:capability:contribute-work",
+          "composition": "arch:composition:contribution"
+        },
+        {
+          "id": "integrate-work",
+          "capability": "arch:capability:integrate-work",
+          "composition": "arch:composition:integration"
+        },
+        {
+          "id": "manage-projects",
+          "capability": "arch:capability:manage-projects",
+          "composition": "arch:composition:workspace"
+        }
+      ],
+      "connections": [
+        {
+          "id": "arch:connection:k01",
+          "fromPart": "recover-model",
+          "toPart": "recover-model",
+          "contract": "Stable identities, source authority, exact revisions/hashes, explicit assumptions and composition definitions Reject stale/unresolved required sources; never substitute a copied dashboard as authority.",
+          "sourceLocator": "arch:connection:k01"
+        },
+        {
+          "id": "arch:connection:k02",
+          "fromPart": "recover-model",
+          "toPart": "understand-context",
+          "contract": "Typed relationships, context-specific conditions, assertion classes, evidence, scenario and source fingerprints A grouping or filter cannot promote a proposal to fact or hide uncertainty as completion.",
+          "sourceLocator": "arch:connection:k02"
+        },
+        {
+          "id": "arch:connection:k03",
+          "fromPart": "understand-context",
+          "toPart": "contribute-work",
+          "contract": "Exact need/work references, bounded brief, inputs, selected route and relevant acceptance A contributor sees what to produce and why; perspective switching preserves assignment identity.",
+          "sourceLocator": "arch:connection:k03"
+        },
+        {
+          "id": "arch:connection:k04",
+          "fromPart": "contribute-work",
+          "toPart": "recover-model",
+          "contract": "Work, exact requirement, contributor, route, editable source/output and content revision Submission automatically creates linked proposed data; partial work does not fulfill the parent need.",
+          "sourceLocator": "arch:connection:k04"
+        },
+        {
+          "id": "arch:connection:k05",
+          "fromPart": "contribute-work",
+          "toPart": "integrate-work",
+          "contract": "Exact submitted revision, requirement revision, target/scope and evidence Later edits create new revisions; old acceptance remains attached to old content.",
+          "sourceLocator": "arch:connection:k05"
+        },
+        {
+          "id": "arch:connection:k06",
+          "fromPart": "integrate-work",
+          "toPart": "integrate-work",
+          "contract": "Exact reviewed revisions, decisions, provisional limits and dependency/output mappings Selection checks compatibility/closure and retains unresolved or deliberately provisional choices.",
+          "sourceLocator": "arch:connection:k06"
+        },
+        {
+          "id": "arch:connection:k07",
+          "fromPart": "integrate-work",
+          "toPart": "recover-model",
+          "contract": "Selected uses and build identity with separate review/fulfillment evidence Views explain accepted-but-unused and selected-provisional results independently.",
+          "sourceLocator": "arch:connection:k07"
+        },
+        {
+          "id": "arch:connection:k08",
+          "fromPart": "recover-model",
+          "toPart": "recover-model",
+          "contract": "Proposed link/grouping, author, source, reason, affected records and adoption decision Source changes are deliberate and revisioned; regenerated results identify their new inputs.",
+          "sourceLocator": "arch:connection:k08"
+        },
+        {
+          "id": "arch:connection:k09",
+          "fromPart": "recover-model",
+          "toPart": "recover-model",
+          "contract": "Exact source pins and typed overrides; viewing horizon distinct from capacity/assignment Excluded dependencies do not become blockers; unknown and conflicting assumptions remain explicit.",
+          "sourceLocator": "arch:connection:k09"
+        },
+        {
+          "id": "arch:connection:k10",
+          "fromPart": "recover-model",
+          "toPart": "recover-model",
+          "contract": "Exact record/content references and supported view/assignment state Recover the same interpretation or explain the missing/stale information; no guessed recovery.",
+          "sourceLocator": "arch:connection:k10"
+        },
+        {
+          "id": "arch:connection:k11",
+          "fromPart": "manage-projects",
+          "toPart": "manage-projects",
+          "contract": "Qualified capability, exact contract revision and required qualifiers; origin project retained as provenance Match independently of project title/path. Report unsupported/unknown qualifiers and candidate evidence; never adopt an implementation or produce work automatically.",
+          "sourceLocator": "arch:connection:k11"
+        }
+      ],
+      "acceptance": "a07/a08; a complete loop retains context and exact lineage across project and workflow boundaries",
+      "assetIds": [],
+      "illustratedByAssetIds": [
+        "studio:need:coordinate"
+      ],
+      "decisionIds": [],
+      "gaps": [],
+      "scopeId": "scope:studio-development"
+    },
+    {
+      "id": "arch:composition:foundation",
+      "revision": 1,
+      "label": "Foundation composition",
+      "status": "candidate-design",
+      "provides": "arch:capability:recover-model",
+      "contractRef": {
+        "id": "arch:capability:recover-model",
+        "revision": 1
+      },
+      "qualifiers": {
+        "planningFormat": "rpgtk-studio-planning/0.2"
+      },
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "capture-definitions",
+          "capability": "arch:capability:capture-definitions"
+        },
+        {
+          "id": "validate-compositions",
+          "capability": "arch:capability:validate-compositions"
+        },
+        {
+          "id": "evaluate-conditions",
+          "capability": "arch:capability:evaluate-conditions"
+        },
+        {
+          "id": "derive-graph",
+          "capability": "arch:capability:derive-graph"
+        },
+        {
+          "id": "reopen-trace",
+          "capability": "arch:capability:reopen-trace"
+        }
+      ],
+      "connections": [],
+      "acceptance": "a01/a02; source changes propagate through validation and derivation with explicit version reconciliation",
+      "assetIds": [],
+      "illustratedByAssetIds": [
+        "studio:need:recover-model"
+      ],
+      "decisionIds": [],
+      "gaps": [],
+      "scopeId": "scope:studio-development"
+    },
+    {
+      "id": "arch:composition:perspective",
+      "revision": 1,
+      "label": "Perspective composition",
+      "status": "candidate-design",
+      "provides": "arch:capability:understand-context",
+      "contractRef": {
+        "id": "arch:capability:understand-context",
+        "revision": 1
+      },
+      "qualifiers": {
+        "planningFormat": "rpgtk-studio-planning/0.2"
+      },
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "select-neighborhood",
+          "capability": "arch:capability:select-neighborhood"
+        },
+        {
+          "id": "explain-neighborhood",
+          "capability": "arch:capability:explain-neighborhood"
+        },
+        {
+          "id": "reopen-trace",
+          "capability": "arch:capability:reopen-trace"
+        }
+      ],
+      "connections": [],
+      "acceptance": "a03/a04; changing perspective changes relevant explanation while preserving focus, identity and traceability",
+      "assetIds": [],
+      "illustratedByAssetIds": [
+        "studio:need:understand-context"
+      ],
+      "decisionIds": [],
+      "gaps": [],
+      "scopeId": "scope:studio-development"
+    },
+    {
+      "id": "arch:composition:contribution",
+      "revision": 1,
+      "label": "Contribution composition",
+      "status": "candidate-design",
+      "provides": "arch:capability:contribute-work",
+      "contractRef": {
+        "id": "arch:capability:contribute-work",
+        "revision": 1
+      },
+      "qualifiers": {
+        "planningFormat": "rpgtk-studio-planning/0.2"
+      },
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "prepare-match-work",
+          "capability": "arch:capability:prepare-match-work"
+        },
+        {
+          "id": "submit-variant",
+          "capability": "arch:capability:submit-variant"
+        },
+        {
+          "id": "reopen-trace",
+          "capability": "arch:capability:reopen-trace"
+        }
+      ],
+      "connections": [],
+      "acceptance": "a05; opening work and saving/importing its result preserves context without manual relinking",
+      "assetIds": [],
+      "illustratedByAssetIds": [
+        "studio:need:contribute-work"
+      ],
+      "decisionIds": [],
+      "gaps": [],
+      "scopeId": "scope:studio-development"
+    },
+    {
+      "id": "arch:composition:integration",
+      "revision": 1,
+      "label": "Integration composition",
+      "status": "candidate-design",
+      "provides": "arch:capability:integrate-work",
+      "contractRef": {
+        "id": "arch:capability:integrate-work",
+        "revision": 1
+      },
+      "qualifiers": {
+        "planningFormat": "rpgtk-studio-planning/0.2"
+      },
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "review-revision",
+          "capability": "arch:capability:review-revision"
+        },
+        {
+          "id": "select-build",
+          "capability": "arch:capability:select-build"
+        },
+        {
+          "id": "reopen-trace",
+          "capability": "arch:capability:reopen-trace"
+        }
+      ],
+      "connections": [],
+      "acceptance": "a06; selected exact dependency revisions correspond to their scoped review evidence",
+      "assetIds": [],
+      "illustratedByAssetIds": [
+        "studio:need:integrate-work"
+      ],
+      "decisionIds": [],
+      "gaps": [],
+      "scopeId": "scope:studio-development"
+    },
+    {
+      "id": "arch:composition:workspace",
+      "revision": 1,
+      "label": "Workspace composition",
+      "status": "candidate-design",
+      "provides": "arch:capability:manage-projects",
+      "contractRef": {
+        "id": "arch:capability:manage-projects",
+        "revision": 1
+      },
+      "qualifiers": {
+        "planningFormat": "rpgtk-studio-planning/0.2"
+      },
+      "operator": "allOf",
+      "parts": [
+        {
+          "id": "resolve-capabilities",
+          "capability": "arch:capability:resolve-capabilities"
+        },
+        {
+          "id": "derive-graph",
+          "capability": "arch:capability:derive-graph"
+        },
+        {
+          "id": "reopen-trace",
+          "capability": "arch:capability:reopen-trace"
+        }
+      ],
+      "connections": [],
+      "acceptance": "a08; project selection/lifecycle, independent state and capability-contract matching survive source/staged/local loading",
+      "assetIds": [],
+      "illustratedByAssetIds": [
+        "studio:need:manage-projects"
+      ],
+      "decisionIds": [],
+      "gaps": [],
+      "scopeId": "scope:studio-development"
+    }
+  ],
+  "links": [],
+  "lenses": [
+    {
+      "id": "lens:studio-owner",
+      "label": "Studio owner",
+      "roleId": "role:owner",
+      "scopeId": "scope:studio-development",
+      "scale": "project-capabilities",
+      "scenarioId": "S0",
+      "focusIds": [
+        "arch:composition:studio"
+      ],
+      "nodeKinds": [
+        "capability",
+        "composition",
+        "composition-part",
+        "connection-contract",
+        "asset-need"
+      ],
+      "edgeKinds": [
+        "provides",
+        "has-part",
+        "requires-capability",
+        "supplied-by",
+        "connects-from",
+        "connects-to",
+        "illustrated-by"
+      ],
+      "hops": 3,
+      "maxNodes": 45,
+      "question": "Which capabilities and compositions are needed to build the Studio, and which work can drive the next increment?"
+    }
+  ]
+}

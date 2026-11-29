@@ -1,5 +1,11 @@
 # Project authoring: requirements, work and asset variants
 
+Current owner priority: [Studio builds Studio](../projects/rpg-studio/README.md),
+with one actual user. BSTW is held reference. W03–W07 remain useful contracts
+for self-development, with the owner able to wear multiple hats; no second
+actual user is required for the initial workflow. #146 remains paused.
+
+
 ## Direction and implementation status
 
 Owner direction recorded November 23, 2026: connect a project, discover the
