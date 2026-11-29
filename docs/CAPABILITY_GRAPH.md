@@ -1,5 +1,12 @@
 # Capability compositions and role perspectives
 
+The normal Studio entry now uses the [focused graph workspace](GRAPH_WORKSPACE.md):
+bounded role/scale/scope neighborhoods, witnessed summaries, selected-subject
+inspection and source-pinned view persistence. The existing director is retained
+as the Scenario lab. Presentation behavior and current limitations are owned
+by that workspace document; this file owns the source graph contract.
+
+
 The active first project is now [RPG Studio](../projects/rpg-studio/README.md).
 [Workspace records](WORKSPACE_PROJECTS.md) retain BSTW on hold as requirements
 evidence, import Studio architecture definitions and resolve shared capability
@@ -122,13 +129,14 @@ remain viewer work. Every preview reports omitted nodes/edges, boundary
 connections and truncation. An omitted relationship cannot establish absence.
 Presets do not grant authorization, assign work or verify a person's skills.
 
-Next acceptance: show the same focal subject in different roles/scales; show
+The first focused-view increment now demonstrates the same focal subject across
+roles/scales; full acceptance continues to require the following: show
 one role at multiple scales; explain grouping membership and connection
 evidence; retain proposal/assumption states and navigation context; and present
 one worker's purpose, inputs, output, acceptance and submission linkage.
 Do not show the entire graph by default or return to the overloaded
-form/accordion flow. No live role viewer, login, XP, editor or shared submission
-service is delivered. Workspace staging now includes pinned project graph models and catalog sources, while full derived snapshots remain CLI/CI outputs.
+form/accordion flow. The bounded read-only role viewer is delivered; login, XP, model editing and
+shared submission services remain unimplemented. Workspace staging now includes pinned project graph models and catalog sources, while full derived snapshots remain CLI/CI outputs.
 
 ## DODGE boundary
 

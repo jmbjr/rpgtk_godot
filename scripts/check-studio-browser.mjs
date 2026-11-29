@@ -19,6 +19,8 @@ try {
  browser=await chromium.launch({headless:true,args:['--no-sandbox'],...(process.env.PLANNING_CHROMIUM ? {executablePath:process.env.PLANNING_CHROMIUM} : {})});
  const page=await browser.newPage({viewport:{width:1440,height:1000}}), base=`http://127.0.0.1:${server.address().port}`;
  await page.goto(base+'/');await page.getByRole('link',{name:'Studio director',exact:true}).click();
+ await page.waitForFunction(()=>document.body.dataset.state==='ready');
+ await page.getByRole('link',{name:'Scenario lab',exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('#identity').textContent.includes('rpgtk-director/0.3.1'));
  assert.equal(await page.locator('#error').textContent(),'');
  assert.match(await page.locator('#identity').textContent(),/Project rpg-studio@1/);

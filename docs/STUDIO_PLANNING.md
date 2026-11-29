@@ -1,5 +1,11 @@
 # Studio records and derived director view
 
+The default Studio entry is now the [compact graph workspace](GRAPH_WORKSPACE.md).
+This document describes the preserved detailed director/Scenario lab and its
+record/evaluator contract. The Scenario lab is available from the graph toolbar;
+its full report is no longer the default working surface.
+
+
 [Workspace version 2](WORKSPACE_PROJECTS.md) now registers Studio as active/default
 and BSTW as held reference. The Studio project imports the architecture tables
 through a checked generator and records one actual user: the owner. Projects
@@ -12,11 +18,11 @@ first data proposal over these exact records, plus explicit connection contracts
 and role/scale lens recipes. It reuses feasibility evaluation without changing
 this director's inputs or UI. Its graph manifest pins this manifest/model;
 snapshots are derived artifacts, and new proposed brief work remains outside
-the existing executable queue. Role-viewer integration is the next iteration.
+the existing executable queue. The graph workspace now projects those records by role, scale and scope.
 
 The first assumption-driven feasibility slice is implemented by `rpgtk-director/0.3.1`. It extends the existing director with typed target/profile assumptions, conditional applicability, distinct technical/provider support, and relative availability windows. #146 stays paused. [Capability progression](CAPABILITY_PROGRESSION.md) owns the broader model and remaining refinement; this remains a bounded planning evaluator, not a schedule.
 
-The director view is a deterministic projection of saved records. Open [Studio director](../planning/index.html), choose a project, and inspect its needs under the selected studio scenario. The [project index](planning/index.json) locates the manifest. No prior chat or manually composed dashboard is needed to recover project scope.
+The director view is a deterministic projection of saved records. Open [Scenario lab](../planning/director.html), choose a project, and inspect its needs under the selected studio scenario. The [project index](planning/index.json) locates the manifest. No prior chat or manually composed dashboard is needed to recover project scope.
 
 The initial reference project was the [Bruce demo](../projects/bstw-demo/README.md), now reconciled with the recovered original intake. Its launch bundle is A01–A06; the original authoring graph C02–C12 is restored. The [source narrative](../projects/bstw-demo/INTAKE.md) distinguishes direct owner decisions, a reviewed starting draft, assistant proposals and deferred details. This feature creates no game artwork or creative decisions.
 

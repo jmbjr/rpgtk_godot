@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,mkdir} from 'node:fs/promises';
+import {resolve,relative,extname} from 'node:path';
+import {chromium} from 'playwright';
+const site=resolve(process.argv[2]||'.'),out=resolve(process.argv[3]||'dist/studio-planning-review');await mkdir(out,{recursive:true});
+const types={'.html':'text/html','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.md':'text/plain'};
+const server=createServer(async(req,res)=>{try{const path=resolve(site,'.'+new URL(req.url,'http://local').pathname.replace(/\/$/,'/index.html'));if(relative(site,path).startsWith('..'))throw Error('Outside site');const bytes=await readFile(path);res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream'});res.end(bytes);}catch{res.writeHead(404);res.end('Not found');}});
+await new Promise((yes,no)=>server.once('error',no).listen(0,'127.0.0.1',yes));
+let browser;
+try{
+ browser=await chromium.launch({headless:true,args:['--no-sandbox'],...(process.env.PLANNING_CHROMIUM?{executablePath:process.env.PLANNING_CHROMIUM}:{})});
+ const page=await browser.newPage({viewport:{width:1440,height:900}}),base=`http://127.0.0.1:${server.address().port}`,errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'/planning/');await page.waitForFunction(()=>document.body.dataset.state==='ready');
+ assert.equal(await page.locator('#project-picker').inputValue(),'rpg-studio');
+ assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),'arch:capability:coordinate');
+ assert.equal(await page.locator('#graph [data-node]').count(),6);
+ assert.equal(await page.locator('details').count(),0,'Default workspace has no accordion report');
+ const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1),'Workspace must fit a single viewport');
+ const cardsFit=async()=>assert.ok(await page.evaluate(()=>{
+  const canvas=document.querySelector('#canvas-area').getBoundingClientRect(),cards=[...document.querySelectorAll('#graph .node rect')].map(n=>n.getBoundingClientRect());
+  return cards.every(n=>n.left>=canvas.left-1&&n.right<=canvas.right+1&&n.top>=canvas.top-1&&n.bottom<=canvas.bottom+1)&&cards.every((a,i)=>cards.slice(i+1).every(b=>a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1));
+ }),'Graph nodes must be visible without overlapping');
+ await fits();await cardsFit();await page.screenshot({path:resolve(out,'focus-desktop.png')});
+ const focus=await page.locator('#canvas-area').getAttribute('data-focus');
+ await page.locator('button[data-role="worker"]').click();
+ assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),focus);
+ assert.equal(await page.locator('#graph [data-kind="work"]').count(),6);
+ await page.locator('[data-node="arch:work:perspective-loop"]').click();
+ assert.equal(await page.locator('#selected-title').textContent(),'Perspective loop');
+ await page.getByRole('tab',{name:'Work',exact:true}).click();assert.match(await page.locator('#inspector-body').textContent(),/Brief|completion|Acceptance/);
+ await page.getByRole('tab',{name:'Evidence',exact:true}).click();assert.match(await page.locator('#inspector-body').textContent(),/\/workItems\/0/);
+ await page.screenshot({path:resolve(out,'focus-worker.png')});
+ await page.click('#focus-selected');assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),'arch:work:perspective-loop');
+ await page.click('#back');assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),focus);
+ await page.locator('button[data-role="squirrel"]').click();await page.locator('[data-scale="wiring"]').click();
+ assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),focus);
+ assert.ok(await page.locator('#graph [data-kind="connection-contract"]').count()>0);
+ assert.ok(await page.locator('#graph [data-node]').count()<=10);
+ await page.locator('[data-node="view:more"]').click();assert.match(await page.locator('#inspector-body').textContent(),/remain in the data/);
+ const hiddenId=await page.locator('#inspector-body [data-inspect]').first().getAttribute('data-inspect');
+ await page.locator('#inspector-body [data-inspect]').first().click();await page.click('#focus-selected');
+ assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),hiddenId);
+ await page.click('#back');
+ await page.screenshot({path:resolve(out,'focus-wiring.png')});await fits();await cardsFit();
+ // Views preserve exact source pins and context across project changes/reload.
+ await page.click('#tools-toggle');const download=page.waitForEvent('download');await page.click('#save-view');const saved=await (await download).path(),record=JSON.parse(await readFile(saved,'utf8'));
+ assert.equal(record.state.role,'squirrel');assert.equal(record.state.scale,'wiring');
+ await page.selectOption('#project-picker','bstw-owner-demo');assert.match(await page.locator('#lifecycle').textContent(),/On hold/);
+ await page.selectOption('#project-picker','rpg-studio');assert.equal(await page.locator('button[data-role="squirrel"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),record.state.focusId);
+ await page.reload();await page.waitForFunction(()=>document.body.dataset.state==='ready');
+ assert.equal(await page.locator('[data-scale="wiring"]').getAttribute('aria-pressed'),'true');
+ await page.click('#tools-toggle');
+ const stale=structuredClone(record);stale.sourceFingerprints.project='0'.repeat(64);
+ await page.setInputFiles('#load-view',{name:'stale.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(stale))});
+ await page.waitForFunction(()=>document.querySelector('#notice').textContent.includes('sources have changed'));
+ assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),record.state.focusId);
+ await page.setInputFiles('#load-view',saved);await page.waitForFunction(()=>document.querySelector('#tools').hidden);
+ // Search is bounded, then opens the actual source identity as the focus.
+ await page.click('#tools-toggle');await page.locator('#search').fill('arch:capability:recover-model');
+ await page.locator('#search-results [data-search-id="arch:capability:recover-model"]').click();
+ assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),'arch:capability:recover-model');
+ await page.locator('[data-scope="shared"]').click();assert.ok(await page.locator('#graph [data-kind="composition"]').count()>0);
+ await page.selectOption('#project-picker','bstw-owner-demo');await page.locator('button[data-role="squirrel"]').click();await page.locator('[data-scope="shared"]').click();
+ await page.locator('#graph [data-kind="composition"]').click();assert.match(await page.locator('#inspector-body').textContent(),/RPG Studio/);
+ await page.locator('[data-open-project="rpg-studio"]').click();
+ assert.equal(await page.locator('#project-picker').inputValue(),'rpg-studio');assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),'arch:capability:recover-model');
+ assert.equal(await page.locator('button[data-role="squirrel"]').getAttribute('aria-pressed'),'true');
+ await page.click('#back');assert.equal(await page.locator('#project-picker').inputValue(),'bstw-owner-demo');
+ await page.selectOption('#project-picker','rpg-studio');
+ await page.locator('[data-scope="project"]').click();await page.locator('button[data-role="director"]').click();await page.locator('[data-scale="outcomes"]').click();await page.click('#home');
+ for(const viewport of [{width:1024,height:720},{width:390,height:844}]){
+  await page.setViewportSize(viewport);await page.reload();await page.waitForFunction(()=>document.body.dataset.state==='ready');await fits();await cardsFit();
+  assert.ok(await page.locator('#graph [data-node]').count()<=5);
+  await page.screenshot({path:resolve(out,viewport.width<700?'focus-mobile.png':'focus-compact.png')});
+ }
+ await page.locator('#graph [data-node]').first().focus();await page.keyboard.press('Enter');
+ assert.equal(await page.locator('body').evaluate(n=>n.classList.contains('inspector-open')),true);
+ assert.ok(await page.locator('#inspector').isVisible());await fits();await cardsFit();
+ await page.screenshot({path:resolve(out,'focus-mobile-detail.png')});
+ await page.click('#close-inspector');assert.equal(await page.locator('#inspector').isVisible(),false);
+ await page.setViewportSize({width:1440,height:900});
+ assert.ok((await page.locator('#scenario-lab').getAttribute('href')).includes('director.html?project='));
+ assert.deepEqual(errors,[],'No application page errors during perspective/navigation work');
+ console.log('PASS: one-viewport graph workspace at desktop/laptop/mobile, visible non-overlapping nodes, role/scale/scope changes with stable focus, work/evidence inspection, bounded groups, navigation, exact saved views, project isolation, source-drift rejection, search, keyboard and legacy scenario entry.');
+}finally{if(browser)await browser.close();await new Promise(yes=>server.close(yes));}
