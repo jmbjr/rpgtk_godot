@@ -12,6 +12,7 @@ const sessions=new Map(),graphs=new Map();
 const currentNode=()=>graph.nodes.find(n=>n.id===state.selectedId);
 const evaluation=()=>derivePlan(project.plan,project.plan.scenarios.scenarios.find(s=>s.id===state.scenarioId));
 const defaults=p=>({role:'director',scale:'outcomes',scope:'project',focusId:rootFocus(p),selectedId:rootFocus(p),scenarioId:p.plan.scenarios.scenarios[0].id});
+function closeTools(){$('tools').hidden=true;$('tools-toggle').setAttribute('aria-expanded','false');}
 function notify(message=''){$('notice').textContent=message;}
 function encodeState(){const u=new URL(location.href);for(const [k,v] of Object.entries({project:project.entry.id,role:state.role,scale:state.scale,scope:state.scope,focus:state.focusId,selected:state.selectedId,scenario:state.scenarioId}))u.searchParams.set(k,v);return u;}
 function persist(){
@@ -140,7 +141,7 @@ function renderInspector(){
 function render(){
   if(!state)return;
   $('scenario').value=state.scenarioId;
-  document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===state.role));
+  document.querySelectorAll('button[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===state.role));
   document.querySelectorAll('[data-scale]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scale===state.scale));
   document.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scope===state.scope));
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
@@ -148,7 +149,7 @@ function render(){
   $('focus-caption').textContent=`${state.role==='worker'?'Work context':state.role==='squirrel'?'Investigation':'Outcome context'} · ${state.scale==='wiring'?'connections':'capability boundary'} · ${project.entry.title}`;
   $('back').disabled=trailIndex<=0;$('forward').disabled=trailIndex>=trail.length-1;$('home').disabled=state.focusId===rootFocus(project);
   $('graph').setAttribute('aria-label',`Focused graph: ${focus.label}`);
-  $('canvas-area').dataset.focus=state.focusId;$('canvas-area').dataset.role=state.role;
+  $('canvas-area').dataset.focus=state.focusId;$('canvas-area').dataset.perspective=state.role;
   projection={};drawGraph();renderInspector();document.body.dataset.state='ready';
 }
 function inspect(id){
@@ -168,30 +169,31 @@ function activate(event){
 }
 document.addEventListener('click',activate);
 $('graph').addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&e.target.closest('[data-node],[data-edge]')){e.preventDefault();activate(e);}});
-document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>change({role:b.dataset.role,selectedId:state.focusId}));
+document.querySelectorAll('button[data-role]').forEach(b=>b.onclick=()=>change({role:b.dataset.role,selectedId:state.focusId}));
 document.querySelectorAll('[data-scale]').forEach(b=>b.onclick=()=>change({scale:b.dataset.scale,selectedId:state.focusId}));
 document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>change({scope:b.dataset.scope,selectedId:state.focusId}));
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();$('inspector-body').scrollTop=0;});
 $('focus-selected').onclick=()=>{if(currentNode())change({focusId:state.selectedId},{focus:true});};
 $('back').onclick=()=>travel(-1);$('forward').onclick=()=>travel(1);$('home').onclick=()=>change({focusId:rootFocus(project)},{focus:true});
 $('project-picker').onchange=e=>{notify();setProject(e.target.value);};
-$('scenario').onchange=e=>{const scoped=currentNode()?.data.scenarioId;if(scoped&&scoped!==e.target.value)change({scenarioId:e.target.value,focusId:rootFocus(project)},{focus:true});else change({scenarioId:e.target.value});};
+$('scenario').onchange=e=>{const scoped=[currentNode(),graph.nodes.find(n=>n.id===state.focusId)].some(n=>n?.data.scenarioId&&n.data.scenarioId!==e.target.value);if(scoped)change({scenarioId:e.target.value,focusId:rootFocus(project)},{focus:true});else change({scenarioId:e.target.value});};
 $('close-inspector').onclick=()=>{document.body.classList.remove('inspector-open');requestAnimationFrame(drawGraph);};
 $('mobile-inspect').onclick=()=>{document.body.classList.add('inspector-open');requestAnimationFrame(drawGraph);};
 $('tools-toggle').onclick=()=>{const open=$('tools').hidden;$('tools').hidden=!open;$('tools-toggle').setAttribute('aria-expanded',open);if(open)$('search').focus();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tools').hidden){closeTools();$('tools-toggle').focus();}});
 $('search').oninput=()=>{
   const q=$('search').value.trim().toLowerCase();
   const all=q?graph.nodes.filter(n=>(!n.data.scenarioId||n.data.scenarioId===state.scenarioId)&&!['source-record','evaluated-route','evaluated-work','evaluation'].includes(n.kind)&&(n.label.toLowerCase().includes(q)||n.id.toLowerCase().includes(q))):[],matches=all.slice(0,12);
   $('search-results').innerHTML=matches.map(n=>`<button data-search-id="${esc(n.id)}">${esc(short(n.label,50))}<span class="hint"> · ${esc(kindLabel(n.kind))}</span></button>`).join('')+(all.length>12?`<p class="hint">12 of ${all.length} matches. Refine your search.</p>`:'');
 };
-$('search-results').onclick=e=>{const b=e.target.closest('[data-search-id]');if(b){$('tools').hidden=true;change({focusId:b.dataset.searchId,selectedId:b.dataset.searchId},{focus:true});}};
+$('search-results').onclick=e=>{const b=e.target.closest('[data-search-id]');if(b){closeTools();change({focusId:b.dataset.searchId,selectedId:b.dataset.searchId},{focus:true});}};
 $('save-view').onclick=()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(saveView(project,state),null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=project.entry.id+'.view.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);
 };
 $('load-view').onchange=async e=>{
   try{const f=e.target.files[0];if(!f)return;if(f.size>100000)throw Error('View file exceeds 100 KB.');const record=JSON.parse(await f.text()),target=workspace.projects.find(p=>p.entry.id===record.projectId);if(!target)throw Error('Saved project is not registered.');
     const targetGraph=graphs.get(target.entry.id)||buildCapabilityGraph(target.plan,target.model,{modelSha256:target.modelSha256,manifestSha256:target.plan.fingerprints.manifest});
-    restoreView(target,targetGraph,record);notify();setProject(target.entry.id,{restored:record});$('tools').hidden=true;
+    restoreView(target,targetGraph,record);notify();setProject(target.entry.id,{restored:record});closeTools();
   }catch(error){notify(error.message);}
 };
 new ResizeObserver(()=>{if(projection&&state){drawGraph();renderInspector();}}).observe($('canvas-area'));

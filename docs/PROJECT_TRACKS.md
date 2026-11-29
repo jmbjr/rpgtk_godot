@@ -35,8 +35,9 @@ chosen by role, scale, scope, focus and current question. The first
 [BSTW graph proposal](../projects/bstw-demo/GRAPH.md) adds candidate compositions,
 connection contracts, explicit gaps and nine view recipes over the existing
 pinned records. [CAPABILITY_GRAPH.md](CAPABILITY_GRAPH.md) owns the data contract
-and next viewer acceptance. Export/validation are available; live role switching,
-semantic aggregation and shared contribution workflows remain future work.
+and next viewer acceptance. At that checkpoint export/validation were available; live role switching,
+semantic aggregation and shared contribution workflows remained future work.
+The current graph-view status is recorded above.
 Production #146 remains paused. The cooperative studio metaphor creates no
 MMO/backend requirement or actual staffing commitment.
 

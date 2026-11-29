@@ -23,7 +23,7 @@ try{
  }),'Graph nodes must be visible without overlapping');
  await fits();await cardsFit();await page.screenshot({path:resolve(out,'focus-desktop.png')});
  const focus=await page.locator('#canvas-area').getAttribute('data-focus');
- await page.locator('[data-role="worker"]').click();
+ await page.locator('button[data-role="worker"]').click();
  assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),focus);
  assert.equal(await page.locator('#graph [data-kind="work"]').count(),6);
  await page.locator('[data-node="arch:work:perspective-loop"]').click();
@@ -33,7 +33,7 @@ try{
  await page.screenshot({path:resolve(out,'focus-worker.png')});
  await page.click('#focus-selected');assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),'arch:work:perspective-loop');
  await page.click('#back');assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),focus);
- await page.locator('[data-role="squirrel"]').click();await page.locator('[data-scale="wiring"]').click();
+ await page.locator('button[data-role="squirrel"]').click();await page.locator('[data-scale="wiring"]').click();
  assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),focus);
  assert.ok(await page.locator('#graph [data-kind="connection-contract"]').count()>0);
  assert.ok(await page.locator('#graph [data-node]').count()<=10);
@@ -47,7 +47,7 @@ try{
  await page.click('#tools-toggle');const download=page.waitForEvent('download');await page.click('#save-view');const saved=await (await download).path(),record=JSON.parse(await readFile(saved,'utf8'));
  assert.equal(record.state.role,'squirrel');assert.equal(record.state.scale,'wiring');
  await page.selectOption('#project-picker','bstw-owner-demo');assert.match(await page.locator('#lifecycle').textContent(),/On hold/);
- await page.selectOption('#project-picker','rpg-studio');assert.equal(await page.locator('[data-role="squirrel"]').getAttribute('aria-pressed'),'true');
+ await page.selectOption('#project-picker','rpg-studio');assert.equal(await page.locator('button[data-role="squirrel"]').getAttribute('aria-pressed'),'true');
  assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),record.state.focusId);
  await page.reload();await page.waitForFunction(()=>document.body.dataset.state==='ready');
  assert.equal(await page.locator('[data-scale="wiring"]').getAttribute('aria-pressed'),'true');
@@ -62,14 +62,14 @@ try{
  await page.locator('#search-results [data-search-id="arch:capability:recover-model"]').click();
  assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),'arch:capability:recover-model');
  await page.locator('[data-scope="shared"]').click();assert.ok(await page.locator('#graph [data-kind="composition"]').count()>0);
- await page.selectOption('#project-picker','bstw-owner-demo');await page.locator('[data-role="squirrel"]').click();await page.locator('[data-scope="shared"]').click();
+ await page.selectOption('#project-picker','bstw-owner-demo');await page.locator('button[data-role="squirrel"]').click();await page.locator('[data-scope="shared"]').click();
  await page.locator('#graph [data-kind="composition"]').click();assert.match(await page.locator('#inspector-body').textContent(),/RPG Studio/);
  await page.locator('[data-open-project="rpg-studio"]').click();
  assert.equal(await page.locator('#project-picker').inputValue(),'rpg-studio');assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),'arch:capability:recover-model');
- assert.equal(await page.locator('[data-role="squirrel"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('button[data-role="squirrel"]').getAttribute('aria-pressed'),'true');
  await page.click('#back');assert.equal(await page.locator('#project-picker').inputValue(),'bstw-owner-demo');
  await page.selectOption('#project-picker','rpg-studio');
- await page.locator('[data-scope="project"]').click();await page.locator('[data-role="director"]').click();await page.locator('[data-scale="outcomes"]').click();await page.click('#home');
+ await page.locator('[data-scope="project"]').click();await page.locator('button[data-role="director"]').click();await page.locator('[data-scale="outcomes"]').click();await page.click('#home');
  for(const viewport of [{width:1024,height:720},{width:390,height:844}]){
   await page.setViewportSize(viewport);await page.reload();await page.waitForFunction(()=>document.body.dataset.state==='ready');await fits();await cardsFit();
   assert.ok(await page.locator('#graph [data-node]').count()<=5);
