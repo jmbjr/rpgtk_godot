@@ -354,6 +354,11 @@ the private diagnostic ZIP and its wandering program have not been validated.
 
 ## Studio planning
 
+The [Studio architecture requirements](docs/STUDIO_ARCHITECTURE_REQUIREMENTS.md)
+describe the architecture itself as capabilities, compositions, connection
+contracts and acceptance scenarios, with current support separated from the
+next viewer and contribution-workflow requirements.
+
 Open [Studio director](planning/index.html) to derive a project’s milestones, asset needs, route blockers and scenario comparisons from linked records. Start with [the reconciled Bruce demo plan](projects/bstw-demo/README.md), whose original intake, A01–A06 launch bundle and capability graph are preserved. [Studio record ownership and derivation](docs/STUDIO_PLANNING.md) explains persistence and evidence boundaries. No game artwork or accepted build is supplied.
 
 The first [assumption-driven feasibility slice](docs/CAPABILITY_PROGRESSION.md) now changes the active graph for target/profile assumptions and separates technical support from current/later provider support. Inspect excluded work, missing quality support and incomplete capability/output definitions; save scenarios and reproduce the derived view. The decomposition remains partial and viewing windows form no schedule. #146 production/editor integration remains on hold.

@@ -4,6 +4,11 @@
 
 ### Connected capability graph and role perspectives — November 28, 2026
 
+The versioned [Studio architecture requirements](STUDIO_ARCHITECTURE_REQUIREMENTS.md)
+describe this direction using its own capability/composition vocabulary and
+identify the next complete perspective loop, with current evidence and
+unimplemented workflow boundaries kept explicit.
+
 The owner wants granular definitions and compositions, with manageable views
 chosen by role, scale, scope, focus and current question. The first
 [BSTW graph proposal](../projects/bstw-demo/GRAPH.md) adds candidate compositions,
