@@ -63,7 +63,7 @@ try{
  await page.locator('#search-results [data-search-id="arch:capability:recover-model"]').click();
  assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),'arch:capability:recover-model');
  await page.locator('[data-scope="shared"]').click();assert.ok(await page.locator('#graph [data-kind="composition"]').count()>0);
- await page.selectOption('#project-picker','bstw-owner-demo');await page.locator('button[data-role="squirrel"]').click();await page.locator('[data-scope="shared"]').click();
+ await page.selectOption('#project-picker','bstw-owner-demo');await page.locator('button[data-mode=graph]').click();await page.locator('button[data-role="squirrel"]').click();await page.locator('[data-scope="shared"]').click();
  await page.locator('#graph [data-kind="composition"]').click();assert.match(await page.locator('#inspector-body').textContent(),/RPG Studio/);
  await page.locator('[data-open-project="rpg-studio"]').click();
  assert.equal(await page.locator('#project-picker').inputValue(),'rpg-studio');assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),'arch:capability:recover-model');

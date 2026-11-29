@@ -28,14 +28,14 @@
       "kind": "source",
       "path": "planning/capability-inventory.mjs",
       "label": "Validated capability inventory and explicit assessments",
-      "sha256": "ae5dca7569250e5ac9cbfa20c4d7002a7359dd770562ea86cb298cdc9b51231b"
+      "sha256": "522a7a6d63ecbfdad3ba4fba4fa781157c8e7fc4fefdf5369a4a7c82983cef71"
     },
     {
       "id": "inventory-check",
       "kind": "check",
       "path": "scripts/check-capability-inventory.mjs",
       "label": "Inventory coverage, evidence and status regression checks",
-      "sha256": "d2e7634c5c46b3fed6c2092bd01f6b2e5016f391a2bedc58c1bc45727bb8a0c3"
+      "sha256": "0f98eb32a23ea64659d555aaf3822fb7b8d2004017f9d839ddec5963e6581d07"
     },
     {
       "id": "inventory-browser",
@@ -98,7 +98,7 @@
       "kind": "check",
       "path": "scripts/check-focus-browser.mjs",
       "label": "Graph perspective, saved-view and layout checks",
-      "sha256": "15ff5b5d063f09224a5366293883f9e47ddc47a26125a77a63aeb56d71f9cdc8"
+      "sha256": "7a9b2a2947c6b5ba7b71a58a869a8bb8cf780406d21381c4c6237d16eca1ac36"
     },
     {
       "id": "lab",

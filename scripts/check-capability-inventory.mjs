@@ -39,6 +39,7 @@ for(const p of workspace.projects){
   assert.equal(enriched.nodes.filter(n=>n.kind==='implementation-assessment').length,rows.length);
   assert.ok(enriched.edges.some(e=>e.kind==='assesses-implementation'));
   const stale=structuredClone(p);stale.inventory.sourceCurrent=false;
+  assert.ok(withInventoryGraph(graph,stale).nodes.filter(n=>n.kind==='implementation-assessment').every(n=>n.data.status==='unassessed'&&!n.data.actions.length));
   assert.ok(inventoryRows(stale,'worker',{allRoles:true}).every(r=>r.assessment.status==='unassessed'&&!r.assessment.actions.length),'Stale evidence must not advertise support');
   function invalid(change){const rec=structuredClone(p.inventory.record);change(rec);assert.throws(()=>validateInventory(rec,p));}
   invalid(r=>r.records.pop());invalid(r=>r.records.push(structuredClone(r.records[0])));

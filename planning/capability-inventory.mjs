@@ -51,7 +51,7 @@ export function withInventoryGraph(graph,project){
   const result=structuredClone(graph),record=project.inventory.record;
   for(const [i,r] of record.records.entries()){
     const id=`inventory:${project.entry.id}:${r.capabilityId}`,provenance=[{record:'inventory',pointer:`/records/${i}`,sha256:project.inventorySha256,authority:'maintainer-assessment'}];
-    result.nodes.push({id,kind:'implementation-assessment',label:`${implementationLabel(capabilityAssessment(project,r.capabilityId).status)} · ${graph.nodes.find(n=>n.id===r.capabilityId).label}`,data:{...structuredClone(r),sourceCurrent:project.inventory.sourceCurrent},provenance});
+    result.nodes.push({id,kind:'implementation-assessment',label:`${implementationLabel(capabilityAssessment(project,r.capabilityId).status)} · ${graph.nodes.find(n=>n.id===r.capabilityId).label}`,data:{...structuredClone(r),recordedStatus:r.status,status:capabilityAssessment(project,r.capabilityId).status,actions:capabilityAssessment(project,r.capabilityId).actions,sourceCurrent:project.inventory.sourceCurrent},provenance});
     result.edges.push({id:id+':assesses',from:id,to:r.capabilityId,kind:'assesses-implementation',assertion:'recorded',provenance});
     for(const evidenceId of r.evidenceIds){
       const evidence=record.evidence.find(e=>e.id===evidenceId),eid=`inventory:${project.entry.id}:evidence:${evidenceId}`;
