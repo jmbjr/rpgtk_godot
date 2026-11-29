@@ -124,6 +124,8 @@ jobs:
         run: |
           node projects/bstw-demo/verify-plan.mjs
           node scripts/check-feasibility.mjs
+          python3 projects/rpg-studio/generate-records.py --check
+          node scripts/check-workspace.mjs
       - name: Check tileset PDF export
         run: node scripts/check-tileset-pdf.mjs
       - name: Stage public viewer files
@@ -140,7 +142,9 @@ jobs:
           cp -R vendor/soundfont vendor/generaluser-gs vendor/piano-roll vendor/jspdf site/vendor/
           cp --parents experiments/dodge-tiles/{project,card-scene}.mjs site/
       - name: Stage linked studio project records
-        run: node scripts/stage-studio-plan.mjs site
+        run: |
+          node scripts/stage-studio-plan.mjs site
+          node scripts/check-workspace.mjs site
       - name: Build portable TK3 RPGCode interaction labs
         run: node scripts/build-tk3-script-fixtures.mjs site
       - name: Build and verify Toolkit 2 test games

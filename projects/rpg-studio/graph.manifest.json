@@ -1,0 +1,16 @@
+{
+  "format": "rpgtk-capability-graph-inputs",
+  "version": 1,
+  "id": "rpg-studio-graph-inputs",
+  "revision": 1,
+  "planningManifest": {
+    "path": "project.manifest.json",
+    "sha256": "1d6bc5fc8969b2732b1e9f042ae91f5061d6b979df7129d96829d0437b1f6ae3"
+  },
+  "model": {
+    "path": "composition.model.json",
+    "id": "rpg-studio-compositions",
+    "revision": 1,
+    "sha256": "da7f0d0767c9ae3dcfee1d14caa8f0379979e8bd95f5073ef48a9324ca739e19"
+  }
+}

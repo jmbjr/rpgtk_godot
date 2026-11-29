@@ -1,5 +1,12 @@
 # Studio records and derived director view
 
+[Workspace version 2](WORKSPACE_PROJECTS.md) now registers Studio as active/default
+and BSTW as held reference. The Studio project imports the architecture tables
+through a checked generator and records one actual user: the owner. Projects
+retain independent scenario sessions and share explicit capability contracts.
+Existing per-project planning records and Explorer/Player paths are preserved.
+
+
 The adjacent [capability/composition graph](CAPABILITY_GRAPH.md) now provides a
 first data proposal over these exact records, plus explicit connection contracts
 and role/scale lens recipes. It reuses feasibility evaluation without changing
@@ -7,11 +14,11 @@ this director's inputs or UI. Its graph manifest pins this manifest/model;
 snapshots are derived artifacts, and new proposed brief work remains outside
 the existing executable queue. Role-viewer integration is the next iteration.
 
-The first assumption-driven feasibility slice is implemented by `rpgtk-director/0.3.0`. It extends the existing director with typed target/profile assumptions, conditional applicability, distinct technical/provider support, and relative availability windows. #146 stays paused. [Capability progression](CAPABILITY_PROGRESSION.md) owns the broader model and remaining refinement; this remains a bounded planning evaluator, not a schedule.
+The first assumption-driven feasibility slice is implemented by `rpgtk-director/0.3.1`. It extends the existing director with typed target/profile assumptions, conditional applicability, distinct technical/provider support, and relative availability windows. #146 stays paused. [Capability progression](CAPABILITY_PROGRESSION.md) owns the broader model and remaining refinement; this remains a bounded planning evaluator, not a schedule.
 
 The director view is a deterministic projection of saved records. Open [Studio director](../planning/index.html), choose a project, and inspect its needs under the selected studio scenario. The [project index](planning/index.json) locates the manifest. No prior chat or manually composed dashboard is needed to recover project scope.
 
-The first project is the [Bruce demo](../projects/bstw-demo/README.md), now reconciled with the recovered original intake. Its launch bundle is A01–A06; the original authoring graph C02–C12 is restored. The [source narrative](../projects/bstw-demo/INTAKE.md) distinguishes direct owner decisions, a reviewed starting draft, assistant proposals and deferred details. This feature creates no game artwork or creative decisions.
+The initial reference project was the [Bruce demo](../projects/bstw-demo/README.md), now reconciled with the recovered original intake. Its launch bundle is A01–A06; the original authoring graph C02–C12 is restored. The [source narrative](../projects/bstw-demo/INTAKE.md) distinguishes direct owner decisions, a reviewed starting draft, assistant proposals and deferred details. This feature creates no game artwork or creative decisions.
 
 ## Record ownership
 
@@ -30,7 +37,7 @@ Projects may share a studio. To compare another studio, load a manifest that pin
 
 ## Derivation contract
 
-`readPlan` loads the five original records and an optional sixth `feasibility` record, checks SHA-256 identities and exact revision references, and validates links. `derivePlan` evaluates one scenario with `rpgtk-director/0.3.0`, reusing the original readiness/review evaluator and its shared technical-support checks. A legacy manifest without the new record opens with an explicit modeling-gap message. Neither mutates the baseline. The same exact records, scenario and evaluator produce the same snapshot; no clock, random choice, model-generated conclusions or schedule optimizer participates.
+`readPlan` loads the five original records and an optional sixth `feasibility` record, checks SHA-256 identities and exact revision references, and validates links. `derivePlan` evaluates one scenario with `rpgtk-director/0.3.1`, reusing the original readiness/review evaluator and its shared technical-support checks. A legacy manifest without the new record opens with an explicit modeling-gap message. Neither mutates the baseline. The same exact records, scenario and evaluator produce the same snapshot; no clock, random choice, model-generated conclusions or schedule optimizer participates.
 
 Routes are OR alternatives; input, access, tool-capability, process and contributor requirements within a route are AND conditions. Every missing and unknown condition is retained. A capable person must also be willing and have positive known hours in an explicit availability window. Hours alone do not establish current support. Tool access and capability support are separate: partial/unverified support cannot pass as verified. An incomplete roster means absent declared skill is unknown rather than proof of impossibility. An explicitly complete roster may establish that a required contributor is missing.
 

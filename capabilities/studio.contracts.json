@@ -1,0 +1,216 @@
+{
+  "format": "rpgtk-capability-contracts",
+  "version": 1,
+  "id": "rpgtk-shared-capability-contracts",
+  "revision": 1,
+  "sources": [
+    {
+      "path": "../docs/STUDIO_ARCHITECTURE_REQUIREMENTS.md",
+      "sha256": "c6d93223311fc139696c84460eace020d6c1682cc04751e1932e2c66e86dd597"
+    },
+    {
+      "path": "core.json",
+      "sha256": "f198b46b032dd3a48d3eca95fc9cb065ebd48d455162832cee6f7a2e5e6b5a7e"
+    },
+    {
+      "path": "../projects/rpg-studio/revisions.json",
+      "sha256": "52627fff2e9f136a054fb9264d151038230bdbd947b40f69bde3c9e8f908d01e"
+    },
+    {
+      "path": "contract-revisions.json",
+      "sha256": "b0324f2b82837892249c2fab31e0602a2ed4bf982651938fa3471303c9c0836d"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "arch:capability:coordinate",
+      "revision": 1,
+      "outcome": "Coordinate game production through a shared, traceable Studio",
+      "acceptance": "`arch:acceptance:a07`",
+      "sourceLocator": "arch:capability:coordinate",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:recover-model",
+      "revision": 1,
+      "outcome": "Recover a trustworthy connected production model",
+      "acceptance": "`arch:acceptance:a01`, `arch:acceptance:a02`",
+      "sourceLocator": "arch:capability:recover-model",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:understand-context",
+      "revision": 1,
+      "outcome": "Understand the small relevant portion for the current role and question",
+      "acceptance": "`arch:acceptance:a03`, `arch:acceptance:a04`",
+      "sourceLocator": "arch:capability:understand-context",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:contribute-work",
+      "revision": 1,
+      "outcome": "Find and perform a suitable bounded contribution",
+      "acceptance": "`arch:acceptance:a05`",
+      "sourceLocator": "arch:capability:contribute-work",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:integrate-work",
+      "revision": 1,
+      "outcome": "Assess and integrate selected exact results",
+      "acceptance": "`arch:acceptance:a06`",
+      "sourceLocator": "arch:capability:integrate-work",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:manage-projects",
+      "revision": 1,
+      "outcome": "Track independent project contexts with reusable capabilities",
+      "acceptance": "`arch:acceptance:a08`",
+      "sourceLocator": "arch:capability:manage-projects",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:capture-definitions",
+      "revision": 1,
+      "outcome": "Record a fragment, need, constraint, evidence or decision with stable identity and authority; incomplete input → explicit definition with known gaps",
+      "acceptance": "Reopen the fragment, recover its source and unknowns, and add a connection without changing its identity. Relates to r01/r02.",
+      "sourceLocator": "arch:capability:capture-definitions",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:validate-compositions",
+      "revision": 1,
+      "outcome": "Check capability parts, providers, connections, gates and conditions; candidate design → valid structure or specific diagnostics",
+      "acceptance": "Reject missing part/provider references, mismatched provided abilities and forbidden containment cycles; preserve legal state cycles and unresolved acceptance. Relates to r03.",
+      "sourceLocator": "arch:capability:validate-compositions",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:evaluate-conditions",
+      "revision": 1,
+      "outcome": "Evaluate an exact scenario against recorded route/profile/input/provider conditions → separate explained applicability/support/readiness results",
+      "acceptance": "Changing one assumption changes the appropriate result without changing baseline facts, producing outputs or treating unknown as false. Relates to r05/r06.",
+      "sourceLocator": "arch:capability:evaluate-conditions",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:derive-graph",
+      "revision": 1,
+      "outcome": "Project exact owned records and composition definitions → typed nodes/edges with source pointers, fingerprints and assertion classes",
+      "acceptance": "Regenerate identical data; each edge resolves; original source fields remain recoverable. Relates to r01/r04/r14.",
+      "sourceLocator": "arch:capability:derive-graph",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:select-neighborhood",
+      "revision": 1,
+      "outcome": "Apply a perspective, membership policy and bounds to a focal subject → bounded neighborhood and aggregation membership",
+      "acceptance": "Same role at two scales yields meaningfully different context; omitted relationships remain discoverable. Relates to r07–r09.",
+      "sourceLocator": "arch:capability:select-neighborhood",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:explain-neighborhood",
+      "revision": 1,
+      "outcome": "Present why visible groups, nodes, links and exclusions matter → inspectable explanation/evidence and navigable detail",
+      "acceptance": "Follow a summary to supporting records and return to the prior focal context; confirmed, proposed and hypothetical relationships remain distinct. Relates to r08–r10.",
+      "sourceLocator": "arch:capability:explain-neighborhood",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:curate-model",
+      "revision": 1,
+      "outcome": "Investigate missing/conflicting links or grouping boundaries → attributed model-change proposal and deliberate source revision",
+      "acceptance": "Show the source, reason and affected records; adopting a change updates the owning model and invalidates affected derived results. Relates to r02/r10/r18.",
+      "sourceLocator": "arch:capability:curate-model",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:prepare-match-work",
+      "revision": 1,
+      "outcome": "Connect needs to briefs, inputs and viable alternative routes, then compare contributor context → explained work options and blockers",
+      "acceptance": "Show a matching route, an excluded/unknown option, and separate skill/tool/input/availability explanations; make no automatic schedule. Relates to r05/r11/r16.",
+      "sourceLocator": "arch:capability:prepare-match-work",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:submit-variant",
+      "revision": 1,
+      "outcome": "Carry an opened assignment through internal production or external import → exact attributed proposed variant revision",
+      "acceptance": "Save/reopen source/output and requirement/work/contributor/route links; allow competing and partial variants without accepting the whole need. Relates to r12.",
+      "sourceLocator": "arch:capability:submit-variant",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:review-revision",
+      "revision": 1,
+      "outcome": "Assess a specific result against a specific need/target → scoped decision and evidence",
+      "acceptance": "A changed requirement or variant does not inherit acceptance; provisional limits and requested changes remain attached. Relates to r13.",
+      "sourceLocator": "arch:capability:review-revision",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:select-build",
+      "revision": 1,
+      "outcome": "Choose exact revisions and their compatible dependencies → target build selection or explained conflicts/gaps",
+      "acceptance": "Validate target/reference/dependency closure; selection does not erase review limits or rewrite other builds. Relates to r13.",
+      "sourceLocator": "arch:capability:select-build",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:reopen-trace",
+      "revision": 1,
+      "outcome": "Persist and recover exact inputs, assumptions and supported context → reproducible state and lineage",
+      "acceptance": "Fresh session recovers the selected revisions and identifies missing bytes, stale pins and unsupported state rather than guessing. Relates to r01/r12/r14/r17.",
+      "sourceLocator": "arch:capability:reopen-trace",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    },
+    {
+      "id": "arch:capability:resolve-capabilities",
+      "revision": 1,
+      "outcome": "Match a required capability contract to candidate composition offers independent of project ownership → exact matches, incompatible revisions/qualifiers and unresolved needs",
+      "acceptance": "Match on qualified identity, exact contract revision and declared qualifiers; preserve originating project/lifecycle/evidence and never infer verified support from a design match. Relates to r19/r20.",
+      "sourceLocator": "arch:capability:resolve-capabilities",
+      "qualifierKeys": [
+        "planningFormat"
+      ]
+    }
+  ]
+}

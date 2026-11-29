@@ -1,0 +1,25 @@
+{
+  "format": "rpgtk-capability-contract-revisions",
+  "version": 1,
+  "revisions": {
+    "arch:capability:coordinate": 1,
+    "arch:capability:recover-model": 1,
+    "arch:capability:understand-context": 1,
+    "arch:capability:contribute-work": 1,
+    "arch:capability:integrate-work": 1,
+    "arch:capability:manage-projects": 1,
+    "arch:capability:capture-definitions": 1,
+    "arch:capability:validate-compositions": 1,
+    "arch:capability:evaluate-conditions": 1,
+    "arch:capability:derive-graph": 1,
+    "arch:capability:select-neighborhood": 1,
+    "arch:capability:explain-neighborhood": 1,
+    "arch:capability:curate-model": 1,
+    "arch:capability:prepare-match-work": 1,
+    "arch:capability:submit-variant": 1,
+    "arch:capability:review-revision": 1,
+    "arch:capability:select-build": 1,
+    "arch:capability:reopen-trace": 1,
+    "arch:capability:resolve-capabilities": 1
+  }
+}

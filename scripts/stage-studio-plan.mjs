@@ -1,32 +1,42 @@
-import {readFile, writeFile, mkdir, copyFile} from 'node:fs/promises';
-import {resolve, relative, dirname, join} from 'node:path';
-import {createHash} from 'node:crypto';
-import {validateFeasibility} from '../planning/feasibility.mjs';
-const root=resolve('.'), site=resolve(process.argv[2] || 'site');
-const registry=JSON.parse(await readFile('docs/planning/index.json','utf8'));
-const sourcePath=(base,path) => {
-  const absolute=resolve(base,path), rel=relative(root,absolute);
+import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import {resolve,relative,dirname,join} from 'node:path';
+import {readWorkspace} from '../planning/workspace.mjs';
+const root=resolve('.'),site=resolve(process.argv[2]||'site');
+const sourcePath=(base,path)=>{
+  const absolute=resolve(base,path),rel=relative(root,absolute);
   if(rel==='..'||rel.startsWith('../')||rel.startsWith('..\\')||/^\w+:/.test(path))throw Error('Planning source escapes repository.');
   return absolute;
 };
-const outputPath=path => join(site,'docs/planning/records',relative(root,path));
-async function copy(path) {const out=outputPath(path);await mkdir(dirname(out),{recursive:true});await copyFile(path,out);}
-for(const entry of registry.projects) {
-  const path=sourcePath(resolve('docs/planning'),entry.path), manifest=JSON.parse(await readFile(path,'utf8'));
-  const plan={};
-  for(const [key,ref] of Object.entries(manifest.records)) {
-    const recordPath=sourcePath(dirname(path),ref.path), bytes=await readFile(recordPath);
-    if(createHash('sha256').update(bytes).digest('hex')!==ref.sha256)throw Error(`Stale manifest digest: ${key}`);
-    const record=JSON.parse(bytes);
-    if(record.id!==ref.id||(key==='project'?record.planningRevision:record.revision)!==ref.revision)throw Error(`Stale manifest revision: ${key}`);
-    plan[key]=record;await copy(recordPath);
-    if(key==='intake'&&record.narrativePath)await copy(sourcePath(dirname(recordPath),record.narrativePath));
+const fetcher=async url=>{
+  const path=sourcePath(root,'.'+decodeURIComponent(url.pathname));
+  try{const text=await readFile(path,'utf8');return{ok:true,status:200,text:async()=>text};}
+  catch(error){if(error.code!=='ENOENT')throw error;return{ok:false,status:404};}
+};
+const workspace=await readWorkspace('https://planning.invalid/docs/planning/index.json',fetcher);
+const registry=structuredClone(workspace.registry);
+const outputPath=path=>join(site,'docs/planning/records',relative(root,path));
+async function copy(path){const out=outputPath(path);await mkdir(dirname(out),{recursive:true});await copyFile(path,out);}
+const indexBase=resolve('docs/planning');
+const catalogPath=sourcePath(indexBase,registry.capabilityCatalog.path);
+await copy(catalogPath);
+for(const source of workspace.catalog.sources)await copy(sourcePath(dirname(catalogPath),source.path));
+registry.capabilityCatalog.path='./records/'+relative(root,catalogPath).replaceAll('\\','/');
+for(const entry of registry.projects){
+  const manifestPath=sourcePath(indexBase,entry.path),graphPath=sourcePath(indexBase,entry.graph.path);
+  const manifest=JSON.parse(await readFile(manifestPath,'utf8')),graph=JSON.parse(await readFile(graphPath,'utf8'));
+  for(const [key,ref] of Object.entries(manifest.records)){
+    const path=sourcePath(dirname(manifestPath),ref.path);await copy(path);
+    if(key==='intake'){
+      const record=JSON.parse(await readFile(path,'utf8'));
+      if(record.narrativePath)await copy(sourcePath(dirname(path),record.narrativePath));
+    }
   }
-  validateFeasibility(plan);await copy(path);
-  entry.path='./records/'+relative(root,path).replaceAll('\\','/');
+  await copy(manifestPath);await copy(graphPath);await copy(sourcePath(dirname(graphPath),graph.model.path));
+  entry.path='./records/'+relative(root,manifestPath).replaceAll('\\','/');
+  entry.graph.path='./records/'+relative(root,graphPath).replaceAll('\\','/');
 }
 await mkdir(join(site,'docs/planning'),{recursive:true});
 await writeFile(join(site,'docs/planning/index.json'),JSON.stringify(registry,null,2)+'\n');
 await mkdir(join(site,'planning'),{recursive:true});
-for(const name of ['index.html','director.css','director.mjs','load-plan.mjs','planner.mjs','feasibility.mjs'])await copyFile(join(root,'planning',name),join(site,'planning',name));
-console.log('Staged generic director runtime and validated inert planning records; source topology and exact bytes preserved.');
+for(const name of ['index.html','director.css','director.mjs','load-plan.mjs','planner.mjs','feasibility.mjs','workspace.mjs','capability-graph.mjs'])await copyFile(join(root,'planning',name),join(site,'planning',name));
+console.log('Staged validated workspace, project models, shared contracts and generic runtime; source bytes/topology preserved.');

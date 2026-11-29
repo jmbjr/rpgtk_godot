@@ -22,8 +22,13 @@ jobs:
           node projects/bstw-demo/verify-plan.mjs
           node scripts/check-feasibility.mjs
           node scripts/check-capability-graph.mjs
+          python3 projects/rpg-studio/generate-records.py --check
+          node scripts/check-workspace.mjs
           node scripts/export-capability-graph.mjs projects/bstw-demo/graph.manifest.json capability-graph.json
+          node scripts/export-capability-graph.mjs projects/rpg-studio/graph.manifest.json studio-capability-graph.json
       - uses: actions/upload-artifact@v4
         with:
           name: capability-graph
-          path: capability-graph.json
+          path: |
+            capability-graph.json
+            studio-capability-graph.json

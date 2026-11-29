@@ -1,10 +1,59 @@
 {
   "format": "rpgtk-project-index",
-  "version": 1,
+  "version": 2,
+  "defaultProjectId": "rpg-studio",
+  "capabilityCatalog": {
+    "path": "../../capabilities/studio.contracts.json",
+    "sha256": "c9901ab435ebf5e557ee8a17d2f277979a1468a5a307a9e7efef3991a8ef2278"
+  },
   "projects": [
     {
-      "title": "Bruce demo",
-      "path": "../../projects/bstw-demo/project.manifest.json"
+      "id": "rpg-studio",
+      "title": "RPG Studio",
+      "state": "active",
+      "reason": "Owner-directed first project: Studio builds Studio; one current user.",
+      "path": "../../projects/rpg-studio/project.manifest.json",
+      "graph": {
+        "path": "../../projects/rpg-studio/graph.manifest.json",
+        "sha256": "5770040b40484099dc7883e318cfb0dae1496d80c0022b50a84a65e03013ab82"
+      },
+      "capabilityNeeds": [
+        {
+          "id": "need:recover-connected-model",
+          "capabilityRef": {
+            "id": "arch:capability:recover-model",
+            "revision": 1
+          },
+          "requiredQualifiers": {
+            "planningFormat": "rpgtk-studio-planning/0.2"
+          },
+          "status": "planning-support-need; no game scope change"
+        }
+      ]
+    },
+    {
+      "id": "bstw-owner-demo",
+      "title": "Bruce demo · on hold",
+      "state": "on-hold",
+      "reason": "Retained requirements/reference evidence; no production work is resumed.",
+      "path": "../../projects/bstw-demo/project.manifest.json",
+      "graph": {
+        "path": "../../projects/bstw-demo/graph.manifest.json",
+        "sha256": "5b127d095c42882a5fbd96e1c4f717af91b4fb618fa14707f6537b52b7aeb514"
+      },
+      "capabilityNeeds": [
+        {
+          "id": "need:recover-connected-model",
+          "capabilityRef": {
+            "id": "arch:capability:recover-model",
+            "revision": 1
+          },
+          "requiredQualifiers": {
+            "planningFormat": "rpgtk-studio-planning/0.2"
+          },
+          "status": "planning-support-need; no game scope change"
+        }
+      ]
     }
   ]
 }

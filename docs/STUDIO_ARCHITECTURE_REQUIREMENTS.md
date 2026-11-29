@@ -1,20 +1,20 @@
-# Studio architecture requirements — 0.1.0
+# Studio architecture requirements — 0.2.0
 
 | Field | Value |
 | --- | --- |
 | Requirement-set ID | `arch:requirements:studio` |
-| Document version / revision | `0.1.0` / `1` |
+| Document version / revision | `0.2.0` / `2` |
 | Recorded | November 28, 2026, America/Los_Angeles |
-| Implementation baseline | `ffcd159d55bd2a0085d0ff4a25d24e4b663957a3`, main after #152 |
+| Implementation baseline | `4ecae3926d12c98b7956d6ec76d3ed76bdee3c21`, main after #153; workspace preparation is the next increment |
 | Scope | Rpgtk Studio's connected production model, capability composition, perspective projection, and contribution/review/build boundaries |
 | Authority | Records the owner's direction and proposes its architectural decomposition; individual composition choices remain reviewable |
-| Dogfooding boundary | This document describes the architecture itself using requirements, capabilities, compositions, connections, evidence and work; these document-local records are not yet imported into the executable graph |
+| Dogfooding boundary | This document owns architecture definitions; `projects/rpg-studio/generate-records.py` projects its ID-bearing tables into pinned Studio planning/composition records and shared capability contracts. Generated definitions are checked for drift. |
 
 This is the version of this **requirements set**, not a new version of the
 whole Rpgtk application. The current graph generator is
-`rpgtk-capability-graph/0.1.0`; graph, composition-model and graph-input-manifest
+`rpgtk-capability-graph/0.1.1`; graph, composition-model and graph-input-manifest
 formats are version `1`. The existing feasibility evaluator is
-`rpgtk-director/0.3.0`. These identities must remain independent.
+`rpgtk-director/0.3.1`. These identities must remain independent.
 
 The Studio must let a small team capture granular knowledge, understand a
 relevant part of the connected model, find useful work, create traceable
@@ -22,6 +22,14 @@ variants, and integrate exact reviewed results. Director, Worker Bee,
 Gardener/Stage Manager, Data Squirrel and discipline lead are working
 perspectives. A person can change perspective, and the same perspective can
 operate at different scales and scopes.
+
+Current owner direction: **RPG Studio is the active first project, with exactly
+one current user: the owner.** Use Studio to drive its own development. BSTW is
+on hold and remains available as requirements/reference evidence. These are
+separate project contexts in one repository; neither project owns the other.
+Shared capability definitions and explicit per-use contracts enable reuse.
+There is no requirement for a special cross-project composition type or a
+manually maintained project-to-project dependency edge.
 
 The immediate implementation is the graph foundation and bounded data
 previews. A usable graph viewer is next. Contextual production, review and
@@ -46,10 +54,11 @@ must not silently redefine them. A conflict needs an explicit reconciliation,
 with the sources and affected revisions retained.
 
 `arch:requirement:*`, `arch:capability:*`, `arch:composition:*`,
-`arch:connection:*`, `arch:acceptance:*` and `arch:work:*` are qualified,
-document-local identities. They do not rename existing player, authoring,
-workflow or asset IDs. Loading these records into the Studio needs an explicit
-record/adapter contract; putting an ID in this file does not make it executable.
+`arch:connection:*`, `arch:acceptance:*` and `arch:work:*` are qualified
+architecture-source identities, used verbatim in generated records. They do not rename existing player, authoring,
+workflow or asset IDs. The generated Studio records import these tables through
+an explicit source/hash mapping. Importing a definition does not implement the
+ability or establish fulfillment.
 
 In compact cross-references, `r01` means `arch:requirement:r01` and `a01`
 means `arch:acceptance:a01`, with the same convention for the other numbers.
@@ -108,7 +117,9 @@ the parts. Completing parts does not automatically fulfill the whole.
 | `arch:requirement:r15` | Keep project/game facts in owned data, production/runtime logic generic, and private originals local unless separately authorized. Apply pinned DODGE contracts only at explicit interchange boundaries. | All boundaries |
 | `arch:requirement:r16` | Support a small team with overlapping/changeable hats, discoverable bounded context and reusable capabilities. Accounts, MMO infrastructure and progression mechanics shall not be prerequisites of the initial Studio loop. | Viewer and Workflow |
 | `arch:requirement:r17` | Record implementation, automated checks, deployment, exercised game behavior, owner acceptance and native parity separately; counts of tasks or parts shall not imply percent complete. | All boundaries |
-| `arch:requirement:r18` | Model architecture changes through the same explicit need → capability/composition → work → exact revision → evidence relationships used for game work; preserve the owning source when projecting them. | This document; machine-readable import is follow-on |
+| `arch:requirement:r18` | Model architecture changes through the same explicit need → capability/composition → work → exact revision → evidence relationships used for game work; preserve the owning source when projecting them. | This document and checked workspace projection |
+| `arch:requirement:r19` | Track independent projects with lifecycle, default selection and isolated scenario/graph identities. Resolve reusable compositions by qualified capability ID, contract revision and required qualifiers, never project-name inference. | Workspace foundation |
+| `arch:requirement:r20` | Preserve browser operation and a clonable local repository using the same files/contracts. Local execution and later optional heavier clients shall not require moving or breaking Explorer/Player. Git synchronization is explicit; automatic sync/conflict resolution remains separate. | Workspace foundation; heavier clients later |
 
 ## 4. Capability catalog
 
@@ -125,6 +136,7 @@ records which parts are actually implemented.
 | `arch:capability:understand-context` | Understand the small relevant portion for the current role and question | Connected model plus perspective/context → bounded, explainable working view | `arch:acceptance:a03`, `arch:acceptance:a04` |
 | `arch:capability:contribute-work` | Find and perform a suitable bounded contribution | Need, brief, routes, inputs and contributor context → attributed proposed variant with retained links | `arch:acceptance:a05` |
 | `arch:capability:integrate-work` | Assess and integrate selected exact results | Variant/requirement revisions, target and evidence → scoped review and explicit compatible selection | `arch:acceptance:a06` |
+| `arch:capability:manage-projects` | Track independent project contexts with reusable capabilities | Workspace/project records → active or held projects, isolated state and explained capability candidates | `arch:acceptance:a08` |
 
 ### Supporting capabilities
 
@@ -142,6 +154,7 @@ records which parts are actually implemented.
 | `arch:capability:review-revision` | Assess a specific result against a specific need/target → scoped decision and evidence | A changed requirement or variant does not inherit acceptance; provisional limits and requested changes remain attached. Relates to r13. |
 | `arch:capability:select-build` | Choose exact revisions and their compatible dependencies → target build selection or explained conflicts/gaps | Validate target/reference/dependency closure; selection does not erase review limits or rewrite other builds. Relates to r13. |
 | `arch:capability:reopen-trace` | Persist and recover exact inputs, assumptions and supported context → reproducible state and lineage | Fresh session recovers the selected revisions and identifies missing bytes, stale pins and unsupported state rather than guessing. Relates to r01/r12/r14/r17. |
+| `arch:capability:resolve-capabilities` | Match a required capability contract to candidate composition offers independent of project ownership → exact matches, incompatible revisions/qualifiers and unresolved needs | Match on qualified identity, exact contract revision and declared qualifiers; preserve originating project/lifecycle/evidence and never infer verified support from a design match. Relates to r19/r20. |
 
 ## 5. Architecture compositions
 
@@ -152,11 +165,12 @@ Alternative routes and conditional obligations are listed separately.
 
 | Composition ID | Provides | Supporting parts | Combined acceptance |
 | --- | --- | --- | --- |
-| `arch:composition:studio` | `arch:capability:coordinate` | `arch:capability:recover-model`, `arch:capability:understand-context`, `arch:capability:contribute-work`, `arch:capability:integrate-work` | a07; a complete loop retains context and exact lineage across all four boundaries |
+| `arch:composition:studio` | `arch:capability:coordinate` | `arch:capability:recover-model`, `arch:capability:understand-context`, `arch:capability:contribute-work`, `arch:capability:integrate-work`, `arch:capability:manage-projects` | a07/a08; a complete loop retains context and exact lineage across project and workflow boundaries |
 | `arch:composition:foundation` | `arch:capability:recover-model` | `arch:capability:capture-definitions`, `arch:capability:validate-compositions`, `arch:capability:evaluate-conditions`, `arch:capability:derive-graph`, `arch:capability:reopen-trace` | a01/a02; source changes propagate through validation and derivation with explicit version reconciliation |
 | `arch:composition:perspective` | `arch:capability:understand-context` | `arch:capability:select-neighborhood`, `arch:capability:explain-neighborhood`, `arch:capability:reopen-trace` | a03/a04; changing perspective changes relevant explanation while preserving focus, identity and traceability |
 | `arch:composition:contribution` | `arch:capability:contribute-work` | `arch:capability:prepare-match-work`, `arch:capability:submit-variant`, `arch:capability:reopen-trace` | a05; opening work and saving/importing its result preserves context without manual relinking |
 | `arch:composition:integration` | `arch:capability:integrate-work` | `arch:capability:review-revision`, `arch:capability:select-build`, `arch:capability:reopen-trace` | a06; selected exact dependency revisions correspond to their scoped review evidence |
+| `arch:composition:workspace` | `arch:capability:manage-projects` | `arch:capability:resolve-capabilities`, `arch:capability:derive-graph`, `arch:capability:reopen-trace` | a08; project selection/lifecycle, independent state and capability-contract matching survive source/staged/local loading |
 
 `arch:capability:curate-model` supports maintenance of all four compositions.
 It can be performed before, between or during contributions; it is not an
@@ -193,6 +207,7 @@ cycle. They do not create a cycle in mandatory composition containment.
 | `arch:connection:k08` | Curation → owned sources | Proposed link/grouping, author, source, reason, affected records and adoption decision | Source changes are deliberate and revisioned; regenerated results identify their new inputs. |
 | `arch:connection:k09` | Scenario → derivation | Exact source pins and typed overrides; viewing horizon distinct from capacity/assignment | Excluded dependencies do not become blockers; unknown and conflicting assumptions remain explicit. |
 | `arch:connection:k10` | Save → reopen | Exact record/content references and supported view/assignment state | Recover the same interpretation or explain the missing/stale information; no guessed recovery. |
+| `arch:connection:k11` | Capability need → composition offer | Qualified capability, exact contract revision and required qualifiers; origin project retained as provenance | Match independently of project title/path. Report unsupported/unknown qualifiers and candidate evidence; never adopt an implementation or produce work automatically. |
 
 ### Alternatives and conditions
 
@@ -216,6 +231,7 @@ cycle. They do not create a cycle in mandatory composition containment.
 | `arch:acceptance:a05` | Open a bounded synthetic tile assignment through a suitable route; create/import one contribution and save/reopen it. Recover exact requirement/work/contributor/route/content links. Keep it proposed and partial; allow another variant. Withdraw a hypothetical provider and show changed staffing separately from technical viability. | r04, r05, r06, r11, r12, r14 |
 | `arch:acceptance:a06` | Review one exact synthetic variant and select it for a target with explicit dependencies. Change content or requirement revision: acceptance does not transfer. Reject incompatible dependencies; retain explicit provisional decisions and accepted-but-unused variants. | r04, r13, r17 |
 | `arch:acceptance:a07` | Run a01–a06 as one coherent workflow, then trace a selected result back to work, requirement and source. Repeat with this document's architecture need rather than game artwork. Record implementation/check/deployment/owner-acceptance evidence separately. | r01–r18, including r15 through source/privacy and generic-domain checks |
+| `arch:acceptance:a08` | Open Studio as default with the owner as its sole actual user; open held BSTW without recommending production work. Edit a Studio scenario, switch projects and return without mixing data. Resolve a need through another project's matching composition contract without a project-specific edge; reject wrong revisions/qualifiers and preserve unresolved needs. Stage and serve the same records locally without moving Explorer/Player. | r01, r04, r06, r14, r18–r20 |
 
 These are architectural acceptance obligations, not claims that all steps pass
 today. Use synthetic content for checks. The recovered BSTW data supplies scope
@@ -239,7 +255,7 @@ this documentation task does not rerun the deployed UI or claim owner acceptance
 | Variant submission | W03/W04/W07 contract; #146 remains paused | Main has no completed source/output submission workflow; synthetic metadata checks do not establish it. |
 | Review/build selection | Existing planning validation/counts and W05/W06 contract | Minimal exact-revision metadata checks; no full review service, target compatibility/dependency-closure service or accepted BSTW build. |
 | Reopen/trace | Pinned loaders, graph export and scenario export/import | Reproducible data paths; assignment artwork and interactive perspective-state recovery require their own implementation. |
-| Architecture dogfooding | This versioned Markdown requirement/capability/composition ledger | Document-local traceability; machine-readable import and architecture views remain explicit follow-on work. |
+| Architecture dogfooding | Versioned Markdown ledger, generated Studio records and workspace contracts | Checked source-to-project import and shared contracts; interactive architecture perspectives remain follow-on work. |
 
 Existing Explorer graph inspection and limited Toolkit Play are separate
 capabilities. They do not establish Studio authoring, this viewer's navigation,
@@ -267,7 +283,7 @@ to the current executable BSTW work inventory.
 | --- | --- | --- |
 | `arch:work:perspective-loop` | `arch:capability:understand-context`; r07–r10 | Next complete viewer increment: open the saved graph through a normal Studio entry, change role/scale/scope around one focal subject, inspect evidence and omitted boundaries, and return without losing context. Verify the interactive parts of a03/a04. |
 | `arch:work:capture-curation` | `arch:capability:capture-definitions`, `arch:capability:curate-model`; r02/r10 | Capture an incomplete fragment and an attributed relationship/grouping proposal, deliberately adopt it into the owning model and reopen it. Show affected source revision and derived changes. |
-| `arch:work:architecture-import` | `arch:capability:recover-model`, `arch:capability:curate-model`; r18 | Define an explicit mapping from this architecture source into supported graph records. Show these exact requirement/capability/composition IDs and source locators without a second editable authority. |
+| `arch:work:architecture-import` | `arch:capability:recover-model`, `arch:capability:curate-model`; r18 | Maintain the checked architecture-to-project mapping and shared contract source pins. Import these exact IDs/source locators without a second editable authority; this source projection is present in the workspace increment. |
 | `arch:work:contextual-contribution` | `arch:capability:contribute-work`; r11/r12 | Implement W03/W04/W07's synthetic assignment → proposed source/output variant → fresh reopen path after the foundation/viewer work; this record does not automatically resume #146. |
 | `arch:work:review-selection` | `arch:capability:integrate-work`; r13 | Implement exact review and target/dependency-compatible selection with stale/provisional behavior; prove a06 separately from saving a submission. |
 
@@ -314,7 +330,7 @@ them into another authoritative dataset. A new source revision requires
 explicit projection/migration decisions where relevant.
 
 The document itself is a proposed architecture-source artifact. Its exact Git
-commit identifies the reviewable revision. Review and later graph import should
+commit identifies the reviewable revision. Review and checked graph import should
 refer to that revision and its source locators; they must not claim that writing
 these requirements fulfilled them. This is the architecture's own first
 requirement → capability → composition → work → evidence chain.

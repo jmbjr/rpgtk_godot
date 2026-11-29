@@ -1,10 +1,13 @@
 import {readPlan} from './load-plan.mjs';
+import {readWorkspace} from './workspace.mjs';
 import {derivePlan, validateFeasibility, EVALUATOR_VERSION} from './feasibility.mjs';
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labelState = state => ({startable:'Can start', blocked:'Blocked', unverified:'Unverified', 'not-applicable':'Not applicable'}[state] || state);
 const badge = state => `<span class="badge ${esc(state)}">${esc(labelState(state))}</span>`;
 let plan, original, selected, scenarios, loadedURL, generation = 0;
+let workspace, projectContext;
+const projectSessions=new Map();
 const capName = id => plan.capabilities.records.find(c => c.id === id)?.label || id;
 const current = () => scenarios.scenarios.find(s => s.id === selected);
 const evaluate = s => derivePlan(plan, s);
@@ -79,17 +82,28 @@ function renderFixed() {
   $('route').innerHTML = p.scope.confirmedRoute.map(step => `<span>${esc(step)}</span>`).join('');
   $('studio').innerHTML = `<div class="panel"><h3>Resources</h3><p>${plan.studio.people.length} recorded people; scenario limit ${plan.studio.scale.maximumPeople} unique people. Unknown capability, willingness and availability remain unknown.</p><p class="note">${esc(plan.studio.title)}</p></div><div class="panel"><h3>Processes</h3>${plan.studio.processes.map(x => `<p><strong>${esc(x.label)}</strong><br>${esc(x.status)}</p>`).join('')}</div><div class="panel"><h3>Values</h3>${plan.studio.values.map(x => `<p>${esc(x.rule)}</p>`).join('')}</div>`;
   $('decisions').innerHTML = p.decisions.map(d => `<p><strong>${esc(d.id)} · ${esc(d.title)}</strong> <span class="badge">${esc(d.state)}</span></p>`).join('');
-  $('capabilities').innerHTML = `<p>${plan.capabilities.identityNotes.map(esc).join('<br>')}</p><div class="table-wrap"><table><thead><tr><th>Qualified identity</th><th>Original ID</th><th>Capability</th><th>Kind</th></tr></thead><tbody>${plan.capabilities.records.map(c => `<tr><td>${esc(c.id)}</td><td>${esc(c.sourceId)}</td><td>${esc(c.label)}</td><td>${esc(c.kind)}</td></tr>`).join('')}</tbody></table></div><p>Recovered graph edges are a historical decomposition. Actual route requirements and alternative tile supply determine work readiness.</p><ul>${plan.capabilities.historicalEdges.map(e => `<li>${esc(e.from)} → ${esc(e.to)} · ${esc(e.status)}</li>`).join('')}</ul>`;
+  $('capabilities').innerHTML = `<p>${plan.capabilities.identityNotes.map(esc).join('<br>')}</p><div class="table-wrap"><table><thead><tr><th>Qualified identity</th><th>Source ID</th><th>Capability</th><th>Kind</th></tr></thead><tbody>${plan.capabilities.records.map(c => `<tr><td>${esc(c.id)}</td><td>${esc(c.sourceId)}</td><td>${esc(c.label)}</td><td>${esc(c.kind)}</td></tr>`).join('')}</tbody></table></div><p>Definitions and historical relationships remain separate from verified production support.</p><ul>${plan.capabilities.historicalEdges.map(e => `<li>${esc(e.from)} → ${esc(e.to)} · ${esc(e.status)}</li>`).join('')}</ul>`;
   $('fingerprints').innerHTML = `<p>${esc(EVALUATOR_VERSION)}</p>${Object.entries(plan.fingerprints).map(([key,digest]) => `<p>${safeLink(plan.recordURLs[key] || plan.manifestURL,key)}<br><code>SHA-256 ${esc(digest)}</code></p>`).join('')}`;
-  $('sources').innerHTML = `<p>${safeLink(new URL('INTAKE.md',loadedURL).href,'Recovered intake and reconciliation')}</p>${p.sources.map(s => `<p><strong>${safeLink(s.url,s.id)}</strong><br>${esc(s.summary)}</p>`).join('')}<h3>Remaining gaps</h3><ul>${p.coverageGaps.map(g => `<li>${esc(g.description)}</li>`).join('')}</ul>`;
+  $('sources').innerHTML = `<p>${safeLink(new URL(plan.intake.narrativePath||'INTAKE.md',loadedURL).href,'Project direction and intake')}</p>${p.sources.map(s => `<p><strong>${safeLink(s.url,s.id)}</strong><br>${esc(s.summary)}</p>`).join('')}<h3>Remaining gaps</h3><ul>${p.coverageGaps.map(g => `<li>${esc(g.description)}</li>`).join('')}</ul>`;
+  const entry=projectContext?.entry;
+  $('project-lifecycle').textContent=entry?`${entry.state==='active'?'Active project':entry.state==='on-hold'?'On hold · reference only':'Archived'} · ${entry.reason}`:'Direct project source; not registered in this workspace.';
+  $('project-lifecycle').dataset.lifecycle=entry?.state||'unregistered';
+  $('work-context').textContent=entry?.state==='on-hold'?'This project is on hold. Scenario eligibility below is a reference preview and does not resume production.':'Eligibility remains separate from assignment, effort and owner acceptance.';
+  $('composition-records').innerHTML=projectContext?`<p class="note">${projectContext.model.compositions.length} candidate composition designs. These definitions do not establish working implementations; interactive graph perspectives remain the next increment.</p><div class="grid">${projectContext.model.compositions.map(c=>`<article class="panel"><h3>${esc(c.label)}</h3><p>Provides ${esc(c.provides)}</p><p class="note">Requires together: ${c.parts.map(p=>esc(capName(p.capability))).join(' · ')}</p></article>`).join('')}</div>`:'<p>No registered composition model for this direct source.</p>';
+  const matches=workspace?.matches.filter(m=>m.projectId===p.id)||[];
+  $('shared-capabilities').innerHTML=matches.map(m=>`<p><strong>${esc(m.capabilityRef.id)}@${m.capabilityRef.revision}</strong> · ${esc(m.state)}<br>${m.candidates.map(c=>`${esc(c.compositionId)} · ${esc(c.projectId)} · ${esc(c.compatibility)} · ${esc(c.evidenceState)}`).join('<br>')||'No recorded composition offer.'}</p>`).join('');
 }
 async function openProject(url) {
+  if(plan&&document.body.dataset.state==='ready')projectSessions.set(loadedURL,{plan,original,scenarios,selected,filter:$('filter').value,showExcluded:$('show-excluded').checked});
   const request = ++generation; $('error').textContent = ''; $('scope').textContent = 'Loading linked records…';
   document.body.dataset.state = 'loading';
   try {
-    const next = await readPlan(url); if (request !== generation) return;
-    plan = next; loadedURL = next.manifestURL; original = clone(plan.scenarios); scenarios = clone(original);
-    selected = scenarios.viewedScenarioId || scenarios.scenarios[0].id;
+    const registered=workspace?.projects.find(p=>p.manifestURL===url),saved=projectSessions.get(url);
+    const next=saved?.plan||registered?.plan||await readPlan(url); if (request !== generation) return;
+    plan = next; loadedURL = next.manifestURL;projectContext=registered;
+    original=saved?.original||clone(plan.scenarios);scenarios=saved?.scenarios||clone(original);
+    selected=saved?.selected||scenarios.viewedScenarioId||scenarios.scenarios[0].id;
+    $('filter').value=saved?.filter||'all';$('show-excluded').checked=saved?.showExcluded||false;
     renderFixed(); renderControls(); document.body.dataset.state = 'ready';
     const locationURL = new URL(location.href); locationURL.searchParams.set('project',loadedURL); history.replaceState(null,'',locationURL);
     $('project-picker').value = loadedURL;
@@ -104,8 +118,8 @@ $('copy').onclick = () => {
   scenarios.scenarios.push(s); selected=s.id; renderControls();
 };
 $('restore').onclick = () => { const saved=original.scenarios.find(s => s.id===selected); if (!saved) { $('error').textContent='This copied scenario has no baseline. Load its saved record or select an original scenario.'; return; } scenarios.scenarios=scenarios.scenarios.map(s => s.id===selected?clone(saved):s); $('error').textContent=''; renderControls(); };
-$('save').onclick = () => download('planning.scenarios.json',{...scenarios,viewedScenarioId:selected});
-$('export-snapshot').onclick = () => download('director.snapshot.json',{format:'rpgtk-derived-director-snapshot',version:1,manifest:plan.manifest,fingerprints:plan.fingerprints,assumptions:clone(current()),snapshot:evaluate(current())});
+$('save').onclick = () => download(plan.project.id+'.scenarios.json',{...scenarios,viewedScenarioId:selected});
+$('export-snapshot').onclick = () => download(plan.project.id+'.director.snapshot.json',{format:'rpgtk-derived-director-snapshot',version:1,manifest:plan.manifest,fingerprints:plan.fingerprints,assumptions:clone(current()),snapshot:evaluate(current())});
 $('load').onchange = async e => {
   try { const file=e.target.files[0]; if (!file) return; if (file.size>2_000_000) throw Error('Scenario file exceeds 2 MB.'); const candidate=JSON.parse(await file.text()); validateFeasibility({...plan,scenarios:candidate}); scenarios=candidate; selected=candidate.viewedScenarioId || candidate.scenarios[0].id; $('error').textContent=''; renderControls(); }
   catch(error) { $('error').textContent='Could not load scenarios: '+error.message; }
@@ -140,11 +154,10 @@ document.addEventListener('change', e => {
   } catch(error) { scenarios.scenarios=scenarios.scenarios.map(x => x.id===s.id?before:x); $('error').textContent=error.message; renderControls(); }
 });
 try {
-  const registryURL=new URL('../docs/planning/index.json',import.meta.url), response=await fetch(registryURL,{cache:'no-store'});
-  if (!response.ok) throw Error(`Project index HTTP ${response.status}`);
-  const registry=await response.json(); if(registry.format!=='rpgtk-project-index'||registry.version!==1||!registry.projects?.length) throw Error('Invalid project index.');
-  const projects=registry.projects.map(p => ({title:p.title,url:new URL(p.path,registryURL).href}));
+  const registryURL=new URL('../docs/planning/index.json',import.meta.url);
+  workspace=await readWorkspace(registryURL);
+  const projects=workspace.projects.map(p=>({id:p.entry.id,title:p.entry.title,url:p.manifestURL}));
   $('project-picker').innerHTML=projects.map(p => `<option value="${esc(p.url)}">${esc(p.title)}</option>`).join('');
   $('project-picker').onchange=e => openProject(e.target.value);
-  await openProject(new URL(location.href).searchParams.get('project') || projects[0].url);
-} catch(error) { $('error').textContent='Project index could not be opened: '+error.message; }
+  await openProject(new URL(location.href).searchParams.get('project') || projects.find(p=>p.id===workspace.registry.defaultProjectId).url);
+} catch(error) {document.body.dataset.state='error';$('title').textContent='Workspace unavailable'; $('error').textContent='Project index could not be opened: '+error.message; }

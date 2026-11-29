@@ -2,7 +2,9 @@
   "name": "rpgtk-godot-viewer",
   "private": true,
   "scripts": {
-    "prepare": "node scripts/stage-soundfont.mjs && node scripts/stage-piano-roll.mjs && node scripts/stage-jspdf.mjs"
+    "prepare": "node scripts/stage-soundfont.mjs && node scripts/stage-piano-roll.mjs && node scripts/stage-jspdf.mjs",
+    "studio:generate": "python3 projects/rpg-studio/generate-records.py",
+    "studio:check": "python3 projects/rpg-studio/generate-records.py --check && node scripts/check-workspace.mjs"
   },
   "dependencies": {
     "@magenta/music": "1.23.1",

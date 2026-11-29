@@ -1,0 +1,43 @@
+{
+  "format": "rpgtk-studio-scenarios-draft",
+  "version": 1,
+  "id": "rpg-studio-scenarios",
+  "revision": 1,
+  "viewedScenarioId": null,
+  "adoptedScenarioId": null,
+  "scenarios": [
+    {
+      "id": "S0",
+      "revision": 1,
+      "title": "Recorded owner baseline",
+      "description": "One actual user, no hypothetical contributors or assumed availability.",
+      "projectRef": {
+        "id": "rpg-studio",
+        "revision": 1
+      },
+      "studioRef": {
+        "id": "rpg-studio-owner",
+        "revision": 1
+      },
+      "capabilitiesRef": {
+        "id": "rpg-studio-capabilities",
+        "revision": 1
+      },
+      "feasibilityRef": {
+        "id": "rpg-studio-feasibility",
+        "revision": 1
+      },
+      "status": "evidence-baseline",
+      "addPeople": [],
+      "peopleOverrides": {},
+      "toolAvailability": {},
+      "inputAvailability": {},
+      "processAvailability": {},
+      "toolSupportOverrides": {},
+      "scheduledWork": [],
+      "projectAssumptions": {},
+      "viewingHorizon": "current",
+      "toolQualityOverrides": {}
+    }
+  ]
+}

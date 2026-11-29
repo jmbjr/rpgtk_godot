@@ -2,3 +2,7 @@
 /vendor/soundfont/
 /vendor/piano-roll/
 /vendor/jspdf/
+
+/dist/
+/capability-graph.json
+/studio-capability-graph.json

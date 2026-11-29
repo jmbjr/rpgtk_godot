@@ -1,5 +1,5 @@
 import {snapshot, technicalSupport, validatePlan} from './planner.mjs';
-export const EVALUATOR_VERSION = 'rpgtk-director/0.3.0';
+export const EVALUATOR_VERSION = 'rpgtk-director/0.3.1';
 const states = ['verified','partial','missing','unverified'];
 const fail = message => {throw Error(message);};
 const array = (x,label) => Array.isArray(x) ? x : fail(`${label} must be an array.`);

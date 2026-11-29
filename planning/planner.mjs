@@ -1,4 +1,4 @@
-export const EVALUATOR_VERSION = 'rpgtk-director/0.2.0';
+export const EVALUATOR_VERSION = 'rpgtk-director/0.2.1';
 const fail = message => { throw new Error(message); };
 const list = (value, label) => Array.isArray(value) ? value : fail(`${label} must be an array.`);
 const nonempty = (value, label) => typeof value === 'string' && value.trim() ? value : fail(`${label} must be nonempty text.`);
@@ -38,7 +38,7 @@ export function validatePlan({project, studio, scenarios, capabilities, intake})
   sameRef(project.capabilitiesRef, capabilities.id, capabilities.revision, 'Capabilities');
   sameRef(project.intakeRef, intake.id, intake.revision, 'Intake');
   const caps = index(capabilities.records, 'capability');
-  for (const capability of caps.values()) if (!/^(?:authoring:C\d{2}|player:C\d{2}|person:[a-z-]+|(?:infrastructure|inspection|execution):[a-z-]+)$/.test(capability.id)) fail(`Unqualified capability identity: ${capability.id}`);
+  for (const capability of caps.values()) if (!/^[a-z][a-z0-9-]*(?::[A-Za-z0-9][A-Za-z0-9._-]*)+$/.test(capability.id)) fail(`Unqualified capability identity: ${capability.id}`);
   const assets = index(project.assetRequirements, 'asset');
   const goals = index(project.projectRequirements, 'project requirement');
   const inputs = index(project.inputs, 'input');
@@ -220,7 +220,7 @@ export function snapshot(project, studio, scenario, capabilities) {
   const assets = project.assetRequirements.map(asset => {
     const variants = project.variants.filter(v => v.requirement.id === asset.id && v.requirement.revision === asset.revision);
     const reviews = project.reviews.filter(r => variants.some(v => r.variantRef.id === v.id && r.variantRef.revision === v.revision && r.variantRef.contentHash === v.contentHash));
-    const accepted = reviews.filter(r => r.decision === 'accepted' && r.scope === 'whole-requirement' && r.target === 'tk3');
+    const accepted = reviews.filter(r => r.decision === 'accepted' && r.scope === 'whole-requirement' && r.target === (project.target || 'tk3'));
     const selected = project.buildSelections.flatMap(b => b.bindings).filter(b => b.requirement.id === asset.id && b.requirement.revision === asset.revision);
     return {...asset, proposedRevisionCount:variants.length, acceptedRevisionCount:accepted.length, selectedRevisionCount:selected.length,
       fulfillment:accepted.length ? 'accepted-revision-recorded' : variants.length ? 'proposed-revision-recorded' : 'no-variant-recorded',
