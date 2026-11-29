@@ -13,6 +13,7 @@ try{
  const page=await browser.newPage({viewport:{width:1440,height:900}}),base=`http://127.0.0.1:${server.address().port}`,errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/planning/');await page.waitForFunction(()=>document.body.dataset.state==='ready');
  assert.equal(await page.locator('#project-picker').inputValue(),'rpg-studio');
+ await page.locator('button[data-mode=graph]').click();
  assert.equal(await page.locator('#canvas-area').getAttribute('data-focus'),'arch:capability:coordinate');
  assert.equal(await page.locator('#graph [data-node]').count(),6);
  assert.equal(await page.locator('details').count(),0,'Default workspace has no accordion report');

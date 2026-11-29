@@ -1,0 +1,767 @@
+{
+  "format": "rpgtk-capability-inventory",
+  "version": 1,
+  "projectId": "rpg-studio",
+  "revision": 1,
+  "assessedBy": "Repository implementation assessment (assistant-maintained; not owner acceptance)",
+  "assessedOn": "2026-11-29",
+  "sourceFingerprints": {
+    "manifest": "1d6bc5fc8969b2732b1e9f042ae91f5061d6b979df7129d96829d0437b1f6ae3",
+    "project": "62bc727f3b371c94ce9272b141c299901ba2cc902b5774b3a76c7698a35c54c8",
+    "studio": "0592c0f5f4d1ecb31b6e52b523850be99f492774d81eabf95e97c551735bb598",
+    "scenarios": "1e27783fcd5ff4c532f1338fde31b87134870730dab57b551c592632861f346c",
+    "capabilities": "1bae3567a6005b5a37e8a14388704cc0f8d92dca9c29df69c13c539093dc3bc1",
+    "intake": "a41a1fd8b9ed8618d9dc261430a502fd762900a6a306dacc56c9392715c69604",
+    "feasibility": "4c5260f7d73a03ecddddb16e8dff4f38b437744522f70e63ea3e8f837819cde5",
+    "model": "da7f0d0767c9ae3dcfee1d14caa8f0379979e8bd95f5073ef48a9324ca739e19"
+  },
+  "evidence": [
+    {
+      "id": "view",
+      "kind": "source",
+      "path": "planning/workspace-view.mjs",
+      "label": "Studio interaction and usage entry points",
+      "sha256": "30b530b97d732ae5d77b137a6908be9207ead42fe02266682fee4336fd883a3f"
+    },
+    {
+      "id": "inventory",
+      "kind": "source",
+      "path": "planning/capability-inventory.mjs",
+      "label": "Validated capability inventory and explicit assessments",
+      "sha256": "ae5dca7569250e5ac9cbfa20c4d7002a7359dd770562ea86cb298cdc9b51231b"
+    },
+    {
+      "id": "inventory-check",
+      "kind": "check",
+      "path": "scripts/check-capability-inventory.mjs",
+      "label": "Inventory coverage, evidence and status regression checks",
+      "sha256": "d2e7634c5c46b3fed6c2092bd01f6b2e5016f391a2bedc58c1bc45727bb8a0c3"
+    },
+    {
+      "id": "inventory-browser",
+      "kind": "check",
+      "path": "scripts/check-inventory-browser.mjs",
+      "label": "Normal-entry capability discovery and action journeys",
+      "sha256": "8521e7a0d5081062f113f0463194735440ae9707d8c7d109aee0ed691abde8b3"
+    },
+    {
+      "id": "workspace",
+      "kind": "source",
+      "path": "planning/workspace.mjs",
+      "label": "Pinned projects and contract matching",
+      "sha256": "279fbe07ee726ea28e08a5dee6b89b6f36b69510d5f4b01d58383fface208709"
+    },
+    {
+      "id": "workspace-check",
+      "kind": "check",
+      "path": "scripts/check-workspace.mjs",
+      "label": "Workspace isolation and compatibility checks",
+      "sha256": "c162e81516ba37ae6e0d4769f9f84881df342130f2d62032655138c630a536b0"
+    },
+    {
+      "id": "graph",
+      "kind": "source",
+      "path": "planning/capability-graph.mjs",
+      "label": "Composition validation and graph derivation",
+      "sha256": "e19ea456ccea781cf5359aaa8562d149cc8c7143f0d0a23cef390e063db7d6b9"
+    },
+    {
+      "id": "graph-check",
+      "kind": "check",
+      "path": "scripts/check-capability-graph.mjs",
+      "label": "Composition, conditions and graph regression checks",
+      "sha256": "5ce5879aaece8c27e36022235abbd8fa33eaa95b43712b0858892180fbdfd256"
+    },
+    {
+      "id": "evaluator",
+      "kind": "source",
+      "path": "planning/feasibility.mjs",
+      "label": "Bounded scenario and route evaluator",
+      "sha256": "711e437541308f567022c705f5bb60fe84b448006fe147fdbd5709ab12159e22"
+    },
+    {
+      "id": "evaluator-check",
+      "kind": "check",
+      "path": "scripts/check-feasibility.mjs",
+      "label": "Scenario applicability and support checks",
+      "sha256": "96bc958a743b37d1e0ef54b13d5d833eecd068aaf135a2a9ae2122066b4eea0c"
+    },
+    {
+      "id": "focus",
+      "kind": "source",
+      "path": "planning/focus-view.mjs",
+      "label": "Role, scale and scope projection",
+      "sha256": "068234125df49831144b2be7f6b5c6e25adf5e2472cfac65b82295c2b8b0ac25"
+    },
+    {
+      "id": "focus-browser",
+      "kind": "check",
+      "path": "scripts/check-focus-browser.mjs",
+      "label": "Graph perspective, saved-view and layout checks",
+      "sha256": "15ff5b5d063f09224a5366293883f9e47ddc47a26125a77a63aeb56d71f9cdc8"
+    },
+    {
+      "id": "lab",
+      "kind": "source",
+      "path": "planning/director.mjs",
+      "label": "Scenario lab and saved assumptions",
+      "sha256": "6a82eb535c84d6523922b3947f5b4401ffbb9dec79e03563a803dde8be53f2e8"
+    },
+    {
+      "id": "architecture",
+      "kind": "design",
+      "path": "docs/STUDIO_ARCHITECTURE_REQUIREMENTS.md",
+      "label": "Architecture obligations; not implementation proof",
+      "sha256": "c6d93223311fc139696c84460eace020d6c1682cc04751e1932e2c66e86dd597"
+    },
+    {
+      "id": "authoring",
+      "kind": "design",
+      "path": "docs/AUTHORING_WORKFLOW.md",
+      "label": "Planned contribution, review and build contracts",
+      "sha256": "6ebfd83c73ed13df092ab90f3f0603b09d44582c643e66bb7f39adbf0e6ffc31"
+    },
+    {
+      "id": "explorer",
+      "kind": "design",
+      "path": "CAPABILITIES.md",
+      "label": "Supported Explorer and Player tasks and limits",
+      "sha256": "7057640371a603dc265366d41a635a5050bfb4284248f5e508aa10442b43e895"
+    }
+  ],
+  "records": [
+    {
+      "capabilityId": "arch:capability:coordinate",
+      "status": "partial",
+      "roles": [
+        "director",
+        "worker",
+        "squirrel"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "summary": "Inspect project capabilities, current implementation assessments and linked work.",
+      "limit": "Creating contributions, adopting graph edits, reviewing results and selecting builds are unfinished. Child definitions do not establish whole-Studio acceptance.",
+      "steps": [
+        "Start in Capabilities and choose your role.",
+        "Select a capability for status, supported usage and missing behavior.",
+        "Open its graph neighborhood or linked work to investigate further."
+      ],
+      "evidenceIds": [
+        "view",
+        "inventory",
+        "inventory-browser",
+        "authoring"
+      ],
+      "actions": [
+        {
+          "kind": "inventory",
+          "label": "Open capability inventory"
+        },
+        {
+          "kind": "graph",
+          "label": "Explore Studio composition",
+          "focusId": "arch:capability:coordinate",
+          "scale": "outcomes",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:recover-model",
+      "status": "partial",
+      "roles": [
+        "director",
+        "squirrel"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: squirrel",
+      "summary": "Load source-pinned project records and recover their connected graph.",
+      "limit": "Interactive fragment capture, general composition fulfillment and complete contribution recovery are unfinished.",
+      "steps": [
+        "Open the project selector to choose registered source records.",
+        "Explore Recover model, then switch to Connections to inspect its composition.",
+        "Use Evidence for exact source pointers."
+      ],
+      "evidenceIds": [
+        "workspace",
+        "graph",
+        "workspace-check"
+      ],
+      "actions": [
+        {
+          "kind": "graph",
+          "label": "Explore this capability",
+          "focusId": "arch:capability:recover-model",
+          "scale": "wiring",
+          "scope": "project",
+          "role": "squirrel"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:understand-context",
+      "status": "partial",
+      "roles": [
+        "director",
+        "worker",
+        "squirrel"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "summary": "Discover the complete capability inventory, assess recorded support, and investigate a bounded relevant neighborhood.",
+      "limit": "The broad architecture includes further curation and contextual contribution requirements. Available views cover three roles and the recorded project model; roles are relevance lenses, not permissions.",
+      "steps": [
+        "Use Capabilities to choose your role and see status totals.",
+        "Search or filter status; use All project to reveal capabilities outside the role filter.",
+        "Select a capability for steps and working entry points, then Explore connections for graph detail."
+      ],
+      "evidenceIds": [
+        "inventory",
+        "inventory-check",
+        "inventory-browser",
+        "focus-browser"
+      ],
+      "actions": [
+        {
+          "kind": "inventory",
+          "label": "Browse capabilities"
+        },
+        {
+          "kind": "graph",
+          "label": "Explore context composition",
+          "focusId": "arch:capability:understand-context",
+          "scale": "outcomes",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:contribute-work",
+      "status": "partial",
+      "roles": [
+        "director",
+        "worker"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker",
+      "summary": "Find linked work and inspect its brief, inputs, route blockers and acceptance.",
+      "limit": "Studio cannot yet carry the work through production, attributed submission and fresh recovery. No assignment or completed contribution is inferred.",
+      "steps": [
+        "Choose Worker Bee and open the graph around Contribute work.",
+        "Select a linked work item and open Work for its brief and route blockers.",
+        "Implementation currently happens outside this Studio workflow; submission is not available here."
+      ],
+      "evidenceIds": [
+        "view",
+        "evaluator",
+        "authoring"
+      ],
+      "actions": [
+        {
+          "kind": "graph",
+          "label": "Find contribution work",
+          "focusId": "arch:capability:contribute-work",
+          "scale": "outcomes",
+          "scope": "project",
+          "role": "worker"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:integrate-work",
+      "status": "planned",
+      "roles": [
+        "director"
+      ],
+      "roleReason": "Project direction and integration decisions.",
+      "summary": "Exact-revision review and build selection are defined but have no complete Studio workflow.",
+      "limit": "There is no operational review or build-selection service.",
+      "steps": [
+        "Inspect the definition and linked work.",
+        "Implement exact review and compatible build selection before treating this capability as usable."
+      ],
+      "evidenceIds": [
+        "architecture",
+        "authoring"
+      ],
+      "actions": []
+    },
+    {
+      "capabilityId": "arch:capability:manage-projects",
+      "status": "partial",
+      "roles": [
+        "director",
+        "squirrel"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: squirrel",
+      "summary": "Switch registered projects with independent state and inspect shared contract candidates.",
+      "limit": "Adding/editing a project requires source changes. Shared matches are candidate designs; adoption, fulfillment and automatic synchronization are unfinished.",
+      "steps": [
+        "Use the project selector to switch between Studio and the held reference project.",
+        "Return to recover that project’s saved context.",
+        "Use Shared in graph mode to investigate matching capability contracts."
+      ],
+      "evidenceIds": [
+        "workspace",
+        "workspace-check",
+        "view"
+      ],
+      "actions": [
+        {
+          "kind": "projects",
+          "label": "Choose a project"
+        },
+        {
+          "kind": "graph",
+          "label": "Inspect shared candidates",
+          "focusId": "arch:capability:recover-model",
+          "scale": "outcomes",
+          "scope": "shared"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:capture-definitions",
+      "status": "planned",
+      "roles": [
+        "squirrel"
+      ],
+      "roleReason": "Definition and evidence investigation.",
+      "summary": "Granular capture is specified; Studio has no create-fragment action.",
+      "limit": "Definitions can be edited through repository files, but there is no integrated capture/save workflow.",
+      "steps": [
+        "Inspect the definition and its work item.",
+        "For now, change canonical source files in the repository and run the documented generation/validation steps."
+      ],
+      "evidenceIds": [
+        "architecture",
+        "authoring"
+      ],
+      "actions": []
+    },
+    {
+      "capabilityId": "arch:capability:validate-compositions",
+      "status": "partial",
+      "roles": [
+        "squirrel"
+      ],
+      "roleReason": "Definition and evidence investigation.",
+      "summary": "Loading validates recorded composition structure, references and containment.",
+      "limit": "General fulfillment and whole-composition acceptance remain separate and unimplemented.",
+      "steps": [
+        "Open a project; invalid required composition sources stop loading with diagnostics.",
+        "Explore Connections to inspect parts and contracts.",
+        "For source changes run node scripts/check-capability-graph.mjs from the repository root."
+      ],
+      "evidenceIds": [
+        "graph",
+        "graph-check"
+      ],
+      "actions": [
+        {
+          "kind": "graph",
+          "label": "Explore this capability",
+          "focusId": "arch:capability:validate-compositions",
+          "scale": "wiring",
+          "scope": "project",
+          "role": "squirrel"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:evaluate-conditions",
+      "status": "available",
+      "roles": [
+        "director",
+        "worker",
+        "squirrel"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "summary": "Evaluate recorded scenario applicability, inputs, route blockers and provider support.",
+      "limit": "This is the bounded recorded evaluator, not a general capability-proof engine or a schedule. Lab edits do not automatically change canonical records or graph scenarios.",
+      "steps": [
+        "Open Scenario lab.",
+        "Change the supported target/profile/provider assumptions and inspect the explained results.",
+        "Export and reopen the scenario to preserve the selected assumptions."
+      ],
+      "evidenceIds": [
+        "evaluator",
+        "evaluator-check",
+        "lab"
+      ],
+      "actions": [
+        {
+          "kind": "scenario",
+          "label": "Open scenario evaluator"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:derive-graph",
+      "status": "available",
+      "roles": [
+        "squirrel"
+      ],
+      "roleReason": "Definition and evidence investigation.",
+      "summary": "Derive typed graph records and relationships from validated pinned sources.",
+      "limit": "Static and proposed links are evidence of recorded relationships; they do not prove execution or completed work.",
+      "steps": [
+        "Open a project; the graph is derived from its pinned records.",
+        "Open a node’s Evidence to inspect source pointers.",
+        "For a complete JSON export run node scripts/export-capability-graph.mjs projects/rpg-studio/graph.manifest.json capability-graph.json. That CLI export is the domain graph; inventory assessments are the connected viewer layer."
+      ],
+      "evidenceIds": [
+        "graph",
+        "graph-check",
+        "view"
+      ],
+      "actions": [
+        {
+          "kind": "graph",
+          "label": "Explore this capability",
+          "focusId": "arch:capability:derive-graph",
+          "scale": "wiring",
+          "scope": "project",
+          "role": "squirrel"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:select-neighborhood",
+      "status": "available",
+      "roles": [
+        "director",
+        "worker",
+        "squirrel"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "summary": "Choose a bounded graph neighborhood by role, scale, scope and focal identity.",
+      "limit": "Only recorded relationships can be shown. Additional neighbors remain grouped; role choice does not grant authority.",
+      "steps": [
+        "Select a role and open a capability’s connections.",
+        "Choose Outcomes or Connections, then Project, Need or Shared.",
+        "Open a neighbor’s neighborhood; use Back to return without losing context."
+      ],
+      "evidenceIds": [
+        "focus",
+        "focus-browser",
+        "inventory-browser"
+      ],
+      "actions": [
+        {
+          "kind": "graph",
+          "label": "Open neighborhood controls",
+          "focusId": "arch:capability:select-neighborhood",
+          "scale": "outcomes",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:explain-neighborhood",
+      "status": "available",
+      "roles": [
+        "director",
+        "worker",
+        "squirrel"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "summary": "Inspect grouping membership, relationship witnesses and exact source evidence.",
+      "limit": "Explanation preserves candidate and unknown states; it does not establish implementation or runtime reachability.",
+      "steps": [
+        "Open graph mode and select a subject; use Meaning, Work or Evidence.",
+        "Select a connection to inspect supporting records.",
+        "Select a more group to see its full membership; open a member and retrace with Back."
+      ],
+      "evidenceIds": [
+        "view",
+        "focus",
+        "focus-browser"
+      ],
+      "actions": [
+        {
+          "kind": "graph",
+          "label": "Inspect graph explanations",
+          "focusId": "arch:capability:explain-neighborhood",
+          "scale": "outcomes",
+          "scope": "project"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:curate-model",
+      "status": "planned",
+      "roles": [
+        "squirrel"
+      ],
+      "roleReason": "Definition and evidence investigation.",
+      "summary": "Curation proposals and deliberate adoption are defined.",
+      "limit": "Studio has no integrated relationship proposal, attribution or adoption control.",
+      "steps": [
+        "Investigate a gap using graph evidence.",
+        "Record/adopt source changes through the repository until an attributed Studio curation workflow is implemented."
+      ],
+      "evidenceIds": [
+        "architecture",
+        "authoring"
+      ],
+      "actions": []
+    },
+    {
+      "capabilityId": "arch:capability:prepare-match-work",
+      "status": "partial",
+      "roles": [
+        "director",
+        "worker"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker",
+      "summary": "Inspect need-linked work, viable recorded routes and explained blockers.",
+      "limit": "There is no complete personalized assignment/editor-launch workflow or automatic allocation.",
+      "steps": [
+        "Open Browse recorded work to see the project work recorded under the Studio composition.",
+        "Select work and read its Work tab for brief, inputs and route blockers.",
+        "Use Scenario lab for hypothetical contributor/tool support."
+      ],
+      "evidenceIds": [
+        "view",
+        "evaluator",
+        "authoring"
+      ],
+      "actions": [
+        {
+          "kind": "graph",
+          "label": "Browse recorded work",
+          "focusId": "arch:capability:coordinate",
+          "scale": "outcomes",
+          "scope": "project",
+          "role": "worker"
+        },
+        {
+          "kind": "scenario",
+          "label": "Compare support assumptions"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:submit-variant",
+      "status": "planned",
+      "roles": [
+        "worker"
+      ],
+      "roleReason": "Bounded contribution context.",
+      "summary": "An attributed proposed-variant revision contract is specified.",
+      "limit": "No complete Studio create/import/save/reopen submission action exists.",
+      "steps": [
+        "Inspect the expected requirement/work/contributor/route and revision links.",
+        "Implement and verify the contextual submission workflow before recording support."
+      ],
+      "evidenceIds": [
+        "architecture",
+        "authoring"
+      ],
+      "actions": []
+    },
+    {
+      "capabilityId": "arch:capability:review-revision",
+      "status": "planned",
+      "roles": [
+        "director"
+      ],
+      "roleReason": "Project direction and integration decisions.",
+      "summary": "Scoped review of exact requirement and variant revisions is specified.",
+      "limit": "Metadata validation is not an operational review workflow; no Studio acceptance action exists.",
+      "steps": [
+        "Inspect the exact-revision review contract and linked work.",
+        "A future review action must preserve evidence and stale/provisional limits."
+      ],
+      "evidenceIds": [
+        "architecture",
+        "authoring"
+      ],
+      "actions": []
+    },
+    {
+      "capabilityId": "arch:capability:select-build",
+      "status": "planned",
+      "roles": [
+        "director"
+      ],
+      "roleReason": "Project direction and integration decisions.",
+      "summary": "Compatible exact variant selection is specified.",
+      "limit": "There is no Studio build selection or general target/dependency-closure service.",
+      "steps": [
+        "Inspect the defined target, revision and dependency rules.",
+        "A future selection action must reject incompatible or stale choices."
+      ],
+      "evidenceIds": [
+        "architecture",
+        "authoring"
+      ],
+      "actions": []
+    },
+    {
+      "capabilityId": "arch:capability:reopen-trace",
+      "status": "partial",
+      "roles": [
+        "director",
+        "worker",
+        "squirrel"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "summary": "Recover project-specific graph/view context and exported scenario assumptions.",
+      "limit": "Saving a view does not save artwork, create a contribution, or recover an unfinished assignment. Source drift rejects stale saved views.",
+      "steps": [
+        "Use Find / view → Download this view.",
+        "Open saved view to recover its project, capability selection, role, filters and perspective.",
+        "Save scenario assumptions separately inside Scenario lab."
+      ],
+      "evidenceIds": [
+        "view",
+        "focus-browser",
+        "inventory-browser",
+        "lab"
+      ],
+      "actions": [
+        {
+          "kind": "views",
+          "label": "Save or open a view"
+        }
+      ]
+    },
+    {
+      "capabilityId": "arch:capability:resolve-capabilities",
+      "status": "available",
+      "roles": [
+        "director",
+        "squirrel"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: squirrel",
+      "summary": "Inspect cross-project design candidates matched by exact capability contract and qualifiers.",
+      "limit": "A contract match is not an adopted, working or verified implementation.",
+      "steps": [
+        "Open Shared candidates below.",
+        "Inspect candidate origin, lifecycle and compatibility reasons.",
+        "Open the origin project to investigate its composition; Back returns to the previous context."
+      ],
+      "evidenceIds": [
+        "workspace",
+        "workspace-check",
+        "focus-browser"
+      ],
+      "actions": [
+        {
+          "kind": "graph",
+          "label": "Inspect shared candidates",
+          "focusId": "arch:capability:recover-model",
+          "scale": "outcomes",
+          "scope": "shared"
+        }
+      ]
+    },
+    {
+      "capabilityId": "infrastructure:text-edit",
+      "status": "partial",
+      "roles": [
+        "worker",
+        "squirrel"
+      ],
+      "roleReason": "Finding, understanding and carrying out bounded work. Other relevant roles: squirrel",
+      "summary": "Develop source files and run checks using a local checkout or repository tooling.",
+      "limit": "Studio has no embedded source editor or automatic repository synchronization.",
+      "steps": [
+        "Clone jmbjr/rpgtk_godot locally and follow the repository setup instructions.",
+        "Edit source files, run the relevant checks and submit a pull request outside the Studio UI."
+      ],
+      "evidenceIds": [
+        "architecture",
+        "workspace-check"
+      ],
+      "actions": []
+    },
+    {
+      "capabilityId": "person:creative-direction",
+      "status": "unassessed",
+      "roles": [
+        "director",
+        "worker"
+      ],
+      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker",
+      "summary": "A contributor capability definition; this inventory does not assess a person’s proficiency.",
+      "limit": "Role selection and definitions establish neither staffing availability nor verified human skill.",
+      "steps": [
+        "Inspect recorded contributor declarations in Scenario lab.",
+        "Assess a specific person and use separately before making staffing claims."
+      ],
+      "evidenceIds": [
+        "architecture"
+      ],
+      "actions": []
+    },
+    {
+      "capabilityId": "person:software-development",
+      "status": "unassessed",
+      "roles": [
+        "worker",
+        "squirrel"
+      ],
+      "roleReason": "Finding, understanding and carrying out bounded work. Other relevant roles: squirrel",
+      "summary": "A contributor capability definition; this inventory does not assess a person’s proficiency.",
+      "limit": "Role selection and definitions establish neither staffing availability nor verified human skill.",
+      "steps": [
+        "Inspect recorded contributor declarations in Scenario lab.",
+        "Assess a specific person and use separately before making staffing claims."
+      ],
+      "evidenceIds": [
+        "architecture"
+      ],
+      "actions": []
+    },
+    {
+      "capabilityId": "inspection:assets",
+      "status": "available",
+      "roles": [
+        "worker",
+        "squirrel"
+      ],
+      "roleReason": "Finding, understanding and carrying out bounded work. Other relevant roles: squirrel",
+      "summary": "Open supported Toolkit archives and inspect decoded assets and evidenced references.",
+      "limit": "Preview/decoding coverage varies by format; inspection does not establish authoring or execution.",
+      "steps": [
+        "Open Game Explorer.",
+        "Open a supported game archive or example.",
+        "Select an asset and follow its references in the existing inspector."
+      ],
+      "evidenceIds": [
+        "explorer"
+      ],
+      "actions": [
+        {
+          "kind": "explorer",
+          "label": "Open Game Explorer"
+        }
+      ]
+    },
+    {
+      "capabilityId": "execution:play",
+      "status": "partial",
+      "roles": [
+        "worker",
+        "squirrel"
+      ],
+      "roleReason": "Finding, understanding and carrying out bounded work. Other relevant roles: squirrel",
+      "summary": "Exercise the supported subset of Toolkit 3 content through normal Play.",
+      "limit": "Native plugins, full original Toolkit parity and untested archives are not established.",
+      "steps": [
+        "Open Game Explorer and a supported Toolkit 3 archive/example.",
+        "Choose Play game to execute startup through the GAM.",
+        "Read the player’s supported behavior and diagnostics; direct board diagnostics bypass startup."
+      ],
+      "evidenceIds": [
+        "explorer"
+      ],
+      "actions": [
+        {
+          "kind": "explorer",
+          "label": "Open Explorer / Play"
+        }
+      ]
+    }
+  ]
+}

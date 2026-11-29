@@ -1,6 +1,7 @@
 // Project ownership is provenance. Reuse is resolved by capability contracts.
 import {readPlan} from './load-plan.mjs';
 import {buildCapabilityGraph} from './capability-graph.mjs';
+import {validateInventory} from './capability-inventory.mjs';
 const fail=message=>{throw Error(message);};
 const array=(x,label)=>Array.isArray(x)?x:fail(`${label} must be an array.`);
 const object=(x,label)=>x&&typeof x==='object'&&!Array.isArray(x)?x:fail(`${label} must be an object.`);
@@ -44,7 +45,12 @@ export async function readWorkspace(registryURL,fetcher=fetch) {
     }
     for(const n of array(entry.capabilityNeeds,'Capability needs'))validateRef(n.capabilityRef,contracts);
     for(const c of model.compositions)if(c.contractRef){validateRef(c.contractRef,contracts);if(c.contractRef.id!==c.provides)fail(`Composition provides a different contract: ${c.id}`);validateQualifiers(c.qualifiers,contracts.get(c.provides));}
-    projects.push({entry,manifestURL:manifestURL.href,plan,model,modelSha256:modelSource.sha256});
+    const project={entry,manifestURL:manifestURL.href,plan,model,modelSha256:modelSource.sha256};
+    if(entry.capabilityInventory){
+      const inventory=await read(new URL(entry.capabilityInventory.path,address),entry.capabilityInventory.sha256);
+      project.inventory=validateInventory(inventory.data(),project);project.inventorySha256=inventory.sha256;
+    }
+    projects.push(project);
   }
   const workspace={registry,catalog,projects,activeProjectIds:projects.filter(p=>p.entry.state==='active').map(p=>p.entry.id)};
   workspace.matches=resolveCapabilityNeeds(workspace);

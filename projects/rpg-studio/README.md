@@ -27,6 +27,6 @@ revision/migration decisions, not only a different source hash.
 
 The project has 20 requirements, 19 capability needs, six candidate compositions
 and six proposed/source-increment work records. No accepted complete Studio is
-implied. Interactive graph perspectives and submission/review remain later work.
+implied. The default [capability inventory](../../docs/CAPABILITY_INVENTORY.md) exposes implementation status and usage for all 24 capability definitions, with role relevance and source evidence. Interactive graph perspectives are available; submission/review remain later work.
 See [workspace instructions](../../docs/WORKSPACE_PROJECTS.md) for local cloning,
 reuse rules, adding projects and persistence boundaries.
