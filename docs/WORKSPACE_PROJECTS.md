@@ -52,8 +52,8 @@ Held-project eligibility is explicitly a reference preview.
 Switching projects keeps each project's scenario edits, selected scenario and
 filters in an independent in-memory session. Reload uses repository records.
 Downloads include project identity; importing another project's scenarios is
-rejected. There is no backend/autosync or shared write service. This does not
-yet replace the director with the intended interactive graph-centered viewer.
+rejected. There is no backend/autosync or shared write service. The [focused graph workspace](GRAPH_WORKSPACE.md) now replaces the default
+report surface. The preserved director is available as the Scenario lab.
 
 ## Clone and serve locally
 

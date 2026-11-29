@@ -2,6 +2,15 @@
 
 ## Current owner direction
 
+### Compact graph working surface — November 29, 2026
+
+The default Studio page is a [focused graph workspace](GRAPH_WORKSPACE.md),
+with bounded role/scale/scope neighborhoods and selected-subject inspection.
+The oversized report is retained only as the separate Scenario lab. Continue
+from owner feedback on the actual graph interaction; model editing and the
+contribution/review loop remain separate work.
+
+
 ### Studio builds Studio — current primary project
 
 RPG Studio is active/default, with the owner as its sole current user. BSTW is

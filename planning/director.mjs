@@ -77,6 +77,7 @@ function renderFeasibility(state) {
 
 function renderFixed() {
   const p = plan.project;
+  if($('graph-return'))$('graph-return').href=new URL('index.html?project='+encodeURIComponent(p.id),import.meta.url).href;
   $('title').textContent = p.title; document.title = p.title+' · Studio director';
   $('scope').textContent = p.scope.game;
   $('route').innerHTML = p.scope.confirmedRoute.map(step => `<span>${esc(step)}</span>`).join('');

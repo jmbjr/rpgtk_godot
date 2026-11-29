@@ -354,7 +354,7 @@ the private diagnostic ZIP and its wandering program have not been validated.
 
 ## Studio planning
 
-Open [Studio planning](planning/index.html): **RPG Studio** is the active/default
+Open the [Studio graph workspace](planning/index.html): **RPG Studio** is the active/default
 project and its sole current user is the owner. Studio is now the project used
 to drive its own development. **Bruce demo** remains selectable on hold as
 requirements/reference evidence; game production is not resumed.
@@ -364,6 +364,7 @@ requirements/capability/composition tables through a checked generator.
 [Workspace projects](docs/WORKSPACE_PROJECTS.md) explains independent project
 contexts, shared capability contracts, local cloning and explicit Git sync.
 [Architecture requirements](docs/STUDIO_ARCHITECTURE_REQUIREMENTS.md) and
-[planning evidence boundaries](docs/STUDIO_PLANNING.md) distinguish available
-source/model tracking from the still-planned graph interaction and contribution
-workflow. Existing Explorer/Player paths and behavior are retained.
+[focused graph controls](docs/GRAPH_WORKSPACE.md) explain the compact, bounded
+Director / Worker Bee / Data Squirrel views. The detailed scenario controls
+remain in the separate Scenario lab. Model editing and contribution/review
+workflows remain future work. Existing Explorer/Player paths are retained.

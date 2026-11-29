@@ -1,5 +1,11 @@
 # Studio records and derived director view
 
+The default Studio entry is now the [compact graph workspace](GRAPH_WORKSPACE.md).
+This document describes the preserved detailed director/Scenario lab and its
+record/evaluator contract. The Scenario lab is available from the graph toolbar;
+its full report is no longer the default working surface.
+
+
 [Workspace version 2](WORKSPACE_PROJECTS.md) now registers Studio as active/default
 and BSTW as held reference. The Studio project imports the architecture tables
 through a checked generator and records one actual user: the owner. Projects
