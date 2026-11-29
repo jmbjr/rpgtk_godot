@@ -23,6 +23,7 @@ try {
  assert.equal(await page.locator('#error').textContent(),'');
  assert.match(await page.locator('#identity').textContent(),/Project rpg-studio@1/);
  assert.match(await page.locator('#project-lifecycle').textContent(),/Active project/);
+ assert.doesNotMatch(await page.locator('#scenario-note').textContent(),/undefined/);
  assert.equal(await page.locator('#people .record').count(),1);
  assert.equal(await page.locator('#add-person').isDisabled(),true);
  assert.match(await page.locator('#composition-records').textContent(),/6 candidate composition designs/);
