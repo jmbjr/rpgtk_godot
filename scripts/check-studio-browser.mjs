@@ -39,7 +39,9 @@ try {
  assert.equal(await page.locator('input[data-kind="hours"][data-id="owner"]').inputValue(),'2');
  const studioSave=page.waitForEvent('download');await page.click('#save');const studioFile=await (await studioSave).path();
  await page.selectOption('#project-picker',legacyURL);await page.waitForFunction(()=>document.querySelector('#identity').textContent.includes('bstw-owner-demo'));
- await page.setInputFiles('#load',studioFile);assert.match(await page.locator('#error').textContent(),/baseline revisions do not match/);
+ await page.setInputFiles('#load',studioFile);
+ await page.waitForFunction(()=>document.querySelector('#error').textContent.includes('baseline revisions do not match'));
+ assert.match(await page.locator('#error').textContent(),/baseline revisions do not match/);
  await page.selectOption('#scenario','S0');
  assert.match(await page.locator('#route').textContent(),/Merlin/);
  assert.match(await page.locator('#asset-list').textContent(),/A03.*walking animations/s);
