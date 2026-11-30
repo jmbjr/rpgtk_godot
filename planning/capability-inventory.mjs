@@ -43,15 +43,19 @@ export function inventoryRows(project,role,{allRoles=false,query='',status='all'
     const assessment=capabilityAssessment(project,c.id),parents=project.model.compositions.filter(d=>d.parts.some(p=>p.capability===c.id)).map(d=>d.provides);
     return {id:c.id,label:c.label,outcome:c.outcome||c.label,provider:c.provider,kind:c.kind,parents,assessment,relevant:assessment.roles.includes(role)};
   });
+  const composed=new Set(project.model.compositions.flatMap(c=>[c.provides,...c.parts.map(p=>p.capability)]));
+  rows.sort((a,b)=>Number(composed.has(b.id))-Number(composed.has(a.id)));
   return rows.filter(r=>(allRoles||r.relevant)&&(status==='all'||r.assessment.status===status)&&(!q||[r.id,r.label,r.outcome,r.assessment.summary].join(' ').toLowerCase().includes(q)));
 }
 export function inventorySummary(rows){return Object.fromEntries(IMPLEMENTATION_STATES.map(s=>[s,rows.filter(r=>r.assessment.status===s).length]));}
 export function withInventoryGraph(graph,project){
   if(!project.inventory)return graph;
   const result=structuredClone(graph),record=project.inventory.record;
+  result.nodes.push({id:'record:inventory',kind:'source-record',label:'Capability implementation inventory',data:structuredClone(record),provenance:[{record:'inventory',pointer:'',sha256:project.inventorySha256,authority:'maintainer-assessment'}]});
   for(const [i,r] of record.records.entries()){
     const id=`inventory:${project.entry.id}:${r.capabilityId}`,provenance=[{record:'inventory',pointer:`/records/${i}`,sha256:project.inventorySha256,authority:'maintainer-assessment'}];
     result.nodes.push({id,kind:'implementation-assessment',label:`${implementationLabel(capabilityAssessment(project,r.capabilityId).status)} · ${graph.nodes.find(n=>n.id===r.capabilityId).label}`,data:{...structuredClone(r),recordedStatus:r.status,status:capabilityAssessment(project,r.capabilityId).status,actions:capabilityAssessment(project,r.capabilityId).actions,sourceCurrent:project.inventory.sourceCurrent},provenance});
+    result.edges.push({id:id+':defined-in',from:id,to:'record:inventory',kind:'defined-in',assertion:'recorded',provenance});
     result.edges.push({id:id+':assesses',from:id,to:r.capabilityId,kind:'assesses-implementation',assertion:'recorded',provenance});
     for(const evidenceId of r.evidenceIds){
       const evidence=record.evidence.find(e=>e.id===evidenceId),eid=`inventory:${project.entry.id}:evidence:${evidenceId}`;

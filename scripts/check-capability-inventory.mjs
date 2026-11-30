@@ -38,6 +38,7 @@ for(const p of workspace.projects){
   for(const e of p.inventory.record.evidence)assert.equal(hash(await readFile(resolve(e.path))),e.sha256,'Stale implementation evidence: '+e.path);
   assert.equal(enriched.nodes.filter(n=>n.kind==='implementation-assessment').length,rows.length);
   assert.ok(enriched.edges.some(e=>e.kind==='assesses-implementation'));
+  assert.deepEqual(enriched.nodes.find(n=>n.id==='record:inventory').data,p.inventory.record,'The source inventory remains lossless in the graph');
   const stale=structuredClone(p);stale.inventory.sourceCurrent=false;
   assert.ok(withInventoryGraph(graph,stale).nodes.filter(n=>n.kind==='implementation-assessment').every(n=>n.data.status==='unassessed'&&!n.data.actions.length));
   assert.ok(inventoryRows(stale,'worker',{allRoles:true}).every(r=>r.assessment.status==='unassessed'&&!r.assessment.actions.length),'Stale evidence must not advertise support');
@@ -52,6 +53,7 @@ for(const p of workspace.projects){
 }
 const studio=workspace.projects.find(p=>p.entry.id==='rpg-studio');
 assert.equal(inventoryRows(studio,'director',{allRoles:true}).length,24);
+assert.equal(inventoryRows(studio,'director')[0].id,'arch:capability:coordinate','Project composition outcomes precede contributor/infrastructure support');
 for(const id of ['submit-variant','review-revision','select-build','curate-model'])assert.equal(capabilityAssessment(studio,'arch:capability:'+id).status,'planned');
 assert.equal(capabilityAssessment(studio,'person:software-development').status,'unassessed','Human skill is not inferred');
 const unknown=structuredClone(studio);delete unknown.inventory;assert.equal(capabilityAssessment(unknown,'arch:capability:select-neighborhood').status,'unassessed');

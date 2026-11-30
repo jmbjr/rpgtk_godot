@@ -28,21 +28,21 @@
       "kind": "source",
       "path": "planning/capability-inventory.mjs",
       "label": "Validated capability inventory and explicit assessments",
-      "sha256": "522a7a6d63ecbfdad3ba4fba4fa781157c8e7fc4fefdf5369a4a7c82983cef71"
+      "sha256": "3946f8cdd12ebe232dc16077b8b5c54d630553ec86776b1bab84362ed4e04414"
     },
     {
       "id": "inventory-check",
       "kind": "check",
       "path": "scripts/check-capability-inventory.mjs",
       "label": "Inventory coverage, evidence and status regression checks",
-      "sha256": "0f98eb32a23ea64659d555aaf3822fb7b8d2004017f9d839ddec5963e6581d07"
+      "sha256": "c84c2cf96e6e312d90a858cc1d9ef9c8124c16a942253f2eaccf636d09940666"
     },
     {
       "id": "inventory-browser",
       "kind": "check",
       "path": "scripts/check-inventory-browser.mjs",
       "label": "Normal-entry capability discovery and action journeys",
-      "sha256": "8521e7a0d5081062f113f0463194735440ae9707d8c7d109aee0ed691abde8b3"
+      "sha256": "8e0899979d40a1502a459195f55d41ecb34dd91814d2d54802d6e7a0adbb4cad"
     },
     {
       "id": "workspace",
@@ -138,7 +138,7 @@
         "worker",
         "squirrel"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to finding, understanding and carrying out bounded work. Relevant to definition, composition and evidence investigation.",
       "summary": "Inspect project capabilities, current implementation assessments and linked work.",
       "limit": "Creating contributions, adopting graph edits, reviewing results and selecting builds are unfinished. Child definitions do not establish whole-Studio acceptance.",
       "steps": [
@@ -173,7 +173,7 @@
         "director",
         "squirrel"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: squirrel",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to definition, composition and evidence investigation.",
       "summary": "Load source-pinned project records and recover their connected graph.",
       "limit": "Interactive fragment capture, general composition fulfillment and complete contribution recovery are unfinished.",
       "steps": [
@@ -205,7 +205,7 @@
         "worker",
         "squirrel"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to finding, understanding and carrying out bounded work. Relevant to definition, composition and evidence investigation.",
       "summary": "Discover the complete capability inventory, assess recorded support, and investigate a bounded relevant neighborhood.",
       "limit": "The broad architecture includes further curation and contextual contribution requirements. Available views cover three roles and the recorded project model; roles are relevance lenses, not permissions.",
       "steps": [
@@ -240,7 +240,7 @@
         "director",
         "worker"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to finding, understanding and carrying out bounded work.",
       "summary": "Find linked work and inspect its brief, inputs, route blockers and acceptance.",
       "limit": "Studio cannot yet carry the work through production, attributed submission and fresh recovery. No assignment or completed contribution is inferred.",
       "steps": [
@@ -270,7 +270,7 @@
       "roles": [
         "director"
       ],
-      "roleReason": "Project direction and integration decisions.",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions.",
       "summary": "Exact-revision review and build selection are defined but have no complete Studio workflow.",
       "limit": "There is no operational review or build-selection service.",
       "steps": [
@@ -290,7 +290,7 @@
         "director",
         "squirrel"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: squirrel",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to definition, composition and evidence investigation.",
       "summary": "Switch registered projects with independent state and inspect shared contract candidates.",
       "limit": "Adding/editing a project requires source changes. Shared matches are candidate designs; adoption, fulfillment and automatic synchronization are unfinished.",
       "steps": [
@@ -323,7 +323,7 @@
       "roles": [
         "squirrel"
       ],
-      "roleReason": "Definition and evidence investigation.",
+      "roleReason": "Relevant to definition, composition and evidence investigation.",
       "summary": "Granular capture is specified; Studio has no create-fragment action.",
       "limit": "Definitions can be edited through repository files, but there is no integrated capture/save workflow.",
       "steps": [
@@ -342,7 +342,7 @@
       "roles": [
         "squirrel"
       ],
-      "roleReason": "Definition and evidence investigation.",
+      "roleReason": "Relevant to definition, composition and evidence investigation.",
       "summary": "Loading validates recorded composition structure, references and containment.",
       "limit": "General fulfillment and whole-composition acceptance remain separate and unimplemented.",
       "steps": [
@@ -373,7 +373,7 @@
         "worker",
         "squirrel"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to finding, understanding and carrying out bounded work. Relevant to definition, composition and evidence investigation.",
       "summary": "Evaluate recorded scenario applicability, inputs, route blockers and provider support.",
       "limit": "This is the bounded recorded evaluator, not a general capability-proof engine or a schedule. Lab edits do not automatically change canonical records or graph scenarios.",
       "steps": [
@@ -399,7 +399,7 @@
       "roles": [
         "squirrel"
       ],
-      "roleReason": "Definition and evidence investigation.",
+      "roleReason": "Relevant to definition, composition and evidence investigation.",
       "summary": "Derive typed graph records and relationships from validated pinned sources.",
       "limit": "Static and proposed links are evidence of recorded relationships; they do not prove execution or completed work.",
       "steps": [
@@ -431,7 +431,7 @@
         "worker",
         "squirrel"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to finding, understanding and carrying out bounded work. Relevant to definition, composition and evidence investigation.",
       "summary": "Choose a bounded graph neighborhood by role, scale, scope and focal identity.",
       "limit": "Only recorded relationships can be shown. Additional neighbors remain grouped; role choice does not grant authority.",
       "steps": [
@@ -462,7 +462,7 @@
         "worker",
         "squirrel"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to finding, understanding and carrying out bounded work. Relevant to definition, composition and evidence investigation.",
       "summary": "Inspect grouping membership, relationship witnesses and exact source evidence.",
       "limit": "Explanation preserves candidate and unknown states; it does not establish implementation or runtime reachability.",
       "steps": [
@@ -491,7 +491,7 @@
       "roles": [
         "squirrel"
       ],
-      "roleReason": "Definition and evidence investigation.",
+      "roleReason": "Relevant to definition, composition and evidence investigation.",
       "summary": "Curation proposals and deliberate adoption are defined.",
       "limit": "Studio has no integrated relationship proposal, attribution or adoption control.",
       "steps": [
@@ -511,7 +511,7 @@
         "director",
         "worker"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to finding, understanding and carrying out bounded work.",
       "summary": "Inspect need-linked work, viable recorded routes and explained blockers.",
       "limit": "There is no complete personalized assignment/editor-launch workflow or automatic allocation.",
       "steps": [
@@ -545,7 +545,7 @@
       "roles": [
         "worker"
       ],
-      "roleReason": "Bounded contribution context.",
+      "roleReason": "Relevant to finding, understanding and carrying out bounded work.",
       "summary": "An attributed proposed-variant revision contract is specified.",
       "limit": "No complete Studio create/import/save/reopen submission action exists.",
       "steps": [
@@ -564,7 +564,7 @@
       "roles": [
         "director"
       ],
-      "roleReason": "Project direction and integration decisions.",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions.",
       "summary": "Scoped review of exact requirement and variant revisions is specified.",
       "limit": "Metadata validation is not an operational review workflow; no Studio acceptance action exists.",
       "steps": [
@@ -583,7 +583,7 @@
       "roles": [
         "director"
       ],
-      "roleReason": "Project direction and integration decisions.",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions.",
       "summary": "Compatible exact variant selection is specified.",
       "limit": "There is no Studio build selection or general target/dependency-closure service.",
       "steps": [
@@ -604,7 +604,7 @@
         "worker",
         "squirrel"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker, squirrel",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to finding, understanding and carrying out bounded work. Relevant to definition, composition and evidence investigation.",
       "summary": "Recover project-specific graph/view context and exported scenario assumptions.",
       "limit": "Saving a view does not save artwork, create a contribution, or recover an unfinished assignment. Source drift rejects stale saved views.",
       "steps": [
@@ -632,7 +632,7 @@
         "director",
         "squirrel"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: squirrel",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to definition, composition and evidence investigation.",
       "summary": "Inspect cross-project design candidates matched by exact capability contract and qualifiers.",
       "limit": "A contract match is not an adopted, working or verified implementation.",
       "steps": [
@@ -662,7 +662,7 @@
         "worker",
         "squirrel"
       ],
-      "roleReason": "Finding, understanding and carrying out bounded work. Other relevant roles: squirrel",
+      "roleReason": "Relevant to finding, understanding and carrying out bounded work. Relevant to definition, composition and evidence investigation.",
       "summary": "Develop source files and run checks using a local checkout or repository tooling.",
       "limit": "Studio has no embedded source editor or automatic repository synchronization.",
       "steps": [
@@ -682,7 +682,7 @@
         "director",
         "worker"
       ],
-      "roleReason": "Project direction, dependencies and integration decisions. Other relevant roles: worker",
+      "roleReason": "Relevant to project direction, dependencies and integration decisions. Relevant to finding, understanding and carrying out bounded work.",
       "summary": "A contributor capability definition; this inventory does not assess a person’s proficiency.",
       "limit": "Role selection and definitions establish neither staffing availability nor verified human skill.",
       "steps": [
@@ -701,7 +701,7 @@
         "worker",
         "squirrel"
       ],
-      "roleReason": "Finding, understanding and carrying out bounded work. Other relevant roles: squirrel",
+      "roleReason": "Relevant to finding, understanding and carrying out bounded work. Relevant to definition, composition and evidence investigation.",
       "summary": "A contributor capability definition; this inventory does not assess a person’s proficiency.",
       "limit": "Role selection and definitions establish neither staffing availability nor verified human skill.",
       "steps": [
@@ -720,7 +720,7 @@
         "worker",
         "squirrel"
       ],
-      "roleReason": "Finding, understanding and carrying out bounded work. Other relevant roles: squirrel",
+      "roleReason": "Relevant to finding, understanding and carrying out bounded work. Relevant to definition, composition and evidence investigation.",
       "summary": "Open supported Toolkit archives and inspect decoded assets and evidenced references.",
       "limit": "Preview/decoding coverage varies by format; inspection does not establish authoring or execution.",
       "steps": [
@@ -745,7 +745,7 @@
         "worker",
         "squirrel"
       ],
-      "roleReason": "Finding, understanding and carrying out bounded work. Other relevant roles: squirrel",
+      "roleReason": "Relevant to finding, understanding and carrying out bounded work. Relevant to definition, composition and evidence investigation.",
       "summary": "Exercise the supported subset of Toolkit 3 content through normal Play.",
       "limit": "Native plugins, full original Toolkit parity and untested archives are not established.",
       "steps": [

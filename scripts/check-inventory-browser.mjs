@@ -13,6 +13,7 @@ try{
  assert.equal(await page.locator('body').getAttribute('data-mode'),'capabilities');
  const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1),'Inventory fits viewport');
  const select=async id=>{await page.locator(`[data-capability="${id}"]`).click();assert.equal(await page.locator('#selected-title').textContent(),await page.locator(`[data-capability="${id}"] strong`).textContent());};
+ await fits();await page.screenshot({path:resolve(out,'inventory-entry.png')});
  for(const role of ['director','worker','squirrel']){
   await page.locator(`button[data-role="${role}"]`).click();
   const counts=await page.locator('#inventory-summary strong').allTextContents(),rows=await page.locator('[data-capability]').count();assert.equal(counts.reduce((a,n)=>a+Number(n),0),rows);
