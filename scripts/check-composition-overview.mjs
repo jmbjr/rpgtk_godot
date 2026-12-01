@@ -24,8 +24,8 @@ for(const p of w.projects){
   assert.equal(Object.values(view.counts).reduce((a,b)=>a+b,0),view.nodes.length);
   assert.ok(view.nodes.every(n=>!['accepted','claimed'].includes(n.state)),'Empty source does not invent completed/accepted work');
   if(allRoles)assert.equal(ids.size,productCapabilities(p).length);
-  const layout=layoutComposition(view);for(const n of layout.nodes){assert.ok(n.x-n.w/2>=0&&n.x+n.w/2<=layout.width);assert.ok(n.y-n.h/2>=0&&n.y+n.h/2<=layout.height);}
-  for(let i=0;i<layout.nodes.length;i++)for(let j=i+1;j<layout.nodes.length;j++){const a=layout.nodes[i],b=layout.nodes[j];assert.ok(Math.abs(a.x-b.x)>=(a.w+b.w)/2||Math.abs(a.y-b.y)>=(a.h+b.h)/2,'Composition nodes cannot overlap');}
+  for(const compact of [false,true]){const layout=layoutComposition(view,{compact});for(const n of layout.nodes){assert.ok(n.x-n.w/2>=0&&n.x+n.w/2<=layout.width);assert.ok(n.y-n.h/2>=0&&n.y+n.h/2<=layout.height);}
+  for(let i=0;i<layout.nodes.length;i++)for(let j=i+1;j<layout.nodes.length;j++){const a=layout.nodes[i],b=layout.nodes[j];assert.ok(Math.abs(a.x-b.x)>=(a.w+b.w)/2||Math.abs(a.y-b.y)>=(a.h+b.h)/2,'Composition nodes cannot overlap');}}
  }
 }
 assert.equal(JSON.stringify(w),before,'Completion projection cannot modify claims, assessments or work');

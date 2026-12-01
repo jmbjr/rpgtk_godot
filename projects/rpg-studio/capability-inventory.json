@@ -133,14 +133,21 @@
       "kind": "source",
       "path": "planning/composition-overview.mjs",
       "label": "Product composition and exact completion/acceptance semantics",
-      "sha256": "b84c6edde1e4d8273b44458d06f7f66344335a0e1ddcfa08147753b105abc2c5"
+      "sha256": "50d620854aa3cc8b5e569f5992935af7639d61e7fbc816c237e928cc268dbcf8"
     },
     {
       "id": "composition-browser",
       "kind": "check",
       "path": "scripts/check-composition-browser.mjs",
       "label": "Normal Director product overview, colors and navigation checks",
-      "sha256": "3a00bd2d135aa5cdcd378d10f3286577f9ec4bf7e84e42462634f49da55bc6fe"
+      "sha256": "436fc80165e183c06b5690eec0e542e66b68b4df84f015a54ecba9010f84edf1"
+    },
+    {
+      "id": "composition-canvas",
+      "kind": "source",
+      "path": "planning/composition-canvas.mjs",
+      "label": "Whole composition rendering, source-colored arrows and pan/zoom camera",
+      "sha256": "3c8315991f3f9dc1ab2736117cdb722f667861a1c6efd034b92ceb5596340773"
     }
   ],
   "records": [
@@ -167,7 +174,8 @@
         "inventory-browser",
         "authoring",
         "composition-overview",
-        "composition-browser"
+        "composition-browser",
+        "composition-canvas"
       ],
       "actions": [
         {
@@ -237,7 +245,8 @@
         "inventory-browser",
         "focus-browser",
         "composition-overview",
-        "composition-browser"
+        "composition-browser",
+        "composition-canvas"
       ],
       "actions": [
         {
@@ -465,7 +474,8 @@
         "focus-browser",
         "inventory-browser",
         "composition-overview",
-        "composition-browser"
+        "composition-browser",
+        "composition-canvas"
       ],
       "actions": [
         {
@@ -499,7 +509,8 @@
         "focus",
         "focus-browser",
         "composition-overview",
-        "composition-browser"
+        "composition-browser",
+        "composition-canvas"
       ],
       "actions": [
         {

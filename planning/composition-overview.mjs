@@ -76,17 +76,27 @@ export function compositionOverview(project,role,scenario,{allRoles=false}={}){
  const counts=Object.fromEntries(Object.keys(COMPOSITION_COLORS).map(s=>[s,nodes.filter(n=>n.state===s).length]));
  return {rootId:root,nodes,edges,counts,totalCapabilities:all.length,role,sourceCurrent:source.sourceCurrent,claimsRecorded:record.claims.length,decisionsRecorded:record.decisions.length,unavailable:null};
 }
-export function layoutComposition(view){
+export function layoutComposition(view,{compact=false}={}){
  const index=new Map(view.nodes.map(n=>[n.id,n])),outgoing=id=>view.edges.filter(e=>e.from===id&&!index.get(e.to).orphan).map(e=>e.to),rankMemo=new Map();
  function rank(id,seen=new Set()){
   if(id===view.rootId)return 0;if(rankMemo.has(id))return rankMemo.get(id);if(seen.has(id))return 1;
   const ps=outgoing(id),r=ps.length?Math.max(...ps.map(p=>rank(p,new Set([...seen,id]))))+1:1;rankMemo.set(id,r);return r;
  }
  const layers=new Map();for(const n of view.nodes.filter(n=>!n.orphan)){const r=rank(n.id);if(!layers.has(r))layers.set(r,[]);layers.get(r).push(n);}
+ if(compact){
+  const width=570,placed=[];let nextY=90;
+  for(const [rank,xs] of [...layers].sort((a,b)=>a[0]-b[0])){
+   for(let offset=0;offset<xs.length;offset+=3){const row=xs.slice(offset,offset+3);for(const [i,n] of row.entries())placed.push({...n,x:width/2+(i-(row.length-1)/2)*170,y:nextY,w:n.product?166:150,h:n.product?82:68});nextY+=94;}
+   nextY+=22;
+  }
+  const orphans=view.nodes.filter(n=>n.orphan),orphanTop=nextY;
+  if(orphans.length){nextY+=50;for(let offset=0;offset<orphans.length;offset+=3){const row=orphans.slice(offset,offset+3);for(const [i,n] of row.entries())placed.push({...n,x:width/2+(i-(row.length-1)/2)*170,y:nextY,w:150,h:68});nextY+=84;}}
+  return {nodes:placed,width,height:nextY+35,orphanBox:orphans.length?{x:15,y:orphanTop-15,w:540,h:nextY-orphanTop+35}:null};
+ }
  const columns=Math.max(1,...[...layers.values()].map(xs=>xs.length)),mainWidth=Math.max(620,columns*190+60),orphanNodes=view.nodes.filter(n=>n.orphan),width=mainWidth+(orphanNodes.length?230:0),mainHeight=(Math.max(0,...layers.keys())+1)*145+90;
  const placed=[];for(const [r,xs] of layers)for(const [i,n] of xs.entries())placed.push({...n,x:mainWidth/2+(i-(xs.length-1)/2)*190,y:95+r*145,w:166,h:n.product?82:72});
  for(const [i,n] of orphanNodes.entries())placed.push({...n,x:mainWidth+115,y:100+i*105,w:176,h:72});
- return {nodes:placed,width,height:Math.max(mainHeight,orphanNodes.length*105+125),orphanX:orphanNodes.length?mainWidth:null};
+ return {nodes:placed,width,height:Math.max(mainHeight,orphanNodes.length*105+125),orphanBox:orphanNodes.length?{x:mainWidth+12,y:35,w:206,h:Math.max(mainHeight,orphanNodes.length*105+125)-50}:null};
 }
 
 export function withCompositionStatusGraph(graph,project){
