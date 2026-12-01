@@ -33,7 +33,7 @@ export function compositionOverview(project,role,scenario,{allRoles=false}={}){
  const values={...Object.fromEntries((project.plan.feasibility?.assumptions||[]).map(a=>[a.id,a.baseline])),...Object.fromEntries(project.model.nodes.filter(n=>n.kind==='assumption').map(a=>[a.id,a.baseline])),...(scenario?.projectAssumptions||{})};
  const designs=new Map(),relations=[];
  for(const c of project.model.compositions){
-  const parts=c.parts.map((p,i)=>({...p,applicability:condition(p.when??true,values).value,pointer:`/compositions/${project.model.compositions.indexOf(c)}/parts/${i}`}));
+  const parts=c.parts.map((p,i)=>({...p,applicability:condition(Object.hasOwn(p,'when')?p.when:true,values).value,pointer:`/compositions/${project.model.compositions.indexOf(c)}/parts/${i}`}));
   if(!designs.has(c.provides))designs.set(c.provides,[]);designs.get(c.provides).push({id:c.id,label:c.label,parts});
   for(const p of parts)relations.push({from:p.capability,to:c.provides,designId:c.id,partId:p.id,applicability:p.applicability,pointer:p.pointer});
  }

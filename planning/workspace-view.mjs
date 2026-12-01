@@ -17,7 +17,7 @@ const currentNode=()=>graph.nodes.find(n=>n.id===state.selectedId);
 const evaluation=()=>derivePlan(project.plan,project.plan.scenarios.scenarios.find(s=>s.id===state.scenarioId));
 const defaults=p=>({role:'director',scale:'outcomes',scope:'project',focusId:rootFocus(p),selectedId:rootFocus(p),scenarioId:p.plan.scenarios.scenarios[0].id,mode:'overview',inventoryQuery:'',inventoryStatus:'all',allRoles:false});
 function closeTools(){$('tools').hidden=true;$('tools-toggle').setAttribute('aria-expanded','false');}
-function notify(message=''){$('notice').textContent=message;}
+function notify(message=''){const notice=$('notice');notice.replaceChildren();if(!message)return;const text=document.createElement('span'),close=document.createElement('button');text.textContent=message;close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss notice');close.onclick=()=>notify();notice.append(text,close);}
 function encodeState(){const u=new URL(location.href);for(const [k,v] of Object.entries({project:project.entry.id,role:state.role,scale:state.scale,scope:state.scope,focus:state.focusId,selected:state.selectedId,scenario:state.scenarioId,mode:state.mode||'overview',q:state.inventoryQuery||'',status:state.inventoryStatus||'all',all:state.allRoles?'true':'false'}))u.searchParams.set(k,v);return u;}
 function persist(){
   if(!project||!state)return;
@@ -36,7 +36,7 @@ function setProject(id,{restored=null,rememberState=true}={}){
   graph=graphs.get(id);state=defaults(project);selectedLink=null;extraSelection=null;tab='outcome';
   let saved=restored||sessions.get(id);
   if(!saved)try{saved=JSON.parse(localStorage.getItem('rpgtk.view.'+id));}catch{/* Ignore unavailable storage. */}
-  if(saved)try{state=restoreView(project,graph,saved);}catch(e){notify(e.message);}
+  if(saved)try{state=restoreView(project,graph,saved);}catch(e){notify('Saved context could not be restored; showing the current project. '+e.message);}
   $('project-picker').value=id;
   $('lifecycle').textContent=project.entry.state==='active'?'Active':'On hold · reference';
   $('scenario').innerHTML=project.plan.scenarios.scenarios.map(s=>`<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('');
@@ -128,7 +128,7 @@ function renderAssessmentEvidence(a){
 }
 function renderCapabilityUse(node,a){
   const actions=a.actions.map((action,i)=>`<button class="item primary capability-action" data-capability-action="${esc(node.id)}" data-action-index="${i}">${esc(action.label)}</button>`).join('');
-  return `<h2>Can I use this?</h2><p>${esc(a.summary)}</p>${actions||'<p class="hint">No working Studio entry point is assessed for this capability.</p>'}<h2>How to use it now</h2><ol class="usage-steps">${a.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol><h2>Limits / missing behavior</h2><p>${esc(a.limit)}</p><h2>Perspective relevance</h2><p>${esc(a.roles.map(r=>({director:'Director',worker:'Worker Bee',squirrel:'Data Squirrel'}[r])).join(', '))}. ${esc(a.roleReason)}</p><p class="hint">Implementation status is a source-owned assessment. Work readiness, candidate designs, observed checks and accepted results remain separate.</p>`;
+  return `${state.mode==='overview'?`<h2>Implementation support</h2><p class="badge" data-status="${a.status}">${implementationLabel(a.status)}</p>`:''}<h2>Can I use this?</h2><p>${esc(a.summary)}</p>${actions||'<p class="hint">No working Studio entry point is assessed for this capability.</p>'}<h2>How to use it now</h2><ol class="usage-steps">${a.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol><h2>Limits / missing behavior</h2><p>${esc(a.limit)}</p><h2>Perspective relevance</h2><p>${esc(a.roles.map(r=>({director:'Director',worker:'Worker Bee',squirrel:'Data Squirrel'}[r])).join(', '))}. ${esc(a.roleReason)}</p><p class="hint">Implementation status is a source-owned assessment. Work readiness, candidate designs, observed checks and accepted results remain separate.</p>`;
 }
 function runCapabilityAction(id,index){
   const a=capabilityAssessment(project,id).actions[index];if(!a)return;

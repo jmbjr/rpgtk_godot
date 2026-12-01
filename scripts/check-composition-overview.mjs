@@ -52,7 +52,7 @@ record.claims.find(c=>c.capabilityId===id('a')).result.revision=2;assert.equal(g
 fixture.compositionStatus.sourceCurrent=false;assert.ok(compositionOverview(fixture,'director',s).nodes.every(n=>!['accepted','claimed'].includes(n.state)));fixture.compositionStatus.sourceCurrent=true;
 // Alternate complete compositions are OR choices; requirements within one remain AND.
 fixture.model.compositions.push({id:'design:alternative',label:'Alternative',provides:id('parent'),parts:[{id:'only',capability:id('b')}]});assert.equal(get('parent').accepted,true);
-fixture.model.compositions[0].parts.push({id:'unknown',capability:id('unknown')});assert.equal(get('unknown').state,'blocked');assert.equal(get('product').accepted,false);
+fixture.model.compositions[0].parts.push({id:'unknown',capability:id('unknown')});fixture.model.compositions.find(c=>c.id==='design:unknown').parts[0].capability=id('b');assert.equal(get('unknown').state,'blocked');assert.ok(get('unknown').blocking.some(b=>b.reason==='Prerequisite condition is unknown'),'Explicit null stays unknown even when its prerequisite is accepted');assert.equal(get('product').accepted,false);
 const legal=structuredClone(studio.compositionStatus.record);assert.doesNotThrow(()=>validateCompositionStatus(legal,studio));
 for(const mutate of [r=>r.productCapabilityId='absent',r=>r.claims.push({id:'bad'}),r=>r.decisions.push({id:'bad'})]){const r=structuredClone(legal);mutate(r);assert.throws(()=>validateCompositionStatus(r,studio));}
 assert.deepEqual(COMPOSITION_COLORS,{blocked:'#ed9d32',workable:'#ffffff',accepted:'#54ae72',claimed:'#69aee8',orphan:'#e56363'});

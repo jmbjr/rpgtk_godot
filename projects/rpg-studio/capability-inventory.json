@@ -21,7 +21,7 @@
       "kind": "source",
       "path": "planning/workspace-view.mjs",
       "label": "Studio interaction and usage entry points",
-      "sha256": "04b9d44d7f586647a0a7cf8cbd5a37173c2a8887d66b6bfc4caf9792a8cebca5"
+      "sha256": "123549af3a219588a0ebd5b5bc0194d70f8d66e26101645b6f2804ea2e0edfa8"
     },
     {
       "id": "inventory",
@@ -133,14 +133,14 @@
       "kind": "source",
       "path": "planning/composition-overview.mjs",
       "label": "Product composition and exact completion/acceptance semantics",
-      "sha256": "50d620854aa3cc8b5e569f5992935af7639d61e7fbc816c237e928cc268dbcf8"
+      "sha256": "a79b5fc34ffef60c00e489fd48f8bfaaf95b17d200ac21533eb5ee811e3b6e41"
     },
     {
       "id": "composition-browser",
       "kind": "check",
       "path": "scripts/check-composition-browser.mjs",
       "label": "Normal Director product overview, colors and navigation checks",
-      "sha256": "436fc80165e183c06b5690eec0e542e66b68b4df84f015a54ecba9010f84edf1"
+      "sha256": "d366ec4253944cd2df7925498e431352cd864cfe4269cbb0658f5ded7b18d4bf"
     },
     {
       "id": "composition-canvas",
