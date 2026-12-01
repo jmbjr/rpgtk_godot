@@ -32,7 +32,11 @@
       ],
       "capabilityInventory": {
         "path": "../../projects/rpg-studio/capability-inventory.json",
-        "sha256": "ed00587b833ec57345b2d18f0629d82b245156a3d83a91b742f2d743f695b16b"
+        "sha256": "af6aa7e7e15b45c2c080207205e842d65dc7855483ab81ceebc8b7b2a349bcb4"
+      },
+      "compositionStatus": {
+        "path": "../../projects/rpg-studio/composition-status.json",
+        "sha256": "b5903f5e819c3a2491795abd14b0b3ac2482042051d860d7422e28151ae727d6"
       }
     },
     {
@@ -57,7 +61,11 @@
           },
           "status": "planning-support-need; no game scope change"
         }
-      ]
+      ],
+      "compositionStatus": {
+        "path": "../../projects/bstw-demo/composition-status.json",
+        "sha256": "7ec406484fd329a15308efab907f71e86ba0d668b8470cf08afb86b560fc9503"
+      }
     }
   ]
 }

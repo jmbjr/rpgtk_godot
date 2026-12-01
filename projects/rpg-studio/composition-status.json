@@ -1,0 +1,19 @@
+{
+  "format": "rpgtk-composition-status",
+  "version": 1,
+  "revision": 1,
+  "projectId": "rpg-studio",
+  "productCapabilityId": "arch:capability:coordinate",
+  "sourceFingerprints": {
+    "manifest": "1d6bc5fc8969b2732b1e9f042ae91f5061d6b979df7129d96829d0437b1f6ae3",
+    "project": "62bc727f3b371c94ce9272b141c299901ba2cc902b5774b3a76c7698a35c54c8",
+    "studio": "0592c0f5f4d1ecb31b6e52b523850be99f492774d81eabf95e97c551735bb598",
+    "scenarios": "1e27783fcd5ff4c532f1338fde31b87134870730dab57b551c592632861f346c",
+    "capabilities": "1bae3567a6005b5a37e8a14388704cc0f8d92dca9c29df69c13c539093dc3bc1",
+    "intake": "a41a1fd8b9ed8618d9dc261430a502fd762900a6a306dacc56c9392715c69604",
+    "feasibility": "4c5260f7d73a03ecddddb16e8dff4f38b437744522f70e63ea3e8f837819cde5",
+    "model": "da7f0d0767c9ae3dcfee1d14caa8f0379979e8bd95f5073ef48a9324ca739e19"
+  },
+  "claims": [],
+  "decisions": []
+}
