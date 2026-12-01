@@ -1,3 +1,4 @@
+import {capabilityAssessment,inventoryRows,inventorySummary,implementationLabel,withInventoryGraph} from './capability-inventory.mjs';
 import {readWorkspace} from './workspace.mjs';
 import {buildCapabilityGraph} from './capability-graph.mjs';
 import {derivePlan} from './feasibility.mjs';
@@ -11,10 +12,10 @@ let trail=[],trailIndex=-1;
 const sessions=new Map(),graphs=new Map();
 const currentNode=()=>graph.nodes.find(n=>n.id===state.selectedId);
 const evaluation=()=>derivePlan(project.plan,project.plan.scenarios.scenarios.find(s=>s.id===state.scenarioId));
-const defaults=p=>({role:'director',scale:'outcomes',scope:'project',focusId:rootFocus(p),selectedId:rootFocus(p),scenarioId:p.plan.scenarios.scenarios[0].id});
+const defaults=p=>({role:'director',scale:'outcomes',scope:'project',focusId:rootFocus(p),selectedId:rootFocus(p),scenarioId:p.plan.scenarios.scenarios[0].id,mode:'capabilities',inventoryQuery:'',inventoryStatus:'all',allRoles:false});
 function closeTools(){$('tools').hidden=true;$('tools-toggle').setAttribute('aria-expanded','false');}
 function notify(message=''){$('notice').textContent=message;}
-function encodeState(){const u=new URL(location.href);for(const [k,v] of Object.entries({project:project.entry.id,role:state.role,scale:state.scale,scope:state.scope,focus:state.focusId,selected:state.selectedId,scenario:state.scenarioId}))u.searchParams.set(k,v);return u;}
+function encodeState(){const u=new URL(location.href);for(const [k,v] of Object.entries({project:project.entry.id,role:state.role,scale:state.scale,scope:state.scope,focus:state.focusId,selected:state.selectedId,scenario:state.scenarioId,mode:state.mode||'capabilities',q:state.inventoryQuery||'',status:state.inventoryStatus||'all',all:state.allRoles?'true':'false'}))u.searchParams.set(k,v);return u;}
 function persist(){
   if(!project||!state)return;
   const record=saveView(project,state);sessions.set(project.entry.id,record);
@@ -28,7 +29,7 @@ function remember(){
 function setProject(id,{restored=null,rememberState=true}={}){
   if(project)persist();
   project=workspace.projects.find(p=>p.entry.id===id);if(!project)throw Error('Project is not registered in this workspace.');
-  if(!graphs.has(id))graphs.set(id,buildCapabilityGraph(project.plan,project.model,{modelSha256:project.modelSha256,manifestSha256:project.plan.fingerprints.manifest}));
+  if(!graphs.has(id))graphs.set(id,withInventoryGraph(buildCapabilityGraph(project.plan,project.model,{modelSha256:project.modelSha256,manifestSha256:project.plan.fingerprints.manifest}),project));
   graph=graphs.get(id);state=defaults(project);selectedLink=null;extraSelection=null;tab='outcome';
   let saved=restored||sessions.get(id);
   if(!saved)try{saved=JSON.parse(localStorage.getItem('rpgtk.view.'+id));}catch{/* Ignore unavailable storage. */}
@@ -40,6 +41,7 @@ function setProject(id,{restored=null,rememberState=true}={}){
   $('scenario-lab-mobile').href=$('scenario-lab').href;
   $('source-context').textContent=project.entry.state==='on-hold'?'On hold · eligibility is reference only':'Pinned project records';
   document.title=project.entry.title+' · RPG Studio';
+  tab=state.mode==='graph'?'outcome':'use';
   if(rememberState)remember();render();
 }
 function change(values,{focus=false}={}){
@@ -60,6 +62,7 @@ function splitLabel(text,max=23){
 }
 function drawGraph(){
   if(!projection)return;
+  if((state.mode||'capabilities')==='capabilities'){renderInventory();return;}
   const box=$('canvas-area').getBoundingClientRect(),width=Math.max(280,box.width),height=Math.max(300,box.height);
   const max=width<750||height<430?5:width<950?7:10;
   projection=projectFocus(workspace,project,graph,evaluation(),state,{maxNodes:max});
@@ -75,7 +78,7 @@ function drawGraph(){
   const activeId=document.activeElement?.dataset?.node;
   $('graph').innerHTML=`<g aria-label="Connections">${paths}</g><g aria-label="Visible subjects">${nodes.map(n=>{
     const lines=splitLabel(n.label,Math.floor((n.w-24)/7)),selected=n.id===(extraSelection||state.selectedId)||!extraSelection&&n.kind==='group'&&n.memberIds.includes(state.selectedId);
-    return `<g class="node ${n.center?'center':''} ${selected?'selected':''}" data-kind="${esc(n.kind)}" data-node="${esc(n.id)}" role="button" tabindex="0" aria-label="Inspect ${esc(n.label)}" aria-pressed="${selected}" transform="translate(${n.x-n.w/2},${n.y-n.h/2})"><rect width="${n.w}" height="${n.h}" rx="${n.center?15:9}"/><text class="node-kind" x="12" y="15">${esc(n.center?'FOCUS · '+kindLabel(n.kind):kindLabel(n.kind))}</text><text class="node-label" x="12" y="33">${lines.map((l,i)=>`<tspan x="12" dy="${i?14:0}">${esc(l)}</tspan>`).join('')}</text><text class="node-status" x="12" y="${n.h-8}">${esc(n.kind==='group'?'Inspect hidden neighbors':statusLabel(n.status))}</text></g>`;
+    return `<g class="node ${n.center?'center':''} ${selected?'selected':''}" data-kind="${esc(n.kind)}" data-node="${esc(n.id)}" role="button" tabindex="0" aria-label="Inspect ${esc(n.label)}" aria-pressed="${selected}" transform="translate(${n.x-n.w/2},${n.y-n.h/2})"><rect width="${n.w}" height="${n.h}" rx="${n.center?15:9}"/><text class="node-kind" x="12" y="15">${esc(n.center?'FOCUS · '+kindLabel(n.kind):kindLabel(n.kind))}</text><text class="node-label" x="12" y="33">${lines.map((l,i)=>`<tspan x="12" dy="${i?14:0}">${esc(l)}</tspan>`).join('')}</text><text class="node-status" x="12" y="${n.h-8}">${esc(n.kind==='group'?'Inspect hidden neighbors':n.kind==='capability'?'Implementation: '+implementationLabel(capabilityAssessment(project,n.id).status):statusLabel(n.status))}</text></g>`;
   }).join('')}</g>`;
   if(activeId)[...$('graph').querySelectorAll('[data-node]')].find(n=>n.dataset.node===activeId)?.focus({preventScroll:true});
   const d=projection.disclosure;
@@ -83,10 +86,55 @@ function drawGraph(){
   $('bound-status').textContent=d.additionalNeighbors?`${d.additionalNeighbors} additional neighbors grouped`:`${d.boundaryConnections} boundary connections`;
   $('empty-view').textContent=projection.nodes.length===1?'No recorded neighbors match this perspective. Change scope or inspect the source evidence.':'';
 }
+
+function renderInventory(){
+  const keyboardSelection=document.activeElement?.dataset?.capability;
+  const all=inventoryRows(project,state.role,{allRoles:true}),roleRows=all.filter(r=>r.relevant),rows=inventoryRows(project,state.role,{allRoles:state.allRoles,query:state.inventoryQuery||'',status:state.inventoryStatus||'all'}),totals=inventorySummary(state.allRoles?all:roleRows);
+  $('focus-heading').textContent=project.entry.title+' capabilities';
+  $('focus-caption').textContent=`${roleRows.length} relevant to this role · ${all.length} in project`;
+  $('inventory-summary').innerHTML=Object.entries(totals).map(([status,n])=>`<button data-inventory-filter="${status}" aria-pressed="${state.inventoryStatus===status}"><strong>${n}</strong><span class="badge" data-status="${status}">${implementationLabel(status)}</span></button>`).join('');
+  $('inventory-query').value=state.inventoryQuery||'';$('inventory-status').value=state.inventoryStatus||'all';$('inventory-all').checked=!!state.allRoles;
+  $('inventory-context').textContent=project.inventory&&!project.inventory.sourceCurrent?'Assessment source pins are stale; all implementation status is Not assessed.':project.inventory?'Implementation assessment, not scenario readiness or owner acceptance. Select a row for usage and gaps.':'No implementation inventory is recorded for this project. All definitions remain visible as Not assessed.';
+  $('inventory-list').innerHTML=rows.length?rows.map(r=>{
+    const parents=r.parents.map(id=>graph.nodes.find(n=>n.id===id)?.label||id).join(' / '),a=r.assessment;
+    return `<button class="capability-row" data-capability="${esc(r.id)}" aria-pressed="${state.selectedId===r.id}"><span class="capability-identity"><strong>${esc(r.label)}</strong><small>${esc(parents?'↳ '+parents:r.kind==='studio-architecture'?'Project outcome':'Contributor / infrastructure support')}</small></span><span class="badge" data-status="${a.status}">${implementationLabel(a.status)}</span><span class="capability-summary">${esc(a.summary)}</span><span class="row-arrow" aria-hidden="true">→</span></button>`;
+  }).join(''):'<p class="inventory-empty">No capabilities match these filters. Clear the search, choose All statuses, or enable All project.</p>';
+  if(keyboardSelection)[...$('inventory-list').querySelectorAll('[data-capability]')].find(n=>n.dataset.capability===keyboardSelection)?.focus({preventScroll:true});
+  $('view-count').textContent=`${rows.length} shown · ${all.length} project capabilities`;
+  $('bound-status').textContent=`${all.length-roleRows.length} outside role relevance`;
+  $('empty-view').textContent='';
+}
+function renderAssessmentEvidence(a){
+  if(!a.evidence.length)return '<h2>Implementation assessment</h2><p>No current implementation evidence is recorded.</p>';
+  return `<h2>Implementation assessment</h2><p class="hint">${esc(a.assessedBy)} · ${esc(a.assessedOn)}. Evidence files are fingerprinted and checked by repository CI; listing a check is not a claim of owner acceptance.</p>`+a.evidence.map(e=>`<div class="source-block"><strong>${esc(e.kind)} · ${esc(e.label)}</strong><br>${esc(e.path)}<br><span class="mono">${esc(e.sha256)}</span></div>`).join('');
+}
+function renderCapabilityUse(node,a){
+  const actions=a.actions.map((action,i)=>`<button class="item primary capability-action" data-capability-action="${esc(node.id)}" data-action-index="${i}">${esc(action.label)}</button>`).join('');
+  return `<h2>Can I use this?</h2><p>${esc(a.summary)}</p>${actions||'<p class="hint">No working Studio entry point is assessed for this capability.</p>'}<h2>How to use it now</h2><ol class="usage-steps">${a.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol><h2>Limits / missing behavior</h2><p>${esc(a.limit)}</p><h2>Perspective relevance</h2><p>${esc(a.roles.map(r=>({director:'Director',worker:'Worker Bee',squirrel:'Data Squirrel'}[r])).join(', '))}. ${esc(a.roleReason)}</p><p class="hint">Implementation status is a source-owned assessment. Work readiness, candidate designs, observed checks and accepted results remain separate.</p>`;
+}
+function runCapabilityAction(id,index){
+  const a=capabilityAssessment(project,id).actions[index];if(!a)return;
+  if(a.kind==='graph'){change({mode:'graph',focusId:a.focusId,selectedId:a.focusId,role:a.role||state.role,scale:a.scale,scope:a.scope},{focus:true});return;}
+  if(a.kind==='inventory'){change({mode:'capabilities',inventoryQuery:'',inventoryStatus:'all',allRoles:false});tab='use';render();return;}
+  if(a.kind==='scenario'){location.assign($('scenario-lab').href);return;}
+  if(a.kind==='explorer'){location.assign(new URL('../index.html',import.meta.url).href);return;}
+  if(a.kind==='projects'){$('project-picker').focus();notify('Choose a registered project above; each project retains its own context.');return;}
+  if(a.kind==='views'){$('tools').hidden=false;$('tools-toggle').setAttribute('aria-expanded','true');$('save-view').focus();}
+}
+document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>{change({mode:b.dataset.mode});tab=b.dataset.mode==='capabilities'?'use':'outcome';render();});
+$('inventory-query').oninput=e=>change({inventoryQuery:e.target.value});
+$('inventory-status').onchange=e=>change({inventoryStatus:e.target.value});
+$('inventory-all').onchange=e=>change({allRoles:e.target.checked});
+$('inventory-summary').onclick=e=>{const b=e.target.closest('[data-inventory-filter]');if(b)change({inventoryStatus:state.inventoryStatus===b.dataset.inventoryFilter?'all':b.dataset.inventoryFilter});};
+$('inventory-export').onclick=()=>{
+ const rows=inventoryRows(project,state.role,{allRoles:true}),record={format:'rpgtk-capability-status-snapshot',version:1,projectId:project.entry.id,sourceFingerprints:viewFingerprint(project),role:state.role,meaning:'Full project inventory; maintainer assessments, not completed work, owner acceptance or a schedule.',capabilities:rows};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=project.entry.id+'.capabilities.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);
+};
+
 function itemButton(id,label,sub='') {return `<button class="item" data-inspect="${esc(id)}">${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</button>`;}
 function sourceBlock(p){return `<div class="source-block"><strong>${esc(p.authority||'Recorded source')}</strong><br>${esc(p.record)} ${esc(p.pointer||'/')}<br><span class="mono">${esc(p.sha256||'Derived from the selected source records')}</span></div>`;}
 function renderInspector(){
-  let viewNode=projection.nodes.find(n=>n.id===(extraSelection||state.selectedId)),node=extraSelection?null:currentNode();
+  let viewNode=(projection.nodes||[]).find(n=>n.id===(extraSelection||state.selectedId)),node=extraSelection?null:currentNode();
   if(extraSelection&&!viewNode){extraSelection=null;node=currentNode();}
   if(selectedLink){
     $('selected-kind').textContent=selectedLink.kind==='view-boundary'?'View boundary':'Connection';$('selected-title').textContent=selectedLink.label;
@@ -108,11 +156,15 @@ function renderInspector(){
   if(!node)return;
   const data=node.data,e=evaluation(),work=e.results.find(w=>w.id===node.id),status=work?.state||viewNode?.status||(node.kind==='composition'?'candidate-design':node.kind==='capability'?'definition':data.status||node.kind);
   $('selected-kind').textContent=kindLabel(node.kind);$('selected-title').textContent=node.label;
-  $('selected-status').textContent=statusLabel(status);$('selected-status').dataset.status=status;
-  $('focus-selected').disabled=node.id===state.focusId;
+  const implementation=node.kind==='capability'?capabilityAssessment(project,node.id):null;
+  $('selected-status').textContent=implementation?'Implementation: '+implementationLabel(implementation.status):statusLabel(status);$('selected-status').dataset.status=implementation?.status||status;
+  $('focus-selected').textContent=state.mode==='graph'?'Open neighborhood':'Explore connections';
+  $('focus-selected').disabled=state.mode==='graph'&&node.id===state.focusId;
   let content='';
-  if(tab==='evidence'){
-    content=`<h2>Identity</h2><p class="mono">${esc(node.id)}</p>${data.contractRef?`<h2>Capability contract</h2><p class="mono">${esc(data.contractRef.id)}@${data.contractRef.revision}<br>${esc(JSON.stringify(data.qualifiers))}</p>`:''}<h2>Source evidence</h2>${node.provenance.map(sourceBlock).join('')}<p class="hint">Definitions, candidate designs, scenario assumptions and observed results are separate facts.</p>`;
+  if(tab==='use'){
+    content=implementation?renderCapabilityUse(node,implementation):'<p>Select a capability to see its implementation status and usage instructions. Work readiness is available separately in Work.</p>';
+  }else if(tab==='evidence'){
+    content=`<h2>Identity</h2><p class="mono">${esc(node.id)}</p>${data.contractRef?`<h2>Capability contract</h2><p class="mono">${esc(data.contractRef.id)}@${data.contractRef.revision}<br>${esc(JSON.stringify(data.qualifiers))}</p>`:''}<h2>Source evidence</h2>${node.provenance.map(sourceBlock).join('')}${implementation?renderAssessmentEvidence(implementation):''}<p class="hint">Definitions, candidate designs, scenario assumptions and observed results are separate facts.</p>`;
   }else if(tab==='work'){
     const needs=new Set([node.id]);if(data.requirement)needs.add(data.requirement.id);
     for(const n of project.plan.project.assetRequirements)if(n.capabilityId===node.id)needs.add(n.id);
@@ -140,6 +192,9 @@ function renderInspector(){
 }
 function render(){
   if(!state)return;
+  const mode=state.mode||'capabilities';document.body.dataset.mode=mode;
+  $('capability-inventory').hidden=mode!=='capabilities';$('graph').hidden=mode!=='graph';$('graph-controls').hidden=mode!=='graph';
+  document.querySelectorAll('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
   $('scenario').value=state.scenarioId;
   document.querySelectorAll('button[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===state.role));
   document.querySelectorAll('[data-scale]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scale===state.scale));
@@ -150,18 +205,20 @@ function render(){
   $('back').disabled=trailIndex<=0;$('forward').disabled=trailIndex>=trail.length-1;$('home').disabled=state.focusId===rootFocus(project);
   $('graph').setAttribute('aria-label',`Focused graph: ${focus.label}`);
   $('canvas-area').dataset.focus=state.focusId;$('canvas-area').dataset.perspective=state.role;
-  projection={};drawGraph();renderInspector();document.body.dataset.state='ready';
+  projection={nodes:[],edges:[]};drawGraph();renderInspector();document.body.dataset.state='ready';
 }
 function inspect(id){
-  const node=projection.nodes.find(n=>n.id===id);
+  const node=(projection.nodes||[]).find(n=>n.id===id);
   if(!node&&!graph.nodes.some(n=>n.id===id))return;
-  selectedLink=null;tab='outcome';
+  selectedLink=null;tab=graph.nodes.find(n=>n.id===id)?.kind==='capability'?'use':'outcome';
   document.body.classList.add('inspector-open');
   if(node?.kind==='group'||node?.projectId!==undefined&&node.projectId!==project.entry.id){extraSelection=id;drawGraph();renderInspector();}
   else{extraSelection=null;state.selectedId=id;remember();render();}
   $('inspector-body').scrollTop=0;
 }
 function activate(event){
+  const use=event.target.closest('[data-capability-action]');if(use){runCapabilityAction(use.dataset.capabilityAction,Number(use.dataset.actionIndex));return;}
+  const cap=event.target.closest('[data-capability]');if(cap){inspect(cap.dataset.capability);return;}
   const n=event.target.closest('[data-node]');if(n){inspect(n.dataset.node);return;}
   const edge=event.target.closest('[data-edge]');if(edge){selectedLink=projection.edges[Number(edge.dataset.edge)];document.body.classList.add('inspector-open');renderInspector();return;}
   const item=event.target.closest('[data-inspect]');if(item){inspect(item.dataset.inspect);return;}
@@ -169,11 +226,11 @@ function activate(event){
 }
 document.addEventListener('click',activate);
 $('graph').addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&e.target.closest('[data-node],[data-edge]')){e.preventDefault();activate(e);}});
-document.querySelectorAll('button[data-role]').forEach(b=>b.onclick=()=>change({role:b.dataset.role,selectedId:state.focusId}));
+document.querySelectorAll('button[data-role]').forEach(b=>b.onclick=()=>change({role:b.dataset.role,selectedId:state.mode==='graph'?state.focusId:state.selectedId}));
 document.querySelectorAll('[data-scale]').forEach(b=>b.onclick=()=>change({scale:b.dataset.scale,selectedId:state.focusId}));
 document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>change({scope:b.dataset.scope,selectedId:state.focusId}));
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();$('inspector-body').scrollTop=0;});
-$('focus-selected').onclick=()=>{if(currentNode())change({focusId:state.selectedId},{focus:true});};
+$('focus-selected').onclick=()=>{if(currentNode())change({mode:'graph',focusId:state.selectedId},{focus:true});};
 $('back').onclick=()=>travel(-1);$('forward').onclick=()=>travel(1);$('home').onclick=()=>change({focusId:rootFocus(project)},{focus:true});
 $('project-picker').onchange=e=>{notify();setProject(e.target.value);};
 $('scenario').onchange=e=>{const scoped=[currentNode(),graph.nodes.find(n=>n.id===state.focusId)].some(n=>n?.data.scenarioId&&n.data.scenarioId!==e.target.value);if(scoped)change({scenarioId:e.target.value,focusId:rootFocus(project)},{focus:true});else change({scenarioId:e.target.value});};
@@ -186,13 +243,13 @@ $('search').oninput=()=>{
   const all=q?graph.nodes.filter(n=>(!n.data.scenarioId||n.data.scenarioId===state.scenarioId)&&!['source-record','evaluated-route','evaluated-work','evaluation'].includes(n.kind)&&(n.label.toLowerCase().includes(q)||n.id.toLowerCase().includes(q))):[],matches=all.slice(0,12);
   $('search-results').innerHTML=matches.map(n=>`<button data-search-id="${esc(n.id)}">${esc(short(n.label,50))}<span class="hint"> · ${esc(kindLabel(n.kind))}</span></button>`).join('')+(all.length>12?`<p class="hint">12 of ${all.length} matches. Refine your search.</p>`:'');
 };
-$('search-results').onclick=e=>{const b=e.target.closest('[data-search-id]');if(b){closeTools();change({focusId:b.dataset.searchId,selectedId:b.dataset.searchId},{focus:true});}};
+$('search-results').onclick=e=>{const b=e.target.closest('[data-search-id]');if(b){closeTools();change({mode:'graph',focusId:b.dataset.searchId,selectedId:b.dataset.searchId},{focus:true});}};
 $('save-view').onclick=()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(saveView(project,state),null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=project.entry.id+'.view.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);
 };
 $('load-view').onchange=async e=>{
   try{const f=e.target.files[0];if(!f)return;if(f.size>100000)throw Error('View file exceeds 100 KB.');const record=JSON.parse(await f.text()),target=workspace.projects.find(p=>p.entry.id===record.projectId);if(!target)throw Error('Saved project is not registered.');
-    const targetGraph=graphs.get(target.entry.id)||buildCapabilityGraph(target.plan,target.model,{modelSha256:target.modelSha256,manifestSha256:target.plan.fingerprints.manifest});
+    const targetGraph=graphs.get(target.entry.id)||withInventoryGraph(buildCapabilityGraph(target.plan,target.model,{modelSha256:target.modelSha256,manifestSha256:target.plan.fingerprints.manifest}),target);
     restoreView(target,targetGraph,record);notify();setProject(target.entry.id,{restored:record});closeTools();
   }catch(error){notify(error.message);}
 };
@@ -203,9 +260,9 @@ try{
   const params=new URL(location.href).searchParams,requested=params.get('project');
   const target=workspace.projects.find(p=>p.entry.id===requested||p.manifestURL===requested)||workspace.projects.find(p=>p.entry.id===workspace.registry.defaultProjectId);
   setProject(target.entry.id,{rememberState:false});
-  if(params.get('focus')){
-    const candidate={role:params.get('role')||state.role,scale:params.get('scale')||state.scale,scope:params.get('scope')||state.scope,focusId:params.get('focus'),selectedId:params.get('selected')||params.get('focus'),scenarioId:params.get('scenario')||state.scenarioId};
+  if(['focus','mode','role','q','status','all'].some(k=>params.has(k))){
+    const candidate={role:params.get('role')||state.role,scale:params.get('scale')||state.scale,scope:params.get('scope')||state.scope,focusId:params.get('focus')||state.focusId,selectedId:params.get('selected')||params.get('focus')||state.selectedId,scenarioId:params.get('scenario')||state.scenarioId,mode:params.get('mode')||state.mode||'capabilities',inventoryQuery:params.get('q')||'',inventoryStatus:params.get('status')||'all',allRoles:params.get('all')==='true'};
     try{validateView(target,graph,candidate);state=candidate;}catch(error){notify(error.message);}
   }
-  remember();render();
+  tab=state.mode==='graph'?'outcome':'use';remember();render();
 }catch(error){document.body.dataset.state='error';$('focus-heading').textContent='Workspace unavailable';notify(error.message);}

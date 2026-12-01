@@ -29,7 +29,11 @@
           },
           "status": "planning-support-need; no game scope change"
         }
-      ]
+      ],
+      "capabilityInventory": {
+        "path": "../../projects/rpg-studio/capability-inventory.json",
+        "sha256": "ed00587b833ec57345b2d18f0629d82b245156a3d83a91b742f2d743f695b16b"
+      }
     },
     {
       "id": "bstw-owner-demo",

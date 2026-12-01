@@ -2,6 +2,15 @@
 
 ## Current owner direction
 
+### Capability discovery and usage — November 29, 2026
+
+Studio opens the [capability inventory](CAPABILITY_INVENTORY.md) first. Every
+project definition stays discoverable, with role relevance, explicit assessed
+implementation status, usage steps, working entry points and missing behavior.
+Implementation assessments stay separate from scenario readiness, candidate
+compositions, completed work and owner acceptance. Preserve this entry and its
+normal-user checks when extending the Studio.
+
 ### Compact graph working surface — November 29, 2026
 
 The default Studio page is a [focused graph workspace](GRAPH_WORKSPACE.md),
