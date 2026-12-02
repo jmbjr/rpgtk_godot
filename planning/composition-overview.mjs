@@ -40,6 +40,9 @@ export function compositionOverview(project,role,scenario,{allRoles=false,showAr
  const parents=new Map(all.map(c=>[c.id,relations.filter(e=>e.from===c.id).map(e=>e.to)]));
  const connected=new Set([root]),queue=[root];
  for(let i=0;i<queue.length;i++)for(const e of relations.filter(e=>e.to===queue[i]))if(!connected.has(e.from)){connected.add(e.from);queue.push(e.from);}
+ const successor=id=>{const seen=new Set();while(project.editing?.merged[id]&&!seen.has(id)){seen.add(id);id=project.editing.merged[id];}return id;};
+ const historical=(part,consumer)=>!!project.editing?.archived[part]&&successor(part)===successor(consumer);
+ for(const e of relations)e.historical=historical(e.from,e.to);
  const memo=new Map(),active=new Set();
  function lifecycle(id){
   if(memo.has(id))return memo.get(id);
@@ -49,7 +52,7 @@ export function compositionOverview(project,role,scenario,{allRoles=false,showAr
   const decisions=claim?record.decisions.filter(d=>d.claimId===claim.id&&d.target===project.plan.project.target&&resultKey(d.result)===resultKey(claim.result)).sort((a,b)=>b.revision-a.revision):[];
   const decision=decisions[0],exact=decision&&resultKey(decision.result)===resultKey(claim.result)&&decision.target===project.plan.project.target;
   const designResults=(designs.get(id)||[]).map(d=>{
-   const blocking=d.parts.filter(p=>p.applicability!==false).flatMap(p=>p.applicability===null?[{id:p.capability,reason:'Prerequisite condition is unknown'}]:!lifecycle(p.capability).accepted?[{id:p.capability,reason:lifecycle(p.capability).cycle?'Capability dependency cycle':'Prerequisite is not complete and accepted'}]:[]);
+   const blocking=d.parts.filter(p=>p.applicability!==false).flatMap(p=>p.applicability===null?[{id:p.capability,reason:'Prerequisite condition is unknown'}]:!(historical(p.capability,id)?lifecycle(p.capability).ready:lifecycle(p.capability).accepted)?(historical(p.capability,id)?lifecycle(p.capability).blocking:[{id:p.capability,reason:lifecycle(p.capability).cycle?'Capability dependency cycle':'Prerequisite is not complete and accepted'}]):[]);
    return {...d,ready:!blocking.length,blocking};
   });
   const pendingRequests=project.editing?.requests.filter(r=>r.capabilityId===id&&r.state==='open')||[];
@@ -70,7 +73,7 @@ export function compositionOverview(project,role,scenario,{allRoles=false,showAr
  for(const n of nodes){
   const walk=(id,path,seen)=>{for(const e of relations.filter(e=>e.from===id)){
    if(seen.has(e.to))continue;const next=[...path,e];
-   if(relevant.has(e.to)){if(e.to!==n.id)edges.push({id:`overview:${n.id}:${e.to}:${edges.length}`,from:n.id,to:e.to,color:n.color,witnesses:next,conditional:next.some(x=>x.applicability!==true),alternative:next.some(x=>(designs.get(x.to)||[]).length>1),hiddenIntermediateIds:next.slice(0,-1).map(x=>x.to)});}
+   if(relevant.has(e.to)){if(e.to!==n.id)edges.push({id:`overview:${n.id}:${e.to}:${edges.length}`,from:n.id,to:e.to,color:n.color,witnesses:next,historical:next.every(x=>x.historical),conditional:next.some(x=>x.applicability!==true),alternative:next.some(x=>(designs.get(x.to)||[]).length>1),hiddenIntermediateIds:next.slice(0,-1).map(x=>x.to)});}
    else walk(e.to,next,new Set([...seen,e.to]));
   }};walk(n.id,[],new Set([n.id]));
  }

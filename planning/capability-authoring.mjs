@@ -44,10 +44,12 @@ function stateFor(base){
 function applyOne(p,op){
  const a=p.editing,all=()=>productCapabilities(p),find=id=>all().find(c=>c.id===id)||fail('Unknown capability: '+id),root=p.compositionStatus?.record.productCapabilityId,mark=record=>{if(!a.changedRecords.includes(record))a.changedRecords.push(record);};
  const rev=id=>a.definitionRevisions[id]||1,archive=id=>{if(id===root)fail('The product concept cannot be archived or merged.');a.archived[id]=true;for(const c of p.model.compositions.filter(c=>c.provides===id)){delete c.contractRef;delete c.qualifiers;}mark('model');};
- const invalidate=id=>{
+ const invalidated=new Set();const invalidate=id=>{
+  if(invalidated.has(id))return;invalidated.add(id);
   a.definitionRevisions[id]=rev(id)+1;delete a.definitionAccepted[id];if(!a.definitionChanged.includes(id))a.definitionChanged.push(id);
   const status=p.compositionStatus?.record;if(status){const ids=status.claims.filter(c=>c.capabilityId===id).map(c=>c.id);a.invalidatedClaims.push(...status.claims.filter(c=>ids.includes(c.id)));a.invalidatedDecisions.push(...status.decisions.filter(d=>ids.includes(d.claimId)));status.claims=status.claims.filter(c=>!ids.includes(c.id));status.decisions=status.decisions.filter(d=>!ids.includes(d.claimId));mark('composition-status');}
   for(const c of p.model.compositions.filter(c=>c.provides===id)){delete c.contractRef;delete c.qualifiers;}mark('model');
+  for(const c of p.model.compositions.filter(c=>c.parts.some(part=>part.capability===id)))invalidate(c.provides);
  };
  const addCap=()=>{if(all().some(c=>c.id===op.capabilityId))fail('Capability identity already exists.');const c={id:op.capabilityId,label:op.label,outcome:op.description,acceptance:op.acceptance,provider:'tool',kind:'studio-authoring',sourceId:op.capabilityId};p.plan.capabilities.records.push(c);a.roles[c.id]=[op.role];a.definitionChanged.push(c.id);a.definitionRevisions[c.id]=1;mark('capabilities');return c;};
  const design=(id,members)=>({id:'edit:composition:'+op.id.replaceAll(':','-'),label:find(id).label,revision:1,operator:'allOf',status:'candidate-design',provides:id,parts:members.map((capability,i)=>({id:'part-'+i,capability})),connections:[],assetIds:[],decisionIds:[],gaps:[],acceptance:find(id).acceptance||'Acceptance is not yet defined; no completion is implied.'});
@@ -71,6 +73,7 @@ function applyOne(p,op){
   }else{
    addCap();
    if(op.type==='merge'){
+    if(a.requests.some(r=>r.state==='open'&&op.memberIds.includes(r.capabilityId)))fail('Resolve open decomposition requests before merging their subjects.');
     a.roles[op.capabilityId]=[...new Set([op.role,...op.memberIds.flatMap(id=>a.roles[id]||baselineRoles(p,id))])];
     const members=new Set(op.memberIds);
     for(const c of p.model.compositions.filter(c=>!members.has(c.provides))){let changed=false;c.parts=c.parts.map(part=>{

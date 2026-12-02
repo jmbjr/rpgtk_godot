@@ -28,7 +28,7 @@
       "kind": "source",
       "path": "planning/capability-inventory.mjs",
       "label": "Validated capability inventory and explicit assessments",
-      "sha256": "e435e4fd3b916e6d8ae139d36b7d27bef662246fe96d2c6b9a3fcc1b97d8c2df"
+      "sha256": "e854043b0be566a5ddf470df1cca3146366ca5d89b974177b5d09c0bcd548eb1"
     },
     {
       "id": "inventory-check",
@@ -133,7 +133,7 @@
       "kind": "source",
       "path": "planning/composition-overview.mjs",
       "label": "Product composition and exact completion/acceptance semantics",
-      "sha256": "aceeaed793a287e7a4fbef03944d0fd5fefbd54651af90c4e1f04c2eb8f8c57a"
+      "sha256": "13d27d0fde15f4d61d9826ddc156b8b095a7905e3d59727bbff01e184835884b"
     },
     {
       "id": "composition-browser",
@@ -147,28 +147,28 @@
       "kind": "source",
       "path": "planning/composition-canvas.mjs",
       "label": "Whole composition rendering, source-colored arrows and pan/zoom camera",
-      "sha256": "eb79014d545a07d298311dc1c17899fb3167e12aadf1cba1d7d90eb56fc506c6"
+      "sha256": "8fa64d642357d600afa94260d493abdd75d62b08902342de9ec7bb405aa9562b"
     },
     {
       "id": "editing",
       "kind": "source",
       "path": "planning/capability-authoring.mjs",
       "label": "Source-pinned capability operations and exact completion statements",
-      "sha256": "cb3633ea3602f4b4e41eca16617980e7e8d86bdbb28b83bc94ea4ad8a384b211"
+      "sha256": "7ca6ba6e11ec12444c09c4cc97449ff8368c2136cbeb8754f1d6abddbaa5bc3d"
     },
     {
       "id": "editor",
       "kind": "source",
       "path": "planning/capability-editor.mjs",
       "label": "Graph-selected editing, browser persistence and portable journals",
-      "sha256": "8671fbab3f3cfa1441f80b822f92ea3ffcd19d5440e9bb2f02d12eef42be9916"
+      "sha256": "8c49e3bb3afc51c05b4d2972ec399ed0c0b0d6b2543532a12613f078a88ea206"
     },
     {
       "id": "editing-check",
       "kind": "check",
       "path": "scripts/check-capability-authoring.mjs",
       "label": "Capability lifecycle, lineage, handoff and replay checks",
-      "sha256": "06cc45d625afd92b4181554a53b6026bff6af094fc9af41c6776befb134cf8f5"
+      "sha256": "cc989f4d8b4a12d402a3fe84b32e47e6e820c1474ec467b9cf34a16928cb9698"
     },
     {
       "id": "editing-browser",

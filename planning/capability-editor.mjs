@@ -29,7 +29,7 @@ export function createCapabilityEditor({getProject,getState,getBase,onProject,no
   if(busy)return;busy=true;document.getElementById('editor-error').textContent='';
   try{const base=getBase(),p=await projectWithEdits(base,doc);let current=snapshots.get(base.entry.id);try{current=localStorage.getItem(key(base.entry.id));}catch{}if(current!==snapshots.get(base.entry.id))throw Error('Another tab changed this project. Export your changes and reopen the other tab’s file before continuing.');docs.set(base.entry.id,doc);conflicts.delete(base.entry.id);
    try{localStorage.setItem(key(base.entry.id),JSON.stringify(doc));snapshots.set(base.entry.id,JSON.stringify(doc));saved.set(base.entry.id,true);}catch{saved.set(base.entry.id,false);notify('Browser storage could not save the changes. Download project changes to retain them.');}
-   await onProject(p,selected);update();
+   if(getProject().entry.id===base.entry.id)await onProject(p,selected);update();
   }catch(error){document.getElementById('editor-error').textContent=error.message;notify(error.message);throw error;}finally{busy=false;}
  }
  async function commit(values){

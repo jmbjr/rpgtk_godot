@@ -27,7 +27,11 @@ Select **Select several**, choose members on the graph, then turn selection mode
 off. The basket remains while you select a parent normally. **Edit → Compose**,
 **Merge** or **Use selection as parts** acts on that basket. Clear it in Edit.
 Composition creates another capability; merging additionally replaces visible
-uses of the originals. No new aggregate inherits accepted completion.
+uses of the originals. No new aggregate inherits accepted completion. Merged originals are historical
+definitions, not separately unfinished tasks: their external prerequisites still
+block the aggregate, but their old completion claims are not required. Revealing
+archived originals shows their historical membership as dashed connections.
+Resolve open decomposition requests before merging their subjects.
 
 A merged member's composition slots and typed connection contracts survive
 redirection, including multiple uses of the aggregate. The underlying references
@@ -117,8 +121,8 @@ is not copied into the journal by these actions.
 A completion result here is an attributed **capability completion statement**,
 not an uploaded asset revision or independent proof that its evidence is true.
 Acceptance binds its exact hash, definition revision, reviewer and project target.
-Changing a definition or its composition invalidates that capability's previous
-claim/acceptance; predecessor statements remain in retained history/base sources.
+Changing a definition or its composition invalidates that capability’s and its
+transitive consumers’ previous claim/acceptance; predecessor statements remain in retained history/base sources.
 A changed claim also invalidates its previous acceptance. A parent cannot stay
 green while recorded prerequisites or decomposition work remain unfinished.
 Definition acceptance, implementation inventory, CI, actual use and owner
