@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RPG Studio</title><link rel="stylesheet" href="./workspace.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RPG Studio</title><link rel="stylesheet" href="./workspace.css?v=composition-1"></head>
 <body data-state="loading">
 <div class="app">
 <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>RPG Studio</div><select id="project-picker" class="project-switch" aria-label="Project"></select><span id="lifecycle" class="lifecycle"></span><div class="top-actions"><a href="../index.html">Explorer</a><a id="scenario-lab" href="./director.html">Scenario lab</a><button id="tools-toggle" class="subtle" aria-expanded="false" aria-controls="tools">Find / view</button></div></header>
@@ -10,7 +10,8 @@
 </nav>
 <main class="work-area">
 <section id="canvas-area" class="canvas-area" aria-label="Graph workspace">
-<div class="canvas-heading"><div class="trail"><button id="back" aria-label="Back through investigation" disabled>←</button><button id="forward" aria-label="Forward through investigation" disabled>→</button><button id="home" aria-label="Project root">⌂</button></div><div><h1 id="focus-heading" class="focus-heading">Opening project…</h1><div id="focus-caption" class="focus-caption">Loading pinned records</div></div><div class="surface-tabs" role="group" aria-label="Working surface"><button data-mode="capabilities" aria-pressed="true">Capabilities</button><button data-mode="graph" aria-pressed="false">Graph</button></div></div>
+<div class="canvas-heading"><div class="trail"><button id="back" aria-label="Back through investigation" disabled>←</button><button id="forward" aria-label="Forward through investigation" disabled>→</button><button id="home" aria-label="Project root">⌂</button></div><div><h1 id="focus-heading" class="focus-heading">Opening project…</h1><div id="focus-caption" class="focus-caption">Loading pinned records</div></div><div class="surface-tabs" role="group" aria-label="Working surface"><button data-mode="overview" aria-pressed="true">Composition</button><button data-mode="capabilities" aria-pressed="false">Capabilities</button><button data-mode="graph" aria-pressed="false">Graph</button></div></div>
+<div id="overview-legend" class="overview-legend" hidden aria-label="Composition completion legend"></div><div id="overview-camera" class="overview-camera" hidden><button id="overview-all" aria-pressed="false">All capabilities</button><button id="overview-fit">Fit all</button><button id="overview-selected">Zoom to selected</button><button id="overview-zoom-in" aria-label="Zoom in">+</button><button id="overview-zoom-out" aria-label="Zoom out">−</button></div>
 <section id="capability-inventory" class="capability-inventory" aria-label="Project capability inventory">
 <div id="inventory-summary" class="inventory-summary" aria-live="polite"></div>
 <div class="inventory-controls"><input id="inventory-query" type="search" maxlength="200" aria-label="Find a capability" placeholder="Find a capability…"><select id="inventory-status" aria-label="Implementation status"><option value="all">All statuses</option><option value="available">Available</option><option value="partial">Partial</option><option value="planned">Planned</option><option value="unassessed">Not assessed</option></select><label><input id="inventory-all" type="checkbox"> All project</label><button id="inventory-export">Export status</button></div>
@@ -26,5 +27,5 @@
 <footer class="statusbar"><span id="view-count">Opening graph…</span><span id="bound-status"></span><span id="source-context" class="source-status"></span><span class="status-right">Designs ≠ verified results</span><button id="mobile-inspect" class="mobile-inspect">Inspect</button></footer>
 </div>
 <div id="tools" class="tools" hidden><label>Find a subject<input id="search" type="search" placeholder="Capability, work or ID" style="display:block;width:100%;margin-top:5px;padding:7px;border:1px solid var(--line);border-radius:5px"></label><div id="search-results"></div><label>Scenario<select id="scenario" aria-label="Scenario"></select></label><button id="save-view">Download this view</button><label>Open saved view<input id="load-view" class="file-input" type="file" accept=".json,application/json"></label><a id="scenario-lab-mobile" href="./director.html">Advanced scenario lab</a><a href="../index.html">Game Explorer</a><p class="hint">View changes preserve source records. Detailed assumptions live in the Scenario lab.</p></div>
-<script type="module" src="./workspace-view.mjs"></script>
+<script type="module" src="./workspace-view.mjs?v=composition-1"></script>
 </body></html>

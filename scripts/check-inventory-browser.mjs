@@ -9,7 +9,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
 try{
  browser=await chromium.launch({headless:true,args:['--no-sandbox'],...(process.env.PLANNING_CHROMIUM?{executablePath:process.env.PLANNING_CHROMIUM}:{})});
  const page=await browser.newPage({viewport:{width:1440,height:900}}),base=`http://127.0.0.1:${server.address().port}`,errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+'/planning/');await page.waitForFunction(()=>document.body.dataset.state==='ready');
+ await page.goto(base+'/planning/?mode=capabilities');await page.waitForFunction(()=>document.body.dataset.state==='ready');
  assert.equal(await page.locator('body').getAttribute('data-mode'),'capabilities');
  const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1),'Inventory fits viewport');
  const select=async id=>{await page.locator(`[data-capability="${id}"]`).click();assert.equal(await page.locator('#selected-title').textContent(),await page.locator(`[data-capability="${id}"] strong`).textContent());};
@@ -37,7 +37,7 @@ try{
  await page.selectOption('#inventory-status','partial');await page.locator('#inventory-query').fill('reopen');await select('arch:capability:reopen-trace');
  await page.click('#tools-toggle');const savedEvent=page.waitForEvent('download');await page.click('#save-view');const saved=await (await savedEvent).path();
  await page.reload();await page.waitForFunction(()=>document.body.dataset.state==='ready');assert.equal(await page.locator('#inventory-query').inputValue(),'reopen');assert.equal(await page.locator('#inventory-status').inputValue(),'partial');assert.equal(await page.locator('#selected-title').textContent(),'Reopen trace');
- await page.selectOption('#project-picker','bstw-owner-demo');
+ await page.selectOption('#project-picker','bstw-owner-demo');await page.locator('button[data-mode=capabilities]').click();
  assert.match(await page.locator('#lifecycle').textContent(),/On hold/);assert.match(await page.locator('#inventory-context').textContent(),/No implementation inventory/);
  assert.ok(await page.locator('[data-capability]').count()>0);assert.ok((await page.locator('.capability-row .badge').allTextContents()).every(x=>x==='Not assessed'));
  await page.selectOption('#project-picker','rpg-studio');assert.equal(await page.locator('#inventory-query').inputValue(),'reopen');

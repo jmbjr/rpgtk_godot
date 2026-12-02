@@ -2,9 +2,9 @@
   "format": "rpgtk-capability-inventory",
   "version": 1,
   "projectId": "rpg-studio",
-  "revision": 1,
+  "revision": 2,
   "assessedBy": "Repository implementation assessment (assistant-maintained; not owner acceptance)",
-  "assessedOn": "2026-11-29",
+  "assessedOn": "2026-12-01",
   "sourceFingerprints": {
     "manifest": "1d6bc5fc8969b2732b1e9f042ae91f5061d6b979df7129d96829d0437b1f6ae3",
     "project": "62bc727f3b371c94ce9272b141c299901ba2cc902b5774b3a76c7698a35c54c8",
@@ -21,7 +21,7 @@
       "kind": "source",
       "path": "planning/workspace-view.mjs",
       "label": "Studio interaction and usage entry points",
-      "sha256": "30b530b97d732ae5d77b137a6908be9207ead42fe02266682fee4336fd883a3f"
+      "sha256": "123549af3a219588a0ebd5b5bc0194d70f8d66e26101645b6f2804ea2e0edfa8"
     },
     {
       "id": "inventory",
@@ -42,14 +42,14 @@
       "kind": "check",
       "path": "scripts/check-inventory-browser.mjs",
       "label": "Normal-entry capability discovery and action journeys",
-      "sha256": "8e0899979d40a1502a459195f55d41ecb34dd91814d2d54802d6e7a0adbb4cad"
+      "sha256": "a5921f800561f72659080c74eac3621381f8f5f7746999acdf9f09bc19f3572f"
     },
     {
       "id": "workspace",
       "kind": "source",
       "path": "planning/workspace.mjs",
       "label": "Pinned projects and contract matching",
-      "sha256": "279fbe07ee726ea28e08a5dee6b89b6f36b69510d5f4b01d58383fface208709"
+      "sha256": "0767cb42e7364d01119abad1a005d45165b321505075dd01673245dc565aec91"
     },
     {
       "id": "workspace-check",
@@ -91,7 +91,7 @@
       "kind": "source",
       "path": "planning/focus-view.mjs",
       "label": "Role, scale and scope projection",
-      "sha256": "068234125df49831144b2be7f6b5c6e25adf5e2472cfac65b82295c2b8b0ac25"
+      "sha256": "bfd32f1e49485a96ed11acbf29e522f797c7d36d43902c5ee6b434f79fc59fcd"
     },
     {
       "id": "focus-browser",
@@ -127,6 +127,27 @@
       "path": "CAPABILITIES.md",
       "label": "Supported Explorer and Player tasks and limits",
       "sha256": "7057640371a603dc265366d41a635a5050bfb4284248f5e508aa10442b43e895"
+    },
+    {
+      "id": "composition-overview",
+      "kind": "source",
+      "path": "planning/composition-overview.mjs",
+      "label": "Product composition and exact completion/acceptance semantics",
+      "sha256": "a79b5fc34ffef60c00e489fd48f8bfaaf95b17d200ac21533eb5ee811e3b6e41"
+    },
+    {
+      "id": "composition-browser",
+      "kind": "check",
+      "path": "scripts/check-composition-browser.mjs",
+      "label": "Normal Director product overview, colors and navigation checks",
+      "sha256": "d366ec4253944cd2df7925498e431352cd864cfe4269cbb0658f5ded7b18d4bf"
+    },
+    {
+      "id": "composition-canvas",
+      "kind": "source",
+      "path": "planning/composition-canvas.mjs",
+      "label": "Whole composition rendering, source-colored arrows and pan/zoom camera",
+      "sha256": "3c8315991f3f9dc1ab2736117cdb722f667861a1c6efd034b92ceb5596340773"
     }
   ],
   "records": [
@@ -142,6 +163,7 @@
       "summary": "Inspect project capabilities, current implementation assessments and linked work.",
       "limit": "Creating contributions, adopting graph edits, reviewing results and selecting builds are unfinished. Child definitions do not establish whole-Studio acceptance.",
       "steps": [
+        "The default Composition map shows the final product, full role-relevant capability dependencies, completion colors and orphans. Use Capabilities for implementation status and usage; these are separate facts.",
         "Start in Capabilities and choose your role.",
         "Select a capability for status, supported usage and missing behavior.",
         "Open its graph neighborhood or linked work to investigate further."
@@ -150,7 +172,10 @@
         "view",
         "inventory",
         "inventory-browser",
-        "authoring"
+        "authoring",
+        "composition-overview",
+        "composition-browser",
+        "composition-canvas"
       ],
       "actions": [
         {
@@ -209,6 +234,7 @@
       "summary": "Discover the complete capability inventory, assess recorded support, and investigate a bounded relevant neighborhood.",
       "limit": "The broad architecture includes further curation and contextual contribution requirements. Available views cover three roles and the recorded project model; roles are relevance lenses, not permissions.",
       "steps": [
+        "The default Composition map shows the final product, full role-relevant capability dependencies, completion colors and orphans. Use Capabilities for implementation status and usage; these are separate facts.",
         "Use Capabilities to choose your role and see status totals.",
         "Search or filter status; use All project to reveal capabilities outside the role filter.",
         "Select a capability for steps and working entry points, then Explore connections for graph detail."
@@ -217,7 +243,10 @@
         "inventory",
         "inventory-check",
         "inventory-browser",
-        "focus-browser"
+        "focus-browser",
+        "composition-overview",
+        "composition-browser",
+        "composition-canvas"
       ],
       "actions": [
         {
@@ -435,6 +464,7 @@
       "summary": "Choose a bounded graph neighborhood by role, scale, scope and focal identity.",
       "limit": "Only recorded relationships can be shown. Additional neighbors remain grouped; role choice does not grant authority.",
       "steps": [
+        "The default Composition map shows the final product, full role-relevant capability dependencies, completion colors and orphans. Use Capabilities for implementation status and usage; these are separate facts.",
         "Select a role and open a capability’s connections.",
         "Choose Outcomes or Connections, then Project, Need or Shared.",
         "Open a neighbor’s neighborhood; use Back to return without losing context."
@@ -442,7 +472,10 @@
       "evidenceIds": [
         "focus",
         "focus-browser",
-        "inventory-browser"
+        "inventory-browser",
+        "composition-overview",
+        "composition-browser",
+        "composition-canvas"
       ],
       "actions": [
         {
@@ -466,6 +499,7 @@
       "summary": "Inspect grouping membership, relationship witnesses and exact source evidence.",
       "limit": "Explanation preserves candidate and unknown states; it does not establish implementation or runtime reachability.",
       "steps": [
+        "The default Composition map shows the final product, full role-relevant capability dependencies, completion colors and orphans. Use Capabilities for implementation status and usage; these are separate facts.",
         "Open graph mode and select a subject; use Meaning, Work or Evidence.",
         "Select a connection to inspect supporting records.",
         "Select a more group to see its full membership; open a member and retrace with Back."
@@ -473,7 +507,10 @@
       "evidenceIds": [
         "view",
         "focus",
-        "focus-browser"
+        "focus-browser",
+        "composition-overview",
+        "composition-browser",
+        "composition-canvas"
       ],
       "actions": [
         {

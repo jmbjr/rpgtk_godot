@@ -1,6 +1,7 @@
 // Project ownership is provenance. Reuse is resolved by capability contracts.
 import {readPlan} from './load-plan.mjs';
 import {buildCapabilityGraph} from './capability-graph.mjs';
+import {validateCompositionStatus} from './composition-overview.mjs';
 import {validateInventory} from './capability-inventory.mjs';
 const fail=message=>{throw Error(message);};
 const array=(x,label)=>Array.isArray(x)?x:fail(`${label} must be an array.`);
@@ -50,6 +51,7 @@ export async function readWorkspace(registryURL,fetcher=fetch) {
       const inventory=await read(new URL(entry.capabilityInventory.path,address),entry.capabilityInventory.sha256);
       project.inventory=validateInventory(inventory.data(),project);project.inventorySha256=inventory.sha256;
     }
+    if(entry.compositionStatus){const source=await read(new URL(entry.compositionStatus.path,address),entry.compositionStatus.sha256);project.compositionStatus=validateCompositionStatus(source.data(),project);project.compositionStatusSha256=source.sha256;}
     projects.push(project);
   }
   const workspace={registry,catalog,projects,activeProjectIds:projects.filter(p=>p.entry.state==='active').map(p=>p.entry.id)};

@@ -26,6 +26,7 @@ jobs:
           node scripts/check-workspace.mjs
           node scripts/check-focus-view.mjs
           node scripts/check-capability-inventory.mjs
+          node scripts/check-composition-overview.mjs
           node scripts/export-capability-graph.mjs projects/bstw-demo/graph.manifest.json capability-graph.json
           node scripts/export-capability-graph.mjs projects/rpg-studio/graph.manifest.json studio-capability-graph.json
       - uses: actions/upload-artifact@v4

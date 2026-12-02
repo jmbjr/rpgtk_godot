@@ -2,10 +2,11 @@
 
 Owner feedback, November 29, 2026: the default director page was too large,
 required excessive scrolling, and did not provide a usable view at a glance.
-The normal [Studio entry](../planning/index.html) now opens the compact
-[capability inventory](CAPABILITY_INVENTORY.md) with role relevance, implementation
-status and usage instructions. Choose **Graph** or **Explore connections** to
-open the graph-centered workspace around the same identities. The former report remains available in the separate
+The normal [Studio entry](../planning/index.html) now opens the full
+[Director product composition](DIRECTOR_COMPOSITION_VIEW.md). **Capabilities**
+opens the compact inventory with role relevance, implementation status and usage.
+**Graph** or **Open neighborhood** opens the bounded investigation described below;
+its node bounds do not apply to the default Composition map. The former report remains available in the separate
 [Scenario lab](../planning/director.html).
 
 ## Working surface

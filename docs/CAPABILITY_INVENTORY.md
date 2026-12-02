@@ -1,6 +1,6 @@
 # Capability discovery and current implementation status
 
-The Studio entry opens **Capabilities** first. Choose Director, Worker Bee or
+The Studio entry now opens the [Director composition overview](DIRECTOR_COMPOSITION_VIEW.md) first. Select **Capabilities**, then Director, Worker Bee or
 Data Squirrel to see that role's relevant capabilities. **All project** exposes
 every capability from any role. This is curated relevance, not authorization,
 assignment or an assessment of the person wearing that role.

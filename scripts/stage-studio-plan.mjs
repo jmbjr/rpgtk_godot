@@ -22,6 +22,7 @@ await copy(catalogPath);
 for(const source of workspace.catalog.sources)await copy(sourcePath(dirname(catalogPath),source.path));
 registry.capabilityCatalog.path='./records/'+relative(root,catalogPath).replaceAll('\\','/');
 for(const entry of registry.projects){
+  if(entry.compositionStatus){const path=sourcePath(indexBase,entry.compositionStatus.path);await copy(path);entry.compositionStatus.path='./records/'+relative(root,path).replaceAll('\\','/');}
   if(entry.capabilityInventory){const path=sourcePath(indexBase,entry.capabilityInventory.path);await copy(path);entry.capabilityInventory.path='./records/'+relative(root,path).replaceAll('\\','/');}
   const manifestPath=sourcePath(indexBase,entry.path),graphPath=sourcePath(indexBase,entry.graph.path);
   const manifest=JSON.parse(await readFile(manifestPath,'utf8')),graph=JSON.parse(await readFile(graphPath,'utf8'));
@@ -39,5 +40,5 @@ for(const entry of registry.projects){
 await mkdir(join(site,'docs/planning'),{recursive:true});
 await writeFile(join(site,'docs/planning/index.json'),JSON.stringify(registry,null,2)+'\n');
 await mkdir(join(site,'planning'),{recursive:true});
-for(const name of ['index.html','workspace.css','workspace-view.mjs','focus-view.mjs','capability-inventory.mjs','director.html','director.css','director.mjs','load-plan.mjs','planner.mjs','feasibility.mjs','workspace.mjs','capability-graph.mjs'])await copyFile(join(root,'planning',name),join(site,'planning',name));
+for(const name of ['index.html','workspace.css','workspace-view.mjs','focus-view.mjs','capability-inventory.mjs','composition-overview.mjs','composition-canvas.mjs','director.html','director.css','director.mjs','load-plan.mjs','planner.mjs','feasibility.mjs','workspace.mjs','capability-graph.mjs'])await copyFile(join(root,'planning',name),join(site,'planning',name));
 console.log('Staged validated workspace, project models, shared contracts and generic runtime; source bytes/topology preserved.');

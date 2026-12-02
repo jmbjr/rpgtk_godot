@@ -2,9 +2,18 @@
 
 ## Current owner direction
 
+### Director product composition — December 1, 2026
+
+The default is the full [product composition overview](DIRECTOR_COMPOSITION_VIEW.md),
+with one final-product root, all role-relevant capabilities, shared prerequisite
+arrows, explicit orphans and completion/acceptance colors. The bounded neighborhood
+and complete implementation inventory remain supporting surfaces. Completion claims
+and exact acceptance are source-owned records, separate from implementation status.
+No real completion or acceptance is fabricated to populate the colors.
+
 ### Capability discovery and usage — November 29, 2026
 
-Studio opens the [capability inventory](CAPABILITY_INVENTORY.md) first. Every
+The [capability inventory](CAPABILITY_INVENTORY.md) remains available. Every
 project definition stays discoverable, with role relevance, explicit assessed
 implementation status, usage steps, working entry points and missing behavior.
 Implementation assessments stay separate from scenario readiness, candidate

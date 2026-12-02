@@ -128,6 +128,7 @@ jobs:
           node scripts/check-workspace.mjs
           node scripts/check-focus-view.mjs
           node scripts/check-capability-inventory.mjs
+          node scripts/check-composition-overview.mjs
       - name: Check tileset PDF export
         run: node scripts/check-tileset-pdf.mjs
       - name: Stage public viewer files
@@ -148,6 +149,7 @@ jobs:
           node scripts/stage-studio-plan.mjs site
           node scripts/check-workspace.mjs site
           node scripts/check-capability-inventory.mjs site
+          node scripts/check-composition-overview.mjs site
       - name: Build portable TK3 RPGCode interaction labs
         run: node scripts/build-tk3-script-fixtures.mjs site
       - name: Build and verify Toolkit 2 test games
@@ -171,6 +173,7 @@ jobs:
           node scripts/check-studio-browser.mjs site
           node scripts/check-focus-browser.mjs site
           node scripts/check-inventory-browser.mjs site
+          node scripts/check-composition-browser.mjs site
       - name: Upload studio planning browser evidence
         if: always()
         uses: actions/upload-artifact@v4
