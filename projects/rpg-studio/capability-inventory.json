@@ -2,7 +2,7 @@
   "format": "rpgtk-capability-inventory",
   "version": 1,
   "projectId": "rpg-studio",
-  "revision": 2,
+  "revision": 3,
   "assessedBy": "Repository implementation assessment (assistant-maintained; not owner acceptance)",
   "assessedOn": "2026-12-01",
   "sourceFingerprints": {
@@ -21,21 +21,21 @@
       "kind": "source",
       "path": "planning/workspace-view.mjs",
       "label": "Studio interaction and usage entry points",
-      "sha256": "123549af3a219588a0ebd5b5bc0194d70f8d66e26101645b6f2804ea2e0edfa8"
+      "sha256": "c0921a6213fef95ca3e5c230b617ac20f1f04fb30ba6c13136fc6a33c1ba3f8d"
     },
     {
       "id": "inventory",
       "kind": "source",
       "path": "planning/capability-inventory.mjs",
       "label": "Validated capability inventory and explicit assessments",
-      "sha256": "3946f8cdd12ebe232dc16077b8b5c54d630553ec86776b1bab84362ed4e04414"
+      "sha256": "e854043b0be566a5ddf470df1cca3146366ca5d89b974177b5d09c0bcd548eb1"
     },
     {
       "id": "inventory-check",
       "kind": "check",
       "path": "scripts/check-capability-inventory.mjs",
       "label": "Inventory coverage, evidence and status regression checks",
-      "sha256": "c84c2cf96e6e312d90a858cc1d9ef9c8124c16a942253f2eaccf636d09940666"
+      "sha256": "08f2d85afa4b750c253e6b73084cf3f0d57a2accfca2fba128576ef94526cac4"
     },
     {
       "id": "inventory-browser",
@@ -49,7 +49,7 @@
       "kind": "source",
       "path": "planning/workspace.mjs",
       "label": "Pinned projects and contract matching",
-      "sha256": "0767cb42e7364d01119abad1a005d45165b321505075dd01673245dc565aec91"
+      "sha256": "73645aae5eab5218c30c8c32672ca327cc1b82fa09fbbc9cf04aaa34cee101f7"
     },
     {
       "id": "workspace-check",
@@ -91,7 +91,7 @@
       "kind": "source",
       "path": "planning/focus-view.mjs",
       "label": "Role, scale and scope projection",
-      "sha256": "bfd32f1e49485a96ed11acbf29e522f797c7d36d43902c5ee6b434f79fc59fcd"
+      "sha256": "8b159b7aa035d06da27836836e7192c5ff54c57bce5c6cd06847b89ff80502df"
     },
     {
       "id": "focus-browser",
@@ -119,7 +119,7 @@
       "kind": "design",
       "path": "docs/AUTHORING_WORKFLOW.md",
       "label": "Planned contribution, review and build contracts",
-      "sha256": "6ebfd83c73ed13df092ab90f3f0603b09d44582c643e66bb7f39adbf0e6ffc31"
+      "sha256": "7d6a2fd8a6e1599eb1cdf30aff61f2ca255769466dfa6af882fb648e0a08a21c"
     },
     {
       "id": "explorer",
@@ -133,7 +133,7 @@
       "kind": "source",
       "path": "planning/composition-overview.mjs",
       "label": "Product composition and exact completion/acceptance semantics",
-      "sha256": "a79b5fc34ffef60c00e489fd48f8bfaaf95b17d200ac21533eb5ee811e3b6e41"
+      "sha256": "13d27d0fde15f4d61d9826ddc156b8b095a7905e3d59727bbff01e184835884b"
     },
     {
       "id": "composition-browser",
@@ -147,7 +147,35 @@
       "kind": "source",
       "path": "planning/composition-canvas.mjs",
       "label": "Whole composition rendering, source-colored arrows and pan/zoom camera",
-      "sha256": "3c8315991f3f9dc1ab2736117cdb722f667861a1c6efd034b92ceb5596340773"
+      "sha256": "8fa64d642357d600afa94260d493abdd75d62b08902342de9ec7bb405aa9562b"
+    },
+    {
+      "id": "editing",
+      "kind": "source",
+      "path": "planning/capability-authoring.mjs",
+      "label": "Source-pinned capability operations and exact completion statements",
+      "sha256": "7ca6ba6e11ec12444c09c4cc97449ff8368c2136cbeb8754f1d6abddbaa5bc3d"
+    },
+    {
+      "id": "editor",
+      "kind": "source",
+      "path": "planning/capability-editor.mjs",
+      "label": "Graph-selected editing, browser persistence and portable journals",
+      "sha256": "02ba204ffb9f09a0dc5a684f7388b5650816e49a6f95a1d9f8944b72751a478a"
+    },
+    {
+      "id": "editing-check",
+      "kind": "check",
+      "path": "scripts/check-capability-authoring.mjs",
+      "label": "Capability lifecycle, lineage, handoff and replay checks",
+      "sha256": "cc989f4d8b4a12d402a3fe84b32e47e6e820c1474ec467b9cf34a16928cb9698"
+    },
+    {
+      "id": "editing-browser",
+      "kind": "check",
+      "path": "scripts/check-capability-authoring-browser.mjs",
+      "label": "Normal-entry editing, save/reopen and receiving-role journeys",
+      "sha256": "f4c7c3b5cca39e7d71ba0acf6f928e9777d7601aff7b6b83486de8147f3f10f9"
     }
   ],
   "records": [
@@ -348,22 +376,33 @@
     },
     {
       "capabilityId": "arch:capability:capture-definitions",
-      "status": "planned",
+      "status": "partial",
       "roles": [
         "squirrel"
       ],
       "roleReason": "Relevant to definition, composition and evidence investigation.",
-      "summary": "Granular capture is specified; Studio has no create-fragment action.",
-      "limit": "Definitions can be edited through repository files, but there is no integrated capture/save workflow.",
+      "summary": "Create granular capability definitions and persist them in a source-pinned working copy.",
+      "limit": "Capability definitions only; arbitrary fragments, asset needs and broader requirement authoring are not implemented. Browser changes require download/adoption for repository durability.",
       "steps": [
-        "Inspect the definition and its work item.",
-        "For now, change canonical source files in the repository and run the documented generation/validation steps."
+        "Select a graph node and Edit → New capability, or use the creation action here.",
+        "Enter its name, description and acceptance criteria; choose a supported parent or leave it unattached.",
+        "Apply, reopen Studio to recover it, then download project changes for transfer or repository adoption."
       ],
       "evidenceIds": [
+        "editing",
+        "editor",
+        "editing-check",
+        "editing-browser",
         "architecture",
         "authoring"
       ],
-      "actions": []
+      "actions": [
+        {
+          "kind": "editor",
+          "label": "Create a capability",
+          "editAction": "create"
+        }
+      ]
     },
     {
       "capabilityId": "arch:capability:validate-compositions",
@@ -524,22 +563,37 @@
     },
     {
       "capabilityId": "arch:capability:curate-model",
-      "status": "planned",
+      "status": "partial",
       "roles": [
         "squirrel"
       ],
       "roleReason": "Relevant to definition, composition and evidence investigation.",
-      "summary": "Curation proposals and deliberate adoption are defined.",
-      "limit": "Studio has no integrated relationship proposal, attribution or adoption control.",
+      "summary": "Edit, archive/restore, compose, merge and move capabilities between role views; request and resolve decomposition.",
+      "limit": "Owner working copies and explicit Git adoption are supported. General relationship editing, conditional merge reconciliation, authenticated collaboration and automatic synchronization remain unimplemented.",
       "steps": [
-        "Investigate a gap using graph evidence.",
-        "Record/adopt source changes through the repository until an attributed Studio curation workflow is implemented."
+        "Select capabilities on the graph. Edit one definition or use Select several for composition and merging.",
+        "Use Edit → Promote / Demote to change a role view; request decomposition for a receiving role.",
+        "Inspect Changes for role requests and history; download project changes and use the documented adoption command to commit them."
       ],
       "evidenceIds": [
+        "editing",
+        "editor",
+        "editing-check",
+        "editing-browser",
         "architecture",
         "authoring"
       ],
-      "actions": []
+      "actions": [
+        {
+          "kind": "editor",
+          "label": "Open capability editing"
+        },
+        {
+          "kind": "editor",
+          "label": "Review changes / role requests",
+          "editAction": "history"
+        }
+      ]
     },
     {
       "capabilityId": "arch:capability:prepare-match-work",
@@ -597,22 +651,32 @@
     },
     {
       "capabilityId": "arch:capability:review-revision",
-      "status": "planned",
+      "status": "partial",
       "roles": [
         "director"
       ],
       "roleReason": "Relevant to project direction, dependencies and integration decisions.",
-      "summary": "Scoped review of exact requirement and variant revisions is specified.",
-      "limit": "Metadata validation is not an operational review workflow; no Studio acceptance action exists.",
+      "summary": "Accept exact capability definitions separately from exact completion statements and their acceptance.",
+      "limit": "This reviews owner-authored capability completion statements, not uploaded asset variants, build selections, authenticated reviewers or verified external artifacts. Changes invalidate affected acceptance.",
       "steps": [
-        "Inspect the exact-revision review contract and linked work.",
-        "A future review action must preserve evidence and stale/provisional limits."
+        "Select a capability and Edit → Accept definition to review its exact definition. This does not turn it green.",
+        "Record a completion statement with evidence using Claim completion; it turns blue.",
+        "Review that exact statement using Accept claimed completion. Green also requires all recorded prerequisites accepted."
       ],
       "evidenceIds": [
+        "editing",
+        "editor",
+        "editing-check",
+        "editing-browser",
         "architecture",
         "authoring"
       ],
-      "actions": []
+      "actions": [
+        {
+          "kind": "editor",
+          "label": "Review selected capability"
+        }
+      ]
     },
     {
       "capabilityId": "arch:capability:select-build",

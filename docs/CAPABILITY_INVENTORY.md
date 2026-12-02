@@ -12,7 +12,7 @@ assignment or an assessment of the person wearing that role.
    missing behavior and role relevance. **Evidence** shows exact source pointers
    and the implementation assessment's source/check/design references and hashes.
 4. Use an assessed entry point to open the real graph context, Scenario lab,
-   project selector, saved-view controls or Game Explorer. **Explore connections**
+   project selector, saved-view controls, capability editor or Game Explorer. **Explore connections**
    opens the same capability identity in the graph, even if its implementation
    is planned. Graph exploration itself does not perform the selected capability.
 5. Back retraces the investigation. Download/open a saved view to recover surface,
@@ -81,5 +81,7 @@ Screenshots are included in the `studio-planning-review` Actions artifact.
 
 The existing graph and Scenario lab browser journeys remain required. There are
 still only three interactive role perspectives. This increment does not create
-Gardener/other-role implementations, graph editing, contribution submission,
-review/build services, accounts or automatic synchronization.
+Gardener/other-role implementations, asset contribution submission, build services,
+accounts or automatic synchronization. [Capability editing](CAPABILITY_EDITING.md)
+now provides a bounded curation and completion-statement review workflow. Capture,
+curation and revision review remain Partial because their wider contracts are not fulfilled.

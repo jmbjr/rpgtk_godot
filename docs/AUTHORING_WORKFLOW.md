@@ -6,6 +6,16 @@ for self-development, with the owner able to wear multiple hats; no second
 actual user is required for the initial workflow. #146 remains paused.
 
 
+## Current Studio curation handoff — December 1, 2026
+
+[Capability editing](CAPABILITY_EDITING.md) provides the first owner-facing write
+loop: curate definitions and compositions on the graph, move between role views,
+hand off decomposition and record exact completion-statement reviews. Journals
+auto-save locally, export/import, and can be adopted explicitly with Git. The
+canonical architecture generator remains intact. This does not submit editable
+asset variants or select a build. Continue from actual owner use of this loop;
+keep the broader W-series contracts below distinct from this bounded delivery.
+
 ## Direction and implementation status
 
 Owner direction recorded November 23, 2026: connect a project, discover the

@@ -23,9 +23,11 @@ export function validateInventory(record,project){
     if(r.status==='available'&&!r.actions.length)fail('Available capability needs a usable entry point.');
     if(['planned','unassessed'].includes(r.status)&&r.actions.length)fail('Unimplemented capability cannot advertise a working action.');
     for(const a of r.actions){
-      if(!text(a.label)||!['graph','scenario','projects','views','explorer','inventory'].includes(a.kind))fail('Unknown capability action.');
+      if(!text(a.label)||!['graph','scenario','projects','views','explorer','inventory','editor'].includes(a.kind))fail('Unknown capability action.');
       if(a.kind==='graph'&&(!caps.has(a.focusId)||a.role!==undefined&&!INVENTORY_ROLES.includes(a.role)||!['outcomes','wiring'].includes(a.scale)||!['project','need','shared'].includes(a.scope)))fail('Invalid capability graph action.');
-      if(Object.keys(a).some(k=>!['kind','label','focusId','role','scale','scope'].includes(k)))fail('Unsupported capability action field.');
+      if(a.kind==='editor'&&a.editAction!==undefined&&!['create','history'].includes(a.editAction))fail('Invalid editor entry point.');
+      if(a.kind!=='editor'&&a.editAction!==undefined)fail('Unexpected editor action.');
+      if(Object.keys(a).some(k=>!['kind','label','focusId','role','scale','scope','editAction'].includes(k)))fail('Unsupported capability action field.');
     }
   }
   if(seen.size!==caps.size)fail('Inventory must assess every project capability, including support capabilities.');
@@ -33,13 +35,14 @@ export function validateInventory(record,project){
 }
 export function capabilityAssessment(project,id){
   const inventory=project.inventory,record=inventory?.sourceCurrent&&inventory.record.records.find(r=>r.capabilityId===id);
-  if(record)return {...record,evidence:record.evidenceIds.map(id=>inventory.record.evidence.find(e=>e.id===id)),assessedBy:inventory.record.assessedBy,assessedOn:inventory.record.assessedOn};
-  return {capabilityId:id,status:'unassessed',roles:[...INVENTORY_ROLES],roleReason:'No role relevance assessment is recorded; visible to every role.',summary:'No current implementation assessment is recorded for this project capability.',limit:inventory&&!inventory.sourceCurrent?'Assessment source pins are stale. Reassess against the current project sources.':'A definition or candidate composition does not establish implementation support.',steps:['Inspect the definition and linked work. Record implementation evidence and a usage route before treating this capability as available.'],actions:[],evidence:[]};
+  if(record&&!project.editing?.definitionChanged.includes(id))return {...record,roles:project.editing?.roles[id]||record.roles,roleReason:project.editing?.roles[id]?'Role placement was changed in this working copy; the original relevance is retained in source history.':record.roleReason,evidence:record.evidenceIds.map(id=>inventory.record.evidence.find(e=>e.id===id)),assessedBy:inventory.record.assessedBy,assessedOn:inventory.record.assessedOn};
+  return {capabilityId:id,status:'unassessed',roles:project.editing?.roles[id]||record?.roles||[...INVENTORY_ROLES],roleReason:project.editing?.roles[id]?'Role placement is recorded in this working copy.':record?.roleReason||'No role relevance assessment is recorded; visible to every role.',summary:'No current implementation assessment is recorded for this project capability.',limit:inventory&&!inventory.sourceCurrent?'Assessment source pins are stale. Reassess against the current project sources.':'A definition or candidate composition does not establish implementation support.',steps:['Inspect the definition and linked work. Record implementation evidence and a usage route before treating this capability as available.'],actions:[],evidence:[]};
 }
-export function inventoryRows(project,role,{allRoles=false,query='',status='all'}={}){
+export function inventoryRows(project,role,{allRoles=false,query='',status='all',showArchived=false}={}){
   if(!INVENTORY_ROLES.includes(role)||status!=='all'&&!IMPLEMENTATION_STATES.includes(status))fail('Unknown inventory filter.');
   const q=query.trim().toLowerCase();
-  const rows=project.plan.capabilities.records.map(c=>{
+  const records=[...project.plan.capabilities.records,...project.model.nodes.filter(n=>n.kind==='capability'&&!project.plan.capabilities.records.some(c=>c.id===n.id))];
+  const rows=records.filter(c=>showArchived||!project.editing?.archived[c.id]).map(c=>{
     const assessment=capabilityAssessment(project,c.id),parents=project.model.compositions.filter(d=>d.parts.some(p=>p.capability===c.id)).map(d=>d.provides);
     return {id:c.id,label:c.label,outcome:c.outcome||c.label,provider:c.provider,kind:c.kind,parents,assessment,relevant:assessment.roles.includes(role)};
   });

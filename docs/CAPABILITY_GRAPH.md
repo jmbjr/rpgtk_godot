@@ -145,3 +145,11 @@ an adjacent application planning model, not a DODGE game document or conformance
 claim. Work coordination and view recipes must not become hidden neutral game
 semantics. A future bridge needs explicit source/sidecar mappings and schema
 validation; no fabricated game inventory is supplied here.
+
+## Capability curation overlay
+
+[Capability editing](CAPABILITY_EDITING.md) owns the source-pinned journal and
+working graph: stable definition identities, composition versus merge, archived
+lineage, role placement and decomposition obligations, and separate acceptance.
+Base records stay recoverable; working records have explicit canonical hashes.
+The browser exposes retained edit events and request dependencies in the graph.

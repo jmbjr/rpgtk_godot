@@ -1,24 +1,28 @@
-import {createCompositionCanvas} from './composition-canvas.mjs';
-import {completionLabel,COMPOSITION_COLORS,withCompositionStatusGraph} from './composition-overview.mjs';
-import {capabilityAssessment,inventoryRows,inventorySummary,implementationLabel,withInventoryGraph} from './capability-inventory.mjs';
-import {readWorkspace} from './workspace.mjs?v=composition-1';
-import {buildCapabilityGraph} from './capability-graph.mjs';
-import {derivePlan} from './feasibility.mjs';
-import {rootFocus,projectFocus,layoutFocus,saveView,restoreView,validateView,viewFingerprint} from './focus-view.mjs?v=composition-1';
+import {createCapabilityEditor} from './capability-editor.mjs?v=authoring-1';
+import {withEditGraph} from './capability-authoring.mjs?v=authoring-1';
+import {createCompositionCanvas} from './composition-canvas.mjs?v=authoring-1';
+import {completionLabel,COMPOSITION_COLORS,withCompositionStatusGraph} from './composition-overview.mjs?v=authoring-1';
+import {capabilityAssessment,inventoryRows,inventorySummary,implementationLabel,withInventoryGraph} from './capability-inventory.mjs?v=authoring-1';
+import {readWorkspace} from './workspace.mjs?v=authoring-1';
+import {buildCapabilityGraph} from './capability-graph.mjs?v=authoring-1';
+import {derivePlan} from './feasibility.mjs?v=authoring-1';
+import {rootFocus,projectFocus,layoutFocus,saveView,restoreView,validateView,viewFingerprint} from './focus-view.mjs?v=authoring-1';
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const short=(text,max=160)=>{const s=String(text||'').replace(/`/g,'');return s.length>max?s.slice(0,max-1)+'…':s;};
 const statusLabel=x=>({definition:'Definition', 'candidate-design':'Candidate design',startable:'Can start',blocked:'Blocked',unverified:'Unverified','not-applicable':'Excluded','matches-contract':'Contract matches','outside-bound':'View boundary','available-input':'Input available','missing-input':'Input missing','access-available':'Tool access available','no-variant':'No submission recorded'}[x]||String(x||'Recorded').replaceAll('-',' '));
 const kindLabel=x=>({'asset-need':'Need','composition-part':'Part','connection-contract':'Connection','production-route':'Route','project-requirement':'Requirement'}[x]||x);
-let workspace,project,graph,state,projection,tab='outcome',selectedLink=null,extraSelection=null;
+let workspace,project,graph,state,baseProjects,projection,tab='outcome',selectedLink=null,extraSelection=null;
 let trail=[],trailIndex=-1;
 const sessions=new Map(),graphs=new Map();
 let overview=null;const compositionCanvas=createCompositionCanvas($('graph'),()=>state?.mode==='overview');
+const graphFor=p=>withEditGraph(withCompositionStatusGraph(withInventoryGraph(buildCapabilityGraph(p.plan,p.model,{modelSha256:p.modelSha256,manifestSha256:p.plan.fingerprints.manifest}),p),p),p,baseProjects.get(p.entry.id));
+const editor=createCapabilityEditor({getProject:()=>project,getState:()=>state,getBase:()=>baseProjects.get(project.entry.id),notify,onProject:async(p,selected)=>{if(project!==p){project=p;workspace.projects[workspace.projects.findIndex(x=>x.entry.id===p.entry.id)]=p;graph=graphFor(p);graphs.set(p.entry.id,graph);}if(selected){state.selectedId=graph.nodes.some(n=>n.id===selected)?selected:rootFocus(project);document.body.classList.add('inspector-open');}if(!graph.nodes.some(n=>n.id===state.focusId))state.focusId=rootFocus(project);if(!graph.nodes.some(n=>n.id===state.selectedId))state.selectedId=rootFocus(project);selectedLink=null;extraSelection=null;remember();render();}});
 const currentNode=()=>graph.nodes.find(n=>n.id===state.selectedId);
 const evaluation=()=>derivePlan(project.plan,project.plan.scenarios.scenarios.find(s=>s.id===state.scenarioId));
 const defaults=p=>({role:'director',scale:'outcomes',scope:'project',focusId:rootFocus(p),selectedId:rootFocus(p),scenarioId:p.plan.scenarios.scenarios[0].id,mode:'overview',inventoryQuery:'',inventoryStatus:'all',allRoles:false});
 function closeTools(){$('tools').hidden=true;$('tools-toggle').setAttribute('aria-expanded','false');}
 function notify(message=''){const notice=$('notice');notice.replaceChildren();if(!message)return;const text=document.createElement('span'),close=document.createElement('button');text.textContent=message;close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss notice');close.onclick=()=>notify();notice.append(text,close);}
-function encodeState(){const u=new URL(location.href);for(const [k,v] of Object.entries({project:project.entry.id,role:state.role,scale:state.scale,scope:state.scope,focus:state.focusId,selected:state.selectedId,scenario:state.scenarioId,mode:state.mode||'overview',q:state.inventoryQuery||'',status:state.inventoryStatus||'all',all:state.allRoles?'true':'false'}))u.searchParams.set(k,v);return u;}
+function encodeState(){const u=new URL(location.href);for(const [k,v] of Object.entries({project:project.entry.id,role:state.role,scale:state.scale,scope:state.scope,focus:state.focusId,selected:state.selectedId,scenario:state.scenarioId,mode:state.mode||'overview',q:state.inventoryQuery||'',status:state.inventoryStatus||'all',all:state.allRoles?'true':'false',archived:state.showArchived?'true':'false'}))u.searchParams.set(k,v);return u;}
 function persist(){
   if(!project||!state)return;
   const record=saveView(project,state);sessions.set(project.entry.id,record);
@@ -29,15 +33,14 @@ function remember(){
   if(JSON.stringify(trail[trailIndex])!==JSON.stringify(value)){trail=trail.slice(0,trailIndex+1);trail.push(value);if(trail.length>50)trail.shift();trailIndex=trail.length-1;}
   history.replaceState(null,'',encodeState());persist();
 }
-function setProject(id,{restored=null,rememberState=true}={}){
+async function setProject(id,{restored=null,rememberState=true}={}){
   if(project)persist();
-  project=workspace.projects.find(p=>p.entry.id===id);if(!project)throw Error('Project is not registered in this workspace.');
-  if(!graphs.has(id))graphs.set(id,withCompositionStatusGraph(withInventoryGraph(buildCapabilityGraph(project.plan,project.model,{modelSha256:project.modelSha256,manifestSha256:project.plan.fingerprints.manifest}),project),project));
-  graph=graphs.get(id);state=defaults(project);selectedLink=null;extraSelection=null;tab='outcome';
+  project=await editor.load(baseProjects.get(id));if(!project)throw Error('Project is not registered in this workspace.');
+  workspace.projects[workspace.projects.findIndex(p=>p.entry.id===id)]=project;graph=graphFor(project);graphs.set(id,graph);state=defaults(project);selectedLink=null;extraSelection=null;tab='outcome';
   let saved=restored||sessions.get(id);
   if(!saved)try{saved=JSON.parse(localStorage.getItem('rpgtk.view.'+id));}catch{/* Ignore unavailable storage. */}
   if(saved)try{state=restoreView(project,graph,saved);}catch(e){notify('Saved context could not be restored; showing the current project. '+e.message);}
-  $('project-picker').value=id;
+  state.editSelection=[];editor.resetSelection();$('project-picker').value=id;
   $('lifecycle').textContent=project.entry.state==='active'?'Active':'On hold · reference';
   $('scenario').innerHTML=project.plan.scenarios.scenarios.map(s=>`<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('');
   $('scenario-lab').href=new URL('director.html?project='+encodeURIComponent(project.manifestURL),import.meta.url).href;
@@ -52,10 +55,10 @@ function change(values,{focus=false}={}){
   try{validateView(project,graph,candidate);}catch(error){notify(error.message);return;}
   selectedLink=null;extraSelection=null;notify();state=candidate;if(focus)tab='outcome';remember();render();
 }
-function travel(delta){
+async function travel(delta){
   const next=trailIndex+delta;if(next<0||next>=trail.length)return;
   persist();trailIndex=next;const entry=trail[next];
-  setProject(entry.projectId,{restored:saveView(workspace.projects.find(p=>p.entry.id===entry.projectId),entry.state),rememberState:false});
+  await setProject(entry.projectId,{restored:saveView(workspace.projects.find(p=>p.entry.id===entry.projectId),entry.state),rememberState:false});
   history.replaceState(null,'',encodeState());persist();render();
 }
 function splitLabel(text,max=23){
@@ -81,7 +84,7 @@ function drawGraph(){
   }).join('');
   const activeId=document.activeElement?.dataset?.node;
   $('graph').innerHTML=`<g aria-label="Connections">${paths}</g><g aria-label="Visible subjects">${nodes.map(n=>{
-    const lines=splitLabel(n.label,Math.floor((n.w-24)/7)),selected=n.id===(extraSelection||state.selectedId)||!extraSelection&&n.kind==='group'&&n.memberIds.includes(state.selectedId);
+    const lines=splitLabel(n.label,Math.floor((n.w-24)/7)),selected=n.id===(extraSelection||state.selectedId)||state.editSelection?.includes(n.id)||!extraSelection&&n.kind==='group'&&n.memberIds.includes(state.selectedId);
     return `<g class="node ${n.center?'center':''} ${selected?'selected':''}" data-kind="${esc(n.kind)}" data-node="${esc(n.id)}" role="button" tabindex="0" aria-label="Inspect ${esc(n.label)}" aria-pressed="${selected}" transform="translate(${n.x-n.w/2},${n.y-n.h/2})"><rect width="${n.w}" height="${n.h}" rx="${n.center?15:9}"/><text class="node-kind" x="12" y="15">${esc(n.center?'FOCUS · '+kindLabel(n.kind):kindLabel(n.kind))}</text><text class="node-label" x="12" y="33">${lines.map((l,i)=>`<tspan x="12" dy="${i?14:0}">${esc(l)}</tspan>`).join('')}</text><text class="node-status" x="12" y="${n.h-8}">${esc(n.kind==='group'?'Inspect hidden neighbors':n.kind==='capability'?'Implementation: '+implementationLabel(capabilityAssessment(project,n.id).status):statusLabel(n.status))}</text></g>`;
   }).join('')}</g>`;
   if(activeId)[...$('graph').querySelectorAll('[data-node]')].find(n=>n.dataset.node===activeId)?.focus({preventScroll:true});
@@ -94,7 +97,7 @@ function drawGraph(){
 function renderComposition(){
   overview=compositionCanvas.render(project,state,project.plan.scenarios.scenarios.find(s=>s.id===state.scenarioId),$('canvas-area').getBoundingClientRect());
   projection={...overview,explanation:'Prerequisite arrows point toward the final product. Completion and acceptance are separate from implementation assessments.'};
-  $('focus-heading').textContent=project.entry.title+' composition';$('focus-caption').textContent=`${overview.nodes.length} capabilities · ${state.allRoles?'all project':'full role view'} · arrows support the product`;
+  $('focus-heading').textContent=project.entry.title+' composition';$('focus-caption').textContent=`${overview.nodes.filter(n=>n.kind!=='decomposition-request').length} capabilities · ${overview.nodes.filter(n=>n.kind==='decomposition-request').length} requests · ${state.allRoles?'all project':'full role view'} · arrows support the product`;
   $('overview-all').setAttribute('aria-pressed',!!state.allRoles);
   $('overview-legend').innerHTML=Object.entries(COMPOSITION_COLORS).map(([s,c])=>`<span><i style="background:${c}" aria-hidden="true"></i>${esc(({blocked:'Blocked',workable:'Can work',accepted:'Accepted',claimed:'Claimed',orphan:'Orphan'})[s])} <strong>${overview.counts?.[s]||0}</strong></span>`).join('')+`<small>${overview.sourceCurrent?'Exact completion / acceptance records':'Completion records missing or stale'} · drag to pan; pinch or use + / − to zoom</small>`;
   $('view-count').textContent=`${overview.nodes.length} shown · ${overview.totalCapabilities||0} project capabilities`;$('bound-status').textContent=`${overview.counts?.orphan||0} orphans · no role-view node cap`;
@@ -107,7 +110,7 @@ function compositionStatusDetails(id){
 }
 function renderInventory(){
   const keyboardSelection=document.activeElement?.dataset?.capability;
-  const all=inventoryRows(project,state.role,{allRoles:true}),roleRows=all.filter(r=>r.relevant),rows=inventoryRows(project,state.role,{allRoles:state.allRoles,query:state.inventoryQuery||'',status:state.inventoryStatus||'all'}),totals=inventorySummary(state.allRoles?all:roleRows);
+  const all=inventoryRows(project,state.role,{allRoles:true,showArchived:!!state.showArchived}),roleRows=all.filter(r=>r.relevant),rows=inventoryRows(project,state.role,{allRoles:state.allRoles,query:state.inventoryQuery||'',status:state.inventoryStatus||'all',showArchived:!!state.showArchived}),totals=inventorySummary(state.allRoles?all:roleRows);
   $('focus-heading').textContent=project.entry.title+' capabilities';
   $('focus-caption').textContent=`${roleRows.length} relevant to this role · ${all.length} in project`;
   $('inventory-summary').innerHTML=Object.entries(totals).map(([status,n])=>`<button data-inventory-filter="${status}" aria-pressed="${state.inventoryStatus===status}"><strong>${n}</strong><span class="badge" data-status="${status}">${implementationLabel(status)}</span></button>`).join('');
@@ -132,6 +135,7 @@ function renderCapabilityUse(node,a){
 }
 function runCapabilityAction(id,index){
   const a=capabilityAssessment(project,id).actions[index];if(!a)return;
+  if(a.kind==='editor'){editor.open(a.editAction||null);return;}
   if(a.kind==='graph'){change({mode:'graph',focusId:a.focusId,selectedId:a.focusId,role:a.role||state.role,scale:a.scale,scope:a.scope},{focus:true});return;}
   if(a.kind==='inventory'){change({mode:'capabilities',inventoryQuery:'',inventoryStatus:'all',allRoles:false});tab='use';render();return;}
   if(a.kind==='scenario'){location.assign($('scenario-lab').href);return;}
@@ -139,7 +143,7 @@ function runCapabilityAction(id,index){
   if(a.kind==='projects'){$('project-picker').focus();notify('Choose a registered project above; each project retains its own context.');return;}
   if(a.kind==='views'){$('tools').hidden=false;$('tools-toggle').setAttribute('aria-expanded','true');$('save-view').focus();}
 }
-document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>{change({mode:b.dataset.mode});tab=b.dataset.mode==='capabilities'?'use':'outcome';render();});
+document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>{if(b.dataset.mode==='capabilities')editor.stopSelecting();change({mode:b.dataset.mode});tab=b.dataset.mode==='capabilities'?'use':'outcome';render();});
 $('inventory-query').oninput=e=>change({inventoryQuery:e.target.value});
 $('inventory-status').onchange=e=>change({inventoryStatus:e.target.value});
 $('inventory-all').onchange=e=>change({allRoles:e.target.checked});
@@ -225,7 +229,7 @@ function render(){
   $('back').disabled=trailIndex<=0;$('forward').disabled=trailIndex>=trail.length-1;$('home').disabled=state.focusId===rootFocus(project);
   $('graph').setAttribute('aria-label',`Focused graph: ${focus.label}`);
   $('canvas-area').dataset.focus=state.focusId;$('canvas-area').dataset.perspective=state.role;
-  projection={nodes:[],edges:[]};drawGraph();renderInspector();document.body.dataset.state='ready';
+  projection={nodes:[],edges:[]};drawGraph();renderInspector();editor.update();document.body.dataset.state='ready';
 }
 function inspect(id){
   const node=(projection.nodes||[]).find(n=>n.id===id);
@@ -236,16 +240,17 @@ function inspect(id){
   else{extraSelection=null;state.selectedId=id;remember();render();}
   $('inspector-body').scrollTop=0;
 }
-function activate(event){
+async function activate(event){
   const use=event.target.closest('[data-capability-action]');if(use){runCapabilityAction(use.dataset.capabilityAction,Number(use.dataset.actionIndex));return;}
-  const cap=event.target.closest('[data-capability]');if(cap){inspect(cap.dataset.capability);return;}
-  const oe=event.target.closest('[data-overview-edge]');if(oe&&state.mode==='overview'){const edge=overview.edges[Number(oe.dataset.overviewEdge)],ids=[...new Set(edge.witnesses.flatMap(w=>[w.from,w.to,w.designId,`${w.designId}:part:${w.partId}`]))];selectedLink={...edge,kind:'composition-dependency',label:'Prerequisite → supported capability',witnessNodeIds:ids,witnessEdgeIds:graph.edges.filter(e=>ids.includes(e.from)&&ids.includes(e.to)).map(e=>e.id)};document.body.classList.add('inspector-open');renderInspector();return;}
-  const n=event.target.closest('[data-node]');if(n){inspect(n.dataset.node);return;}
+  const cap=event.target.closest('[data-capability]');if(cap){if(!editor.toggle(cap.dataset.capability))inspect(cap.dataset.capability);return;}
+  const oe=event.target.closest('[data-overview-edge]');if(oe&&state.mode==='overview'){const edge=overview.edges[Number(oe.dataset.overviewEdge)],ids=[...new Set(edge.witnesses.flatMap(w=>[w.from,w.to,w.designId,w.designId?`${w.designId}:part:${w.partId}`:null,w.requestId]).filter(Boolean))];selectedLink={...edge,kind:'composition-dependency',label:'Prerequisite → supported capability',witnessNodeIds:ids,witnessEdgeIds:graph.edges.filter(e=>ids.includes(e.from)&&ids.includes(e.to)).map(e=>e.id)};document.body.classList.add('inspector-open');renderInspector();return;}
+  const n=event.target.closest('[data-node]');if(n){if(!editor.toggle(n.dataset.node))inspect(n.dataset.node);return;}
   const edge=event.target.closest('[data-edge]');if(edge){selectedLink=projection.edges[Number(edge.dataset.edge)];document.body.classList.add('inspector-open');renderInspector();return;}
   const item=event.target.closest('[data-inspect]');if(item){inspect(item.dataset.inspect);return;}
-  const jump=event.target.closest('[data-open-project]');if(jump){const perspective={role:state.role,scale:state.scale,scope:'project'};setProject(jump.dataset.openProject,{rememberState:false});change({...perspective,focusId:jump.dataset.focus,selectedId:jump.dataset.focus},{focus:true});}
+  const jump=event.target.closest('[data-open-project]');if(jump){const perspective={role:state.role,scale:state.scale,scope:'project'};await setProject(jump.dataset.openProject,{rememberState:false});change({...perspective,focusId:jump.dataset.focus,selectedId:jump.dataset.focus},{focus:true});}
 }
 document.addEventListener('click',activate);
+$('edit-archived').onclick=()=>change({showArchived:!state.showArchived});
 $('overview-all').onclick=()=>change({allRoles:!state.allRoles});$('overview-fit').onclick=()=>compositionCanvas.fit();$('overview-selected').onclick=()=>compositionCanvas.centerOn(state.selectedId);$('overview-zoom-in').onclick=()=>compositionCanvas.zoom(1.3);$('overview-zoom-out').onclick=()=>compositionCanvas.zoom(1/1.3);
 $('graph').addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&e.target.closest('[data-node],[data-edge],[data-overview-edge]')){e.preventDefault();activate(e);}});
 document.querySelectorAll('button[data-role]').forEach(b=>b.onclick=()=>change({role:b.dataset.role,selectedId:state.mode==='graph'?state.focusId:state.selectedId}));
@@ -254,7 +259,7 @@ document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>change({scope
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();$('inspector-body').scrollTop=0;});
 $('focus-selected').onclick=()=>{if(currentNode())change({mode:'graph',focusId:state.selectedId},{focus:true});};
 $('back').onclick=()=>travel(-1);$('forward').onclick=()=>travel(1);$('home').onclick=()=>change({focusId:rootFocus(project)},{focus:true});
-$('project-picker').onchange=e=>{notify();setProject(e.target.value);};
+$('project-picker').onchange=async e=>{notify();await setProject(e.target.value);};
 $('scenario').onchange=e=>{const scoped=[currentNode(),graph.nodes.find(n=>n.id===state.focusId)].some(n=>n?.data.scenarioId&&n.data.scenarioId!==e.target.value);if(scoped)change({scenarioId:e.target.value,focusId:rootFocus(project)},{focus:true});else change({scenarioId:e.target.value});};
 $('close-inspector').onclick=()=>{document.body.classList.remove('inspector-open');requestAnimationFrame(drawGraph);};
 $('mobile-inspect').onclick=()=>{document.body.classList.add('inspector-open');requestAnimationFrame(drawGraph);};
@@ -271,19 +276,20 @@ $('save-view').onclick=()=>{
 };
 $('load-view').onchange=async e=>{
   try{const f=e.target.files[0];if(!f)return;if(f.size>100000)throw Error('View file exceeds 100 KB.');const record=JSON.parse(await f.text()),target=workspace.projects.find(p=>p.entry.id===record.projectId);if(!target)throw Error('Saved project is not registered.');
-    const targetGraph=graphs.get(target.entry.id)||withCompositionStatusGraph(withInventoryGraph(buildCapabilityGraph(target.plan,target.model,{modelSha256:target.modelSha256,manifestSha256:target.plan.fingerprints.manifest}),target),target);
-    restoreView(target,targetGraph,record);notify();setProject(target.entry.id,{restored:record});closeTools();
+    const active=await editor.load(baseProjects.get(target.entry.id)),targetGraph=graphFor(active);
+    restoreView(active,targetGraph,record);notify();await setProject(target.entry.id,{restored:record});closeTools();
   }catch(error){notify(error.message);}
 };
 new ResizeObserver(()=>{if(projection&&state){drawGraph();renderInspector();}}).observe($('canvas-area'));
 try{
   workspace=await readWorkspace(new URL('../docs/planning/index.json',import.meta.url));
+  baseProjects=new Map(workspace.projects.map(p=>[p.entry.id,p.editBase||p]));
   $('project-picker').innerHTML=workspace.projects.map(p=>`<option value="${esc(p.entry.id)}">${esc(p.entry.title)}</option>`).join('');
   const params=new URL(location.href).searchParams,requested=params.get('project');
   const target=workspace.projects.find(p=>p.entry.id===requested||p.manifestURL===requested)||workspace.projects.find(p=>p.entry.id===workspace.registry.defaultProjectId);
-  setProject(target.entry.id,{rememberState:false});
+  await setProject(target.entry.id,{rememberState:false});
   if(['focus','mode','role','q','status','all'].some(k=>params.has(k))){
-    const candidate={role:params.get('role')||state.role,scale:params.get('scale')||state.scale,scope:params.get('scope')||state.scope,focusId:params.get('focus')||state.focusId,selectedId:params.get('selected')||params.get('focus')||state.selectedId,scenarioId:params.get('scenario')||state.scenarioId,mode:params.get('mode')||state.mode||'overview',inventoryQuery:params.get('q')||'',inventoryStatus:params.get('status')||'all',allRoles:params.get('all')==='true'};
+    const candidate={role:params.get('role')||state.role,scale:params.get('scale')||state.scale,scope:params.get('scope')||state.scope,focusId:params.get('focus')||state.focusId,selectedId:params.get('selected')||params.get('focus')||state.selectedId,scenarioId:params.get('scenario')||state.scenarioId,mode:params.get('mode')||state.mode||'overview',inventoryQuery:params.get('q')||'',inventoryStatus:params.get('status')||'all',allRoles:params.get('all')==='true',showArchived:params.get('archived')==='true'};
     try{validateView(target,graph,candidate);state=candidate;}catch(error){notify(error.message);}
   }
   tab=state.mode==='graph'?'outcome':'use';if(!params.has('mode')){state.mode='overview';state.role=params.get('role')||'director';if(!params.has('all'))state.allRoles=false;}
