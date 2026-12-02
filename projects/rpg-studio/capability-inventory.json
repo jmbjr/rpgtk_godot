@@ -161,7 +161,7 @@
       "kind": "source",
       "path": "planning/capability-editor.mjs",
       "label": "Graph-selected editing, browser persistence and portable journals",
-      "sha256": "8c49e3bb3afc51c05b4d2972ec399ed0c0b0d6b2543532a12613f078a88ea206"
+      "sha256": "02ba204ffb9f09a0dc5a684f7388b5650816e49a6f95a1d9f8944b72751a478a"
     },
     {
       "id": "editing-check",
@@ -175,7 +175,7 @@
       "kind": "check",
       "path": "scripts/check-capability-authoring-browser.mjs",
       "label": "Normal-entry editing, save/reopen and receiving-role journeys",
-      "sha256": "41112de83b6071616d691334aeb232604984d62f36737c58e0e23715552ce0fb"
+      "sha256": "f4c7c3b5cca39e7d71ba0acf6f928e9777d7601aff7b6b83486de8147f3f10f9"
     }
   ],
   "records": [
