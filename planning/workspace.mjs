@@ -1,8 +1,9 @@
 // Project ownership is provenance. Reuse is resolved by capability contracts.
-import {readPlan} from './load-plan.mjs';
-import {buildCapabilityGraph} from './capability-graph.mjs';
-import {validateCompositionStatus} from './composition-overview.mjs';
-import {validateInventory} from './capability-inventory.mjs';
+import {readPlan} from './load-plan.mjs?v=authoring-1';
+import {buildCapabilityGraph} from './capability-graph.mjs?v=authoring-1';
+import {projectWithEdits} from './capability-authoring.mjs?v=authoring-1';
+import {validateCompositionStatus} from './composition-overview.mjs?v=authoring-1';
+import {validateInventory} from './capability-inventory.mjs?v=authoring-1';
 const fail=message=>{throw Error(message);};
 const array=(x,label)=>Array.isArray(x)?x:fail(`${label} must be an array.`);
 const object=(x,label)=>x&&typeof x==='object'&&!Array.isArray(x)?x:fail(`${label} must be an object.`);
@@ -52,7 +53,7 @@ export async function readWorkspace(registryURL,fetcher=fetch) {
       project.inventory=validateInventory(inventory.data(),project);project.inventorySha256=inventory.sha256;
     }
     if(entry.compositionStatus){const source=await read(new URL(entry.compositionStatus.path,address),entry.compositionStatus.sha256);project.compositionStatus=validateCompositionStatus(source.data(),project);project.compositionStatusSha256=source.sha256;}
-    projects.push(project);
+    if(entry.capabilityEdits){const source=await read(new URL(entry.capabilityEdits.path,address),entry.capabilityEdits.sha256);project.editJournalSha256=source.sha256;project.committedEdits=source.data();const active=await projectWithEdits(project,project.committedEdits);active.editBase=project;active.committedEdits=project.committedEdits;active.editJournalSha256=source.sha256;projects.push(active);}else projects.push(project);
   }
   const workspace={registry,catalog,projects,activeProjectIds:projects.filter(p=>p.entry.state==='active').map(p=>p.entry.id)};
   workspace.matches=resolveCapabilityNeeds(workspace);

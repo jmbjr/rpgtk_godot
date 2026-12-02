@@ -368,5 +368,7 @@ contexts, shared capability contracts, local cloning and explicit Git sync.
 [Capability status and usage](docs/CAPABILITY_INVENTORY.md) explain the separate role-relevant inventory;
 [focused graph controls](docs/GRAPH_WORKSPACE.md) explain the compact, bounded
 Director / Worker Bee / Data Squirrel views. The detailed scenario controls
-remain in the separate Scenario lab. Model editing and contribution/review
-workflows remain future work. Existing Explorer/Player paths are retained.
+remain in the separate Scenario lab. [Capability editing](docs/CAPABILITY_EDITING.md) supports
+source-pinned definition changes, composition/merge, role handoffs and exact
+completion-statement acceptance, with browser save/reopen and portable Git adoption.
+Asset submission and build-selection workflows remain future work. Existing Explorer/Player paths are retained.

@@ -1,15 +1,16 @@
 // A bounded presentation over existing identities and witnessed relationships.
-import {resolveCapabilityNeeds} from './workspace.mjs';
+import {resolveCapabilityNeeds} from './workspace.mjs?v=authoring-1';
 export const VIEW_VERSION='rpgtk-focus-view/0.1.0';
 export const ROLES=['director','worker','squirrel'];
 export const SCALES=['outcomes','wiring'];
 export const SCOPES=['project','need','shared'];
 const clone=x=>structuredClone(x);
 export function rootFocus(project){return project.model.compositions.find(c=>!project.model.compositions.some(p=>p.parts.some(s=>s.composition===c.id)))?.provides||project.plan.capabilities.records[0].id;}
-export function viewFingerprint(project){return {...project.plan.fingerprints,model:project.modelSha256,...(project.inventorySha256?{inventory:project.inventorySha256}:{}),...(project.compositionStatusSha256?{compositionStatus:project.compositionStatusSha256}:{})};}
+export function viewFingerprint(project){return {...project.plan.fingerprints,model:project.modelSha256,...(project.inventorySha256?{inventory:project.inventorySha256}:{}),...(project.compositionStatusSha256?{compositionStatus:project.compositionStatusSha256}:{}),...(project.workingCopySha256?{workingCopy:project.workingCopySha256}:{})};}
 export function validateView(project,graph,state){
   if(!ROLES.includes(state.role)||!SCALES.includes(state.scale)||!SCOPES.includes(state.scope))throw Error('Unknown role, scale or scope.');
   if(state.mode!==undefined&&!['overview','capabilities','graph'].includes(state.mode)||state.inventoryStatus!==undefined&&!['all','available','partial','planned','unassessed'].includes(state.inventoryStatus)||state.allRoles!==undefined&&typeof state.allRoles!=='boolean'||state.inventoryQuery!==undefined&&(typeof state.inventoryQuery!=='string'||state.inventoryQuery.length>200))throw Error('Unknown capability inventory view state.');
+  if(state.showArchived!==undefined&&typeof state.showArchived!=='boolean')throw Error('Unknown archive view.');
   for(const id of [state.focusId,state.selectedId]){
     const n=graph.nodes.find(n=>n.id===id);if(!n)throw Error(`This project has no saved subject: ${id}`);
     if(n.data.scenarioId&&n.data.scenarioId!==state.scenarioId)throw Error('This saved subject belongs to a different scenario.');

@@ -87,9 +87,10 @@ acceptance. A source-baseline mismatch deactivates all claims/acceptance until
 explicitly reconciled; definitions and structural reachability remain visible.
 Dependency cycles remain unresolved blockers and are never accepted by recursion.
 
-This is a read-only presentation of these records. Editing claims and recording
-acceptance currently require deliberate source changes, not an implemented Studio
-review/submission workflow. Advance the status record revision for published
+[Capability editing](CAPABILITY_EDITING.md) now records separate definition acceptance,
+completion statements and exact statement acceptance in a source-pinned journal.
+The map reads that working projection; it does not itself invent acceptance.
+Direct canonical status-source changes remain possible. Advance the status record revision for published
 changes, review all affected claim/decision references, then run
 `node scripts/check-composition-overview.mjs --refresh` to repin the exact baseline
 and workspace reference. Refreshing pins does not create a claim or acceptance.

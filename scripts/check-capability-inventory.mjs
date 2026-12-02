@@ -23,7 +23,7 @@ if(refresh){
 }
 const workspace=await readWorkspace('https://inventory.test/docs/planning/index.json',fetcher),before=JSON.stringify(workspace);
 for(const p of workspace.projects){
- const rows=inventoryRows(p,'director',{allRoles:true});assert.equal(rows.length,p.plan.capabilities.records.length);
+ const rows=inventoryRows(p,'director',{allRoles:true});assert.equal(rows.length,p.plan.capabilities.records.length+p.model.nodes.filter(n=>n.kind==='capability'&&!p.plan.capabilities.records.some(c=>c.id===n.id)).length);
  assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
  for(const role of ['director','worker','squirrel']){
   const relevant=inventoryRows(p,role);assert.ok(relevant.length>0);assert.ok(relevant.every(r=>r.assessment.roles.includes(role)));
@@ -54,7 +54,8 @@ for(const p of workspace.projects){
 const studio=workspace.projects.find(p=>p.entry.id==='rpg-studio');
 assert.equal(inventoryRows(studio,'director',{allRoles:true}).length,24);
 assert.equal(inventoryRows(studio,'director')[0].id,'arch:capability:coordinate','Project composition outcomes precede contributor/infrastructure support');
-for(const id of ['submit-variant','review-revision','select-build','curate-model'])assert.equal(capabilityAssessment(studio,'arch:capability:'+id).status,'planned');
+for(const id of ['submit-variant','select-build'])assert.equal(capabilityAssessment(studio,'arch:capability:'+id).status,'planned');
+for(const id of ['capture-definitions','curate-model','review-revision']){assert.equal(capabilityAssessment(studio,'arch:capability:'+id).status,'partial');assert.ok(capabilityAssessment(studio,'arch:capability:'+id).actions.some(a=>a.kind==='editor'));}
 assert.equal(capabilityAssessment(studio,'person:software-development').status,'unassessed','Human skill is not inferred');
 const unknown=structuredClone(studio);delete unknown.inventory;assert.equal(capabilityAssessment(unknown,'arch:capability:select-neighborhood').status,'unassessed');
 assert.equal(JSON.stringify(workspace),before,'Inventory must not change domain facts or mark work complete');

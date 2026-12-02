@@ -32,7 +32,7 @@
       ],
       "capabilityInventory": {
         "path": "../../projects/rpg-studio/capability-inventory.json",
-        "sha256": "51cca5cfacd64ed03b4dce6214aef39c1424549dbdefbb7c5eba1110f91d060b"
+        "sha256": "7ca6ef916361a259d517266d292f60f422498aeb8eb4ca5cf8663976bb3ae91b"
       },
       "compositionStatus": {
         "path": "../../projects/rpg-studio/composition-status.json",

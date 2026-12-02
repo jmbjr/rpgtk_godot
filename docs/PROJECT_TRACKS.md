@@ -2,6 +2,15 @@
 
 ## Current owner direction
 
+### Capability curation — December 1, 2026
+
+[Graph capability editing](CAPABILITY_EDITING.md) is the next owner-directed
+increment: create/edit/archive, compose versus merge, role placement and explicit
+decomposition handoffs, with retained history and portable project journals.
+Definition acceptance and exact completion-statement acceptance are separate.
+Browser copies and deliberate Git adoption support the single-owner loop; asset
+submission, build selection and shared authenticated work remain later work.
+
 ### Director product composition — December 1, 2026
 
 The default is the full [product composition overview](DIRECTOR_COMPOSITION_VIEW.md),
